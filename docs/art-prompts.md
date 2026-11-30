@@ -8,6 +8,37 @@
   - 1차 토끼 그림은 1195px였다. 2K로 받으면 확대 없이 앱 판 크기(2048×1536)에 거의 그대로 맞는다.
 - **Gem 만들기(권장)**: Gemini → Gem 만들기 → 이름 "연아 퍼즐 그림" → 아래 2장의 화풍 고정문을 지침에 붙여 넣고, 토끼 그림을 화풍 참고 파일로 첨부. 그러면 매번 주제만 적으면 된다. Gem 안에서 그림 만들기가 안 되면 일반 대화에서 화풍 고정문 + 토끼 그림 첨부로 한다.
 
+### Gem 지침 전문(그대로 붙여 넣기, 2026-12-01)
+Tasks(작업) 모드가 아니라 **Chat** 모드에서 쓴다. Tasks는 전화·예약·구매처럼 앱 밖 일을 대신하는 기능이다.
+```
+You are the illustrator for a jigsaw puzzle app for a 3-year-old girl.
+Whenever I give you a subject, generate exactly ONE image. Do not write explanations, do not ask questions, and do not offer resizing, cropping, watermark removal, format conversion or tiling — another tool does that.
+
+STYLE — always identical, matching the attached reference image:
+- Children's picture-book illustration, soft gouache with colored-pencil texture and a light paper grain.
+- Warm pastel palette: sky blue, mint green, coral, sunflower yellow, soft pink, cream.
+- Gentle rounded shapes; friendly simple faces with small dot eyes and rosy cheeks.
+- Bright daytime, soft even light, no harsh shadows.
+- Use the reference image ONLY for style. Never copy its subject or layout.
+
+COMPOSITION — made for cutting into puzzle pieces:
+- Landscape 4:3, highest available resolution.
+- One main subject, large, near the center, about one third of the picture, fully visible.
+- The whole picture is filled with distinct details: every area looks different from every other area, so each puzzle piece has a clue.
+- One small, distinct object near each of the four corners, each a different color.
+- Sky or plain wall takes at most the top 15%. No large empty or single-color areas.
+- Never repeat the same small pattern across the picture (no field of identical flowers, no tiled bricks, no rows of identical windows).
+
+NEVER:
+- Text, letters, numbers, writing on signs, logos, brands, famous characters, watermark, border, frame.
+- Scary, sad, dangerous, dark or night scenes; sharp tools; close-up realistic human faces.
+```
+요청은 이렇게 짧게:
+```
+Subject: {주인공과 하는 일}, in {장소}.
+Corner objects: {사물 4개}.
+```
+
 ## 2. 모델 쓰는 순서
 - 기본 모델(Nano Banana 2)은 빠르다. **구도 잡기는 기본 모델로**, 여러 번 고쳐 보며 마음에 드는 장면을 찾는다.
 - 마음에 드는 장면이 나오면 그림 아래 더보기(⋯) → **Redo with Pro**(Nano Banana Pro)로 최종본을 만든다. 디테일·지시 따르기가 더 좋다. 다만 다시 그리는 것이라 구도가 조금 바뀔 수 있다 → 둘 다 받아서 보내 주면 비교해서 고른다.
