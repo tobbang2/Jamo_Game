@@ -1,8 +1,8 @@
 node_modules
-dist
-site
+/dist
+/site
 *.local
 .DS_Store
-test-results
-playwright-report
-generated
+/test-results
+/playwright-report
+/generated
