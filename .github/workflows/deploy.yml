@@ -1,0 +1,80 @@
+# GitHub Pages 배포(00-plan 3.1): 두 갈래를 한 사이트에.
+#   main   → /Jamo_Game/next/  (보호자 확인용, 저장 접두어 jamo-next-)
+#   stable → /Jamo_Game/       (아이용, 저장 접두어 jamo-)
+# 어느 브랜치에 올려도 두 갈래를 모두 다시 만든다. 검사 하나라도 실패하면 배포하지 않는다.
+# 키·비밀값은 쓰지 않는다(앱은 외부 서버에 접속하지 않음).
+name: Pages 배포
+
+on:
+  push:
+    branches: [main, stable]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main-src }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: main-src/package-lock.json
+
+      - name: 확인용(next) 검사 — 콘텐츠·단위 시험·lint(경고 0)
+        working-directory: main-src
+        run: |
+          npm ci
+          npm run validate
+          npm test
+          npm run lint
+      - name: 확인용(next) 빌드와 브라우저 시험
+        working-directory: main-src
+        run: |
+          JAMO_CHANNEL=next npm run build
+          npx playwright test
+
+      - name: 아이용(stable) 가져오기(있으면)
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}" stable >/dev/null; then
+            git clone --depth 1 --branch stable "https://github.com/${GITHUB_REPOSITORY}" stable-src
+            (cd stable-src && npm ci)
+          else
+            echo "stable 브랜치 없음: 첫 화면은 안내 페이지"
+          fi
+      - name: 두 갈래 사이트 만들기와 시험
+        working-directory: main-src
+        run: |
+          scripts/build-site.sh . ../stable-src
+          npx playwright test -c playwright.site.config.ts
+
+      - name: 시험 보고서(실패 때)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: main-src/playwright-report, retention-days: 7 }
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: main-src/site }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

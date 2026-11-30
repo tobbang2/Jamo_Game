@@ -1,0 +1,72 @@
+/* 원본: 한글게임 src/parent/parent.css(6d2184d). 보호자 버튼과 패널 모양을 그대로 쓴다 */
+/* 보호자 버튼(5.1차): 톱니 + "보호자" 글자. 2초 꾹 누르면 둘레 막대가 차오르며 열린다. */
+.gate {
+  position: relative; display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 14px 0 6px; border-radius: 999px;
+  background: #ffffffd9; border: 3px solid #3B2A4F55; color: #3B2A4F; font-family: var(--ui); font-weight: 700; font-size: 16px;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; cursor: pointer;
+}
+.gate svg { width: 42px; height: 42px; flex: none; color: #6B5B83; }
+.gate .ring-bg { fill: none; stroke: #3B2A4F1f; stroke-width: 4; }
+.gate .ring { fill: none; stroke: var(--hint); stroke-width: 4; stroke-dasharray: 120; stroke-dashoffset: 120; transform: rotate(-90deg); transform-origin: 22px 22px; }
+.gate-label { pointer-events: none; }
+.gate.holding { border-color: var(--hint); background: #fff; }
+.gate.holding svg { color: var(--ink); }
+.gate .gate-tip { position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap; padding: 4px 10px; border-radius: 10px; background: #3B2A4F; color: #fff; font-size: 14px;
+  opacity: 0; transform: translateY(-4px); transition: opacity .15s, transform .15s; pointer-events: none; }
+.gate.tip .gate-tip { opacity: 1; transform: none; }
+.gate.tip { animation: gate-shake .35s; }
+@keyframes gate-shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+.gate.holding .ring { transition: stroke-dashoffset 2s linear; stroke-dashoffset: 0; }
+
+.panel-wrap { position: fixed; inset: 0; z-index: 200; background: #3B2A4F59; display: grid; place-items: center; padding: 24px; animation: fade-in .2s; }
+.panel {
+  width: min(880px, 100%); max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  background: #fff; border-radius: 24px; border: 3px solid var(--ink); padding: 0 28px 28px;
+  font-family: var(--ui); font-size: 16px; line-height: 1.55; color: var(--ink); -webkit-user-select: text; user-select: text;
+}
+.panel-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 12px; background: #fff; border-bottom: 2px solid #EEE7F6; z-index: 1; }
+.panel h2 { font-size: 24px; } .panel h2 small { font-size: 14px; color: var(--ink-soft); font-weight: 600; margin-left: 6px; }
+.panel h3 { font-size: 19px; margin: 22px 0 8px; } .panel h4 { font-size: 16px; margin: 14px 0 6px; }
+.panel section { border-bottom: 2px solid #F3EEF8; padding-bottom: 14px; }
+.p-note { color: var(--ink-soft); font-size: 15px; margin: 6px 0; }
+.p-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 44px; }
+.p-row input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--mint); }
+.p-row input[type=range] { width: 220px; accent-color: var(--mint); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button, .p-btn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; font-family: var(--ui); font-weight: 700; font-size: 15px; }
+.seg button.on { background: var(--mint); }
+.p-btn.primary { background: var(--sun); }
+.p-btn.danger { background: #FFD6D1; }
+.p-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.p-table th, .p-table td { padding: 7px 6px; border-bottom: 1px solid #EEE7F6; text-align: left; }
+.p-table th { color: var(--ink-soft); font-weight: 600; }
+.p-list { padding-left: 20px; font-size: 14px; }
+.seg.tabs { margin-top: 16px; } .seg.tabs button { min-height: 50px; font-size: 17px; padding: 0 22px; }
+.p-arts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.p-arts figure { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.p-arts img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); }
+a.p-btn { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
+
+/* 낱말 익힘 현황 */
+.p-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 8px; }
+.p-boxes div { background: #F6F1FB; border-radius: 12px; padding: 10px 8px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.p-boxes b { font-size: 22px; color: #3B2A4F; }
+.p-boxes span { font-size: 13px; color: #6B5B7B; }
+
+/* 한눈에(5차) */
+.p-sub { font-size: 14px; color: var(--ink-soft); font-weight: 600; margin-left: 6px; }
+.p-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
+.p-tiles div { background: #F6F1FB; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.p-tiles b { font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.p-tiles span { font-size: 13px; color: var(--ink-soft); }
+.p-chart { width: 100%; height: auto; display: block; }
+.p-chart-val { font-size: 13px; font-weight: 700; fill: var(--ink); font-family: var(--ui); }
+.p-chart-axis { font-size: 12px; fill: #8C7AAE; font-family: var(--ui); }
+.p-minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.p-mini { margin: 0; background: #FBF9FD; border-radius: 12px; padding: 8px 8px 2px; }
+.p-mini figcaption { font-size: 14px; font-weight: 700; } .p-mini figcaption b { color: #1F7A6E; }
+.p-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.p-chips span { background: #E6F7F4; border-radius: 999px; padding: 4px 10px; font-size: 14px; }
+.p-chips b { margin-left: 6px; color: #1F7A6E; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .p-minis, .p-tiles { grid-template-columns: 1fr; } }

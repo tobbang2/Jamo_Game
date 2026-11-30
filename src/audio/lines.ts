@@ -1,0 +1,32 @@
+// 앱이 말하는 모든 문장. 화면 코드는 문장을 직접 쓰지 않고 여기서 가져온다(녹음 목록의 원천).
+// 대사 원칙(한글게임에서): 짧고 따뜻하게, 한 번에 한 가지. 안내는 첫 판에만, 칭찬 문장은 자동으로 읽지 않는다.
+// 그림·테마 이름은 content.json에서 온다(allLines가 함께 모은다).
+import type { ContentManifest } from '../content/types';
+
+export const NAME = '연아';
+export const DOG = '멍이';
+export const CAT = '냥이';
+
+export const norm = (t: string) => t.replace(/\s+/g, ' ').trim();
+
+export const L = {
+  title: `${NAME}의 그림 놀이집`,
+  greet: `${NAME}야, 안녕! ${DOG}랑 ${CAT}랑 그림 놀이 하자!`,
+  /** 직소 첫 판에만(설정과 무관하게 앱을 처음 켠 뒤 한 번) */
+  jigsawIntro: '조각을 그림 자리에 쏙 맞춰 보자!',
+  /** 놀이 시간 알림: 집 화면으로 돌아왔을 때 한 번 */
+  restAsk: `${NAME}야, 이제 눈도 쉬어 볼까?`,
+  /** 버튼 이름(누르면 읽어 줌) */
+  again: '다시 하기',
+  more: '조각 더 많이',
+  pictures: '다른 그림',
+  /** 가로로 돌려 달라는 말(화면이 세로일 때 한 번) */
+  rotate: '아이패드를 옆으로 눕혀 줄래?',
+};
+
+/** 녹음 목록: 고정 대사 + 테마·그림 이름과 말 */
+export function allLines(content?: ContentManifest): string[] {
+  const fixed = Object.values(L).filter((v): v is string => typeof v === 'string');
+  const dyn = content ? content.themes.flatMap(t => [t.name, t.say, ...t.pictures.flatMap(p => [p.name, p.say])]) : [];
+  return [...new Set([...fixed, ...dyn].map(norm))];
+}

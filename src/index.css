@@ -1,0 +1,77 @@
+/* 원본: 한글게임 src/index.css(6d2184d) — 디자인 토큰을 그대로 쓴다(햇살 드는 놀이방: 크림 바탕, 잉크 선, 장난감 버튼) */
+@font-face {
+  font-family: 'Jua';
+  src: url('./assets/fonts/jua-ks.woff2') format('woff2');
+  font-display: block;
+}
+
+:root {
+  --ink: #3B2A4F;
+  --ink-soft: #7A6A8C;
+  --bg: #FFF5E1;
+  --bg-dot: #FFE9BE;
+  --paper: #FFFFFF;
+  --board: #DDF6EC;
+  --board-edge: #B6E9D6;
+  --sun: #FFCF4D;
+  --coral: #FF8A7A;
+  --mint: #4FD1AE;
+  --sky: #74C0FC;
+  --lilac: #B9A2FF;
+  --pink: #FF9FCB;
+  --ok: #2FBF71;
+  --hint: #FFB938;
+  --font: 'Jua', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --ui: 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --r-lg: 32px;
+  --r-md: 22px;
+  --press: 0 7px 0 var(--ink);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html, body, #root { height: 100%; }
+html, body { overflow: hidden; overscroll-behavior: none; }
+body {
+  position: fixed; inset: 0;
+  font-family: var(--font); color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 14%, transparent 15%), radial-gradient(var(--bg-dot) 14%, transparent 15%);
+  background-size: 64px 64px; background-position: 0 0, 32px 32px;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+}
+img, svg, canvas { -webkit-user-drag: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+.toy {
+  background: var(--paper); border: 4px solid var(--ink); border-radius: var(--r-md);
+  box-shadow: var(--press); transition: transform .08s, box-shadow .08s;
+}
+.toy:active, .toy.pressed { transform: translateY(5px); box-shadow: 0 2px 0 var(--ink); }
+.toy:focus-visible { outline: 4px solid var(--sky); outline-offset: 3px; }
+
+.screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 18px)
+           calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 18px);
+}
+.center-msg { align-items: center; justify-content: center; font-size: 28px; color: var(--ink-soft); }
+
+.bar { display: flex; align-items: center; gap: 12px; min-height: 64px; flex: 0 0 auto; }
+.game-bar { height: 92px; align-items: flex-end; padding-bottom: 6px; }
+.home-btn { width: 92px; height: 74px; display: grid; place-items: center; background: var(--sun); flex: none; }
+.home-btn svg { width: 42px; height: 42px; }
+
+@keyframes pop-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* 진단 표시 */
+.diag { position: fixed; right: 8px; bottom: 6px; z-index: 300; pointer-events: none; font: 600 12px/1.4 var(--ui); color: #fff;
+  background: #3B2A4Fcc; padding: 4px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+
+/* 세로 화면 안내 */
+.rotate-hint { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; gap: 24px; background: var(--bg); color: var(--ink); }
+.rotate-ipad { width: 180px; height: 180px; animation: rot-ipad 2.2s ease-in-out infinite; }
+.rotate-dog { width: 200px; }
+@keyframes rot-ipad { 0%, 25% { rotate: 0deg; } 55%, 100% { rotate: -90deg; } }

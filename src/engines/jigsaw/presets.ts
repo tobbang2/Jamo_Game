@@ -1,0 +1,57 @@
+// 직소 규칙 묶음(00-plan 7.2)과 성장 단계 프리셋(7.7). 새 기능은 엔진이 지원하고 여기서 켠다.
+export type CutStyle = 'square' | 'soft' | 'classic' | 'irregular';
+
+export interface JigsawRules {
+  cutStyle: CutStyle;
+  /** none: 회전 없음 · tap90: 누르면 90° · free: 손가락 둘로 자유 회전(이후) */
+  rotation: 'none' | 'tap90' | 'free';
+  /** 밑그림 진하기 0~0.5 */
+  ghost: number;
+  /** 붙는 범위(조각 크기 대비, 0.4 = 조각 크기의 40% 안이면 쏙) */
+  snap: number;
+  /** sorted: 쟁반에 정리 · scattered: 판 둘레에 흩뿌림(판 위에 아무 데나 내려놓기 허용) */
+  tray: 'sorted' | 'scattered';
+  /** 쟁반에 한 번에 보이는 조각 수(나머지는 놓을 때마다 채워짐) */
+  trayShow: number | 'all';
+  /** 테두리 조각을 먼저 */
+  edgeFirst: boolean;
+  /** 판 밖에서 조각끼리 붙기 */
+  join: boolean;
+  /** 가만히 있으면 맞출 조각 하나가 통통(초). 0 = 끔 */
+  hintAfterSec: number;
+}
+
+export type StageId = 'sprout' | 'leaf' | 'flower' | 'tree' | 'forest';
+
+export interface Stage { id: StageId; name: string; pieces: number[]; rules: JigsawRules }
+
+const base: JigsawRules = {
+  cutStyle: 'classic', rotation: 'none', ghost: 0.3, snap: 0.4, tray: 'sorted', trayShow: 'all',
+  edgeFirst: false, join: false, hintAfterSec: 20,
+};
+
+export const STAGES: readonly Stage[] = [
+  { id: 'sprout', name: '새싹', pieces: [6, 12], rules: base },
+  // 20조각부터는 쟁반에 다 펼치면 조각이 1/3 크기로 작아져서(1차 화면 확인) 12개씩 보여 준다
+  { id: 'leaf', name: '잎', pieces: [20, 24], rules: { ...base, ghost: 0.2, edgeFirst: true, trayShow: 12 } },
+  { id: 'flower', name: '꽃', pieces: [35, 48], rules: { ...base, ghost: 0.1, edgeFirst: true, trayShow: 8 } },
+  { id: 'tree', name: '나무', pieces: [48, 63], rules: { ...base, ghost: 0, edgeFirst: true, trayShow: 8, rotation: 'tap90' } },
+  { id: 'forest', name: '숲', pieces: [80, 108], rules: { ...base, ghost: 0, trayShow: 10, rotation: 'tap90', tray: 'scattered', join: true, cutStyle: 'irregular' } },
+];
+
+export const stage = (id: StageId) => STAGES.find(s => s.id === id)!;
+
+/** 1차: 새싹 단계. 조각 수 고르기는 6·12·20까지 열어 두고 iPad에서 확인한다. */
+export const DEFAULT_RULES: JigsawRules = stage('sprout').rules;
+
+/**
+ * 조각 수에 맞는 규칙: 그 조각 수를 가진 성장 단계의 규칙(여러 단계에 있으면 앞 단계).
+ * 단계에 없는 조각 수는 그보다 작은 조각 수를 가진 마지막 단계를 따른다.
+ * 1차에서는 성장 단계를 보호자가 고르지 않으므로 조각 수로 정한다(2차에서 보호자 단계 선택과 합친다).
+ */
+export function rulesFor(pieces: number): JigsawRules {
+  const exact = STAGES.find(s => s.pieces.includes(pieces));
+  if (exact) return exact.rules;
+  const lower = [...STAGES].reverse().find(s => Math.min(...s.pieces) <= pieces);
+  return (lower ?? STAGES[0]).rules;
+}

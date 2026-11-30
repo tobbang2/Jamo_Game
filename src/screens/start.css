@@ -1,0 +1,40 @@
+/* 원본: 한글게임 src/screens/start.css(6d2184d) */
+.start { align-items: center; justify-content: center; }
+.start-in { display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 2.6vh, 30px); }
+.start-dog { width: min(34vh, 56vw, 340px); }
+.title { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-weight: 400; }
+.title .gap { width: 18px; }
+.title .mag {
+  display: grid; place-items: center;
+  width: clamp(58px, 8.4vmin, 92px); height: clamp(58px, 8.4vmin, 92px);
+  font-size: clamp(36px, 5.6vmin, 62px); line-height: 1; color: var(--ink);
+  background: color-mix(in srgb, var(--c) 30%, #fff); border: 4px solid var(--ink); border-radius: 20px;
+  box-shadow: 0 6px 0 var(--ink), inset 0 -8px 0 color-mix(in srgb, var(--c) 45%, transparent);
+  transform: rotate(var(--r));
+}
+.start-btn {
+  display: flex; align-items: center; gap: .35em;
+  font-size: clamp(34px, 5.4vmin, 54px); padding: .32em 1.15em .32em .9em; border-radius: 999px;
+  background: var(--sun); border-width: 5px; box-shadow: 0 9px 0 var(--ink);
+  animation: start-pulse 1.8s ease-in-out infinite;
+}
+.start-btn svg { width: 1em; height: 1em; }
+.start-btn:active { box-shadow: 0 3px 0 var(--ink); transform: translateY(6px); }
+.start-note { font-family: var(--ui); font-weight: 700; font-size: 17px; color: var(--ink-soft); }
+@keyframes start-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
+@media (prefers-reduced-motion: reduce) { .start-btn { animation: none; } }
+
+.title .mag { cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.title .mag:active { transform: rotate(var(--r)) translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+
+/* 멍이와 냥이(5.1차) */
+.start-pets { display: flex; align-items: flex-end; justify-content: center; }
+.start-pets .start-dog { width: min(30vh, 40vw, 300px); }
+.start-pets .start-cat { width: min(26vh, 34vw, 260px); margin-left: -2%; }
+.start-pets .start-cat .dg-armR { animation-delay: .4s; }
+.start-bar { position: absolute; top: calc(env(safe-area-inset-top) + 14px); left: calc(env(safe-area-inset-left) + 18px); z-index: 5; }
+
+/* 그림 받기 상태(시작 화면 아래, 보호자용 작은 글자) */
+.art-status { font-family: var(--ui); font-weight: 700; font-size: 15px; color: var(--ink-soft); display: flex; align-items: center; gap: 10px; min-height: 24px; }
+.art-status .bar-out { width: 180px; height: 10px; border-radius: 5px; background: #fff; border: 2px solid var(--ink-soft); overflow: hidden; }
+.art-status .bar-in { height: 100%; background: var(--mint); transition: width .3s; }

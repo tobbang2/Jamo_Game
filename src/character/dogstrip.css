@@ -1,0 +1,29 @@
+/* 상단 바 강아지 길 */
+.dog-track { position: relative; flex: 1; min-width: 120px; height: 100%; align-self: stretch; }
+.dog-walker { position: absolute; left: 0; bottom: -6px; width: 92px; will-change: transform; }
+.strip-dog { width: 92px; cursor: pointer; }
+
+/* 걷기: 몸이 살짝 통통 튀고, 발을 번갈아 들고, 가는 쪽으로 기울고 눈도 그쪽을 본다 */
+.dog .dg-footL, .dog .dg-footR { transform-box: view-box; }
+.dog-walker.walking .dg-all { animation: dw-bob .44s ease-in-out infinite; }
+.dog-walker.walking .dg-footL { animation: dw-step .44s ease-in-out infinite; }
+.dog-walker.walking .dg-footR { animation: dw-step .44s ease-in-out infinite .22s; }
+.dog-walker.walking .dg-tail { animation-duration: .5s; }
+.dog-walker.walking .dg-armL { animation: dw-armL .44s ease-in-out infinite; }
+.dog-walker.walking .dg-armR { animation: dw-armR .44s ease-in-out infinite; }
+.dog-walker.right .dog svg { transform: rotate(4deg); }
+.dog-walker.left .dog svg { transform: rotate(-4deg); }
+.dog-walker.right .dg-eyes-open { transform: translateX(5px); }
+.dog-walker.left .dg-eyes-open { transform: translateX(-5px); }
+.dog-walker .dog svg { transition: transform .25s; }
+.dog-walker .dg-eyes-open { transition: transform .25s; }
+
+@keyframes dw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes dw-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes dw-armL { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(-6deg); } }
+@keyframes dw-armR { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-14deg); } }
+
+@media (prefers-reduced-motion: reduce) { .dog-walker.walking * { animation: none !important; } }
+
+/* 끄는 동안 멈춤(00-plan 7.5): SVG 부위 애니메이션은 WebKit에서 매 프레임 다시 그려지므로 */
+.dog-track.frozen .dog * { animation-play-state: paused !important; }

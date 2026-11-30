@@ -1,0 +1,32 @@
+// 캐릭터(강아지 멍이·고양이 냥이): 단일 SVG 원본(부위별 그룹, 같은 dg-* 이름)을 불러와 표정·동작 클래스를 바꾼다.
+import { tapProps } from '../ui/tap';
+import { useEffect, useMemo, useState } from 'react';
+import dogRaw from '../assets/art/dog.svg?raw';
+import catRaw from '../assets/art/cat.svg?raw';
+import { Voice } from '../audio/voice';
+import './dog.css';
+
+export type Mood = 'idle' | 'happy' | 'think' | 'surprise' | 'cheer' | 'wave';
+
+let seq = 0;
+
+export type Kind = 'dog' | 'cat';
+
+export function Dog({ mood = 'idle', talkWithVoice = true, className = '', onTap, label = '강아지', kind = 'dog' }:
+  { mood?: Mood; talkWithVoice?: boolean; className?: string; onTap?: () => void; label?: string; kind?: Kind }) {
+  const raw = kind === 'cat' ? catRaw : dogRaw;
+  // 한 화면에 강아지가 여럿이어도 clipPath id가 겹치지 않게
+  const html = useMemo(() => { const p = `d${++seq}-`; return raw.replace(/id="/g, `id="${p}`).replace(/url\(#/g, `url(#${p}`); }, [raw]);
+  const [talking, setTalking] = useState(false);
+  useEffect(() => (talkWithVoice ? Voice.onSpeaking(setTalking) : undefined), [talkWithVoice]);
+
+  const cls = `dog ${kind === 'cat' ? 'is-cat ' : ''}mood-${mood}${talking ? ' talking' : ''} ${className}`;
+  return onTap
+    ? <button type="button" className={cls} aria-label={label} {...(onTap ? tapProps(onTap) : {})} dangerouslySetInnerHTML={{ __html: html }} />
+    : <div className={cls} aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+/** 고양이 냥이: 강아지와 같은 몸짓. 말은 녹음 목소리 하나가 하므로 입은 움직이지 않는다(누가 말하는지 헷갈리지 않게). */
+export function Cat(props: Omit<Parameters<typeof Dog>[0], 'kind' | 'talkWithVoice'>) {
+  return <Dog {...props} kind="cat" talkWithVoice={false} label={props.label ?? '고양이 친구'} />;
+}

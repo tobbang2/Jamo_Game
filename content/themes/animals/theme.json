@@ -1,0 +1,21 @@
+{
+  "id": "animals",
+  "name": "동물·식물",
+  "say": "동물이랑 꽃",
+  "order": 2,
+  "icon": "bunny-garden",
+  "pictures": [
+    {
+      "id": "bunny-garden",
+      "name": "토끼",
+      "say": "꽃밭에 있는 토끼",
+      "file": "bunny-garden.jpg",
+      "credit": "Gemini 생성(2026-11-30)",
+      "addedAt": "2026-11-30",
+      "jigsaw": {
+        "maxPieces": 48
+      }
+    }
+  ],
+  "season": null
+}

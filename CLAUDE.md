@@ -17,7 +17,7 @@
 
 ## 단계별 승인
 - 차수마다 설계 문서(`docs/design/`)를 쓰고, 사용자의 iPad 확인과 승인을 받은 뒤 다음 차수로 간다.
-- 현재: **0차(설계 문서) 승인 대기.**
+- 0차(설계) 승인 2026-11-30. 현재: **1차(직소 수직 슬라이스) iPad 확인 대기** — `docs/design/01-slice1.md`.
 
 ## 한글게임에서 가져온 원칙
 - 틀려도 부드럽게: 경고음·빨간 강조 없음. 틀린 자리에 놓은 조각은 살짝 흔들리며 쟁반으로 돌아간다.
@@ -57,12 +57,20 @@
 ## 콘텐츠 규칙
 - 테마 = `content/themes/<theme-id>/` 폴더 하나(`theme.json` + 그림). 형식은 `docs/design/00-plan.md` 4장.
 - 그림 규격: 4:3 가로, 원본 2048×1536 이상 권장(작으면 확대 처리). **넣을 때 `npm run images`로 한 번 변환해 결과(`public/art/<id>.<해시>.webp`, 썸네일 480×360)를 커밋**한다. CI에서 다시 변환하지 않는다(도구 버전 차이로 그림 전체 재다운로드 방지).
-- `maxPieces`는 조각 단서 지도(밋밋한 칸 비율)를 보고 정한다.
+- `maxPieces`는 그림이 버틸 수 있는 조각 수(아이 나이는 성장 단계가 맡음). 조각 단서 지도의 밋밋한 칸·헷갈리는 칸 비율을 보고 정한다(기준: 둘 다 20% 이하, 1차 iPad 확인 뒤 조정).
 - 명화는 CC0 소장처(메트로폴리탄·미국 국립미술관·레이크스·시카고 미술관) 파일만. 공공누리 그림은 출처 조건을 `credit`에.
 - 그림을 넣을 때: 화면 구석의 생성 도구 표시(로고) 없는지 확인, 무섭거나 어두운 장면·글자가 든 그림 제외, `maxPieces`(어울리는 최대 조각 수)를 직접 보고 매긴다.
 - 모드별 재료(선화·찾을 대상 위치·바꾼 그림)는 선택 항목. 재료가 없는 그림은 그 모드에 나타나지 않는다.
 - 추가 후 `npm run validate`와 `npm test` 통과.
 
-## 명령 (1차에서 만든다)
-- `npm run dev` / `npm run build` / `npm test` / `npm run validate`
-- `npm run images` — 원본 그림 → 앱용 WebP·썸네일
+## 명령
+- `npm run dev` / `npm run build`(JAMO_CHANNEL=stable|next, 없으면 dev) / `npm test` / `npm run lint`(경고 0) / `npm run validate`
+- 그림 넣기: `npm run images -- import <파일> <테마>/<id>` → theme.json에 항목 추가 → `npm run images`(변환·조각 단서 지도·content.json) → `generated/contact.png`를 직접 본다
+- 브라우저 시험: `npm run build && npx playwright test` (개발 환경은 `CHROME_PATH=/usr/bin/google-chrome`)
+- 두 갈래 시험: `scripts/build-site.sh . [stable 소스]` → `npx playwright test -c playwright.site.config.ts`
+- 시험 도구는 앱의 CSP를 우회해야 페이지 안 코드를 실행할 수 있다(`bypassCSP`). CSP 자체는 `csp.spec.ts`가 우회 없이 확인.
+- 화면 확인: 시험 도우미 `window.__jamo`(조각 위치·정답 위치), `window.__diag()`(프레임·자르기 시간)
+
+## 구조 메모(1차)
+- 직소 화면 = `screens/jigsaw/JigsawScreen.tsx`(위 막대·완성 화면, React) + `controller.ts`(조각 층, React 밖) + `render.ts`(조각 비트맵) + `layout.ts`(배치 계산).
+- 규칙은 `rulesFor(조각 수)`(presets.ts). 2차에서 보호자의 성장 단계 선택과 합친다.

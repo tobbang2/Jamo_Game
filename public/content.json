@@ -1,0 +1,57 @@
+{
+  "version": "92b1e9aa98",
+  "themes": [
+    {
+      "id": "masterpieces",
+      "name": "명화",
+      "say": "명화",
+      "order": 1,
+      "icon": "",
+      "season": null,
+      "pictures": []
+    },
+    {
+      "id": "animals",
+      "name": "동물·식물",
+      "say": "동물이랑 꽃",
+      "order": 2,
+      "icon": "bunny-garden",
+      "season": null,
+      "pictures": [
+        {
+          "id": "bunny-garden",
+          "source": "builtin",
+          "name": "토끼",
+          "say": "꽃밭에 있는 토끼",
+          "credit": "Gemini 생성(2026-11-30)",
+          "art": "art/bunny-garden.ddc16087.webp",
+          "thumb": "art/bunny-garden.t.92c2ed80.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "town",
+      "name": "우리 동네",
+      "say": "우리 동네",
+      "order": 3,
+      "icon": "",
+      "season": null,
+      "pictures": []
+    }
+  ],
+  "files": [
+    {
+      "path": "art/bunny-garden.ddc16087.webp",
+      "bytes": 319000
+    },
+    {
+      "path": "art/bunny-garden.t.92c2ed80.webp",
+      "bytes": 32706
+    }
+  ]
+}

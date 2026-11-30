@@ -1,0 +1,67 @@
+/* 강아지 애니메이션 원칙: transform·opacity만 사용, 부드러운 ease, 과장된 움직임은 축하 때만 */
+.dog { display: block; padding: 0; background: none; border: 0; line-height: 0; }
+.dog svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dog .dg-all, .dog .dg-head, .dog .dg-armL, .dog .dg-armR, .dog .dg-tail, .dog .dg-earL, .dog .dg-earR { transform-box: view-box; }
+.dog .dg-head { transform-origin: 120px 156px; animation: dg-tilt 4.2s ease-in-out infinite; }
+.dog .dg-armL { transform-origin: 77px 178px; transform: rotate(8deg); transition: transform .3s; }
+.dog .dg-armR { transform-origin: 163px 178px; transform: rotate(-8deg); transition: transform .3s; }
+.dog .dg-tail { transform-origin: 158px 206px; animation: dg-wag 1.1s ease-in-out infinite; }
+.dog .dg-earL { transform-origin: 64px 60px; animation: dg-earL 4.2s ease-in-out infinite; }
+.dog .dg-earR { transform-origin: 176px 60px; animation: dg-earR 4.2s ease-in-out infinite; }
+.dog .dg-blink { transform-box: fill-box; transform-origin: center; animation: dg-blink 4.8s infinite; }
+.dog .dg-all { animation: dg-breathe 3s ease-in-out infinite; }
+
+/* 말하기: 입 열고 닫기 */
+.dog.talking .dg-mouth-open { display: inline; animation: dg-talkA .32s steps(1) infinite; }
+.dog.talking .dg-mouth-closed { animation: dg-talkB .32s steps(1) infinite; }
+.dog.talking .dg-head { animation: dg-nod .64s ease-in-out infinite; }
+
+/* 행복 */
+.dog.mood-happy .dg-eyes-open, .dog.mood-cheer .dg-eyes-open, .dog.mood-wave .dg-eyes-open { display: none; }
+.dog.mood-happy .dg-eyes-happy, .dog.mood-cheer .dg-eyes-happy, .dog.mood-wave .dg-eyes-happy { display: inline; }
+.dog.mood-happy .dg-mouth-closed, .dog.mood-cheer .dg-mouth-closed { display: none; }
+.dog.mood-happy .dg-mouth-open, .dog.mood-cheer .dg-mouth-open { display: inline; animation: none; }
+.dog.mood-happy .dg-tail, .dog.mood-cheer .dg-tail { animation-duration: .45s; }
+.dog.mood-happy .dg-all { animation: dg-bounce .9s ease-in-out infinite; }
+
+/* 생각 */
+.dog.mood-think .dg-eyes-open { display: none; }
+.dog.mood-think .dg-eyes-up, .dog.mood-think .dg-brows { display: inline; }
+.dog.mood-think .dg-head { animation: none; transform: rotate(-9deg); transition: transform .4s; }
+.dog.mood-think .dg-armR { transform: rotate(-112deg); }
+.dog.mood-think .dg-tail { animation-duration: 2.4s; }
+
+/* 놀람 */
+.dog.mood-surprise .dg-eyes-open, .dog.mood-surprise .dg-mouth-closed { display: none; }
+.dog.mood-surprise .dg-eyes-wide, .dog.mood-surprise .dg-mouth-o, .dog.mood-surprise .dg-brows { display: inline; }
+.dog.mood-surprise .dg-earL { animation: none; transform: rotate(16deg); }
+.dog.mood-surprise .dg-earR { animation: none; transform: rotate(-16deg); }
+.dog.mood-surprise .dg-all { animation: dg-jolt .4s ease-out; }
+
+/* 인사 */
+.dog.mood-wave .dg-armR { animation: dg-wave 1.1s ease-in-out infinite; }
+
+/* 응원·축하 */
+.dog.mood-cheer .dg-armL { animation: dg-cheerL 1.4s ease-in-out infinite; }
+.dog.mood-cheer .dg-armR { animation: dg-cheerR 1.4s ease-in-out infinite; }
+.dog.mood-cheer .dg-all { animation: dg-hop 1.4s ease-in-out infinite; }
+
+@keyframes dg-tilt { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes dg-nod { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(1.5deg) translateY(2px); } }
+@keyframes dg-wag { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
+@keyframes dg-earL { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(4deg); } }
+@keyframes dg-earR { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@keyframes dg-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes dg-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes dg-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes dg-jolt { 0% { transform: translateY(0); } 40% { transform: translateY(-14px); } 100% { transform: translateY(0); } }
+@keyframes dg-talkA { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes dg-talkB { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes dg-wave { 0%, 100% { transform: rotate(-135deg); } 50% { transform: rotate(-165deg); } }
+@keyframes dg-cheerL { 0%, 100% { transform: rotate(150deg); } 50% { transform: rotate(125deg); } }
+@keyframes dg-cheerR { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-125deg); } }
+@keyframes dg-hop { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-20px); } 55% { transform: translateY(0); } 70% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dog .dg-all, .dog .dg-head, .dog .dg-tail, .dog .dg-earL, .dog .dg-earR { animation: none !important; }
+}

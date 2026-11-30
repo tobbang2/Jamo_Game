@@ -1,0 +1,66 @@
+// 콘텐츠 검사(CI에서 맨 먼저): 그림 id 영구성, 원본·변환 결과·content.json이 서로 맞는지.
+// 실패하면 배포하지 않는다. 변환은 하지 않는다(00-plan 6.2: 넣을 때 한 번만).
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { ART_DIR, IDS_FILE, LOCK_FILE, MANIFEST_FILE, PARAMS_KEY, THEMES_DIR, buildManifest, readJson, readThemes, sha, srcPath, type Lock } from './content-lib.ts';
+import { GRIDS } from '../src/engines/jigsaw/grid.ts';
+
+const errors: string[] = [], warns: string[] = [];
+const err = (m: string) => errors.push(m), warn = (m: string) => warns.push(m);
+
+const themes = readThemes();
+const lock = readJson<Lock>(LOCK_FILE, {});
+const lockedIds = readJson<string[]>(IDS_FILE, []);
+const seen = new Map<string, string>();
+
+for (const t of themes) {
+  if (!existsSync(join(THEMES_DIR, t.id, 'theme.json'))) err(`테마 폴더 이름과 id가 다름: ${t.id}`);
+  if (!t.name?.trim() || !t.say?.trim()) err(`테마 이름·말 없음: ${t.id}`);
+  for (const p of t.pictures) {
+    const where = `${t.id}/${p.id}`;
+    if (!/^[a-z0-9-]+$/.test(p.id)) err(`그림 id 형식(영문 소문자·숫자·-): ${where}`);
+    if (seen.has(p.id)) err(`그림 id 중복: ${p.id} (${seen.get(p.id)}, ${t.id})`);
+    seen.set(p.id, t.id);
+    if (!p.name?.trim() || !p.say?.trim()) err(`그림 이름·말 없음: ${where}`);
+    if (!p.credit?.trim()) err(`출처(credit) 없음: ${where}`);
+    if (!GRIDS.some(g => g.pieces === p.jigsaw?.maxPieces)) err(`maxPieces는 격자 조각 수 중 하나여야 함: ${where} (${p.jigsaw?.maxPieces})`);
+    const sp = srcPath(t.id, p.file);
+    if (!existsSync(sp)) { err(`원본 없음: ${sp}`); continue; }
+    const l = lock[p.id];
+    if (!l) { err(`변환 안 됨: ${where} → npm run images`); continue; }
+    if (l.src !== sha(readFileSync(sp))) err(`원본이 바뀌었는데 변환 안 됨: ${where} → npm run images`);
+    if (l.params !== PARAMS_KEY) err(`변환 설정이 바뀌었는데 변환 안 됨: ${where} → npm run images`);
+    for (const f of [l.art, l.thumb]) {
+      const fp = join(ART_DIR, f);
+      if (!existsSync(fp)) { err(`변환 결과 없음: art/${f}`); continue; }
+      const h = f.split('.').at(-2)!;
+      if (!sha(readFileSync(fp)).startsWith(h)) err(`파일 이름의 해시와 내용이 다름: art/${f}`);
+    }
+    if (l.srcW < 1500) warn(`원본 해상도 낮음(가로 ${l.srcW}px, 확대해서 씀): ${where} — iPad에서 선명도 확인`);
+  }
+}
+
+// 그림 id는 영구 키: 한 번 들어간 id는 지울 수 없다(빼려면 hidden: true)
+for (const id of lockedIds) if (!seen.has(id)) err(`사라진 그림 id: ${id} — 기록·스티커가 이 id를 가리킵니다. 지우지 말고 "hidden": true로`);
+
+// public/art에 목록 밖 파일이 없어야 한다
+const used = new Set(Object.values(lock).flatMap(l => [l.art, l.thumb]));
+if (existsSync(ART_DIR)) for (const f of readdirSync(ART_DIR)) if (!used.has(f)) err(`쓰지 않는 그림 파일: art/${f} → npm run images`);
+
+// content.json이 지금 원본과 맞는가
+if (!errors.length) {
+  try {
+    const want = buildManifest(themes, lock, p => statSync(join(process.cwd(), 'public', p)).size);
+    const have = readJson<unknown>(MANIFEST_FILE, null);
+    if (JSON.stringify(want) !== JSON.stringify(have)) err('public/content.json이 원본과 다름 → npm run images');
+  } catch (e) { err(String((e as Error).message)); }
+}
+
+const pics = themes.reduce((a, t) => a + t.pictures.filter(p => !p.hidden).length, 0);
+for (const w of warns) console.log(`주의: ${w}`);
+if (errors.length) {
+  for (const e of errors) console.error(`오류: ${e}`);
+  console.error(`\n검사 실패(${errors.length}건)`);
+  process.exit(1);
+}
+console.log(`검사 통과: 테마 ${themes.length}개, 그림 ${pics}장`);
