@@ -28,6 +28,10 @@ describe('격자', () => {
     expect(choicesAround(5, 24)).toEqual({ pieces: [12, 20, 24], recommended: 24 });
     expect(choicesAround(2, 12)).toEqual({ pieces: [6, 12], recommended: 12 });
     expect(maxStepFor(35)).toBe(4);
+    // 아이 나이 상한: 그림이 80·108을 버텨도 35까지만
+    expect(maxStepFor(108)).toBe(4);
+    expect(maxStepFor(80, 108)).toBe(7);
+    expect(choicesAround(8, 108)).toEqual({ pieces: [20, 24, 35], recommended: 35 });
   });
   it('조각 수에 맞는 규칙: 12는 새싹, 20은 잎(12개씩), 35는 꽃, 63은 나무', () => {
     expect(rulesFor(12)).toBe(STAGES[0].rules);

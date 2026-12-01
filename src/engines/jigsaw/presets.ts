@@ -26,22 +26,23 @@ export type StageId = 'sprout' | 'leaf' | 'flower' | 'tree' | 'forest';
 export interface Stage { id: StageId; name: string; pieces: number[]; rules: JigsawRules }
 
 const base: JigsawRules = {
-  cutStyle: 'classic', rotation: 'none', ghost: 0.3, snap: 0.4, tray: 'sorted', trayShow: 'all',
+  // 밑그림: 1차 iPad 확인에서 "다소 진하다"(2026-12-01) → 0.3에서 0.2로, 다음 단계들도 같은 비율로 낮춤
+  cutStyle: 'classic', rotation: 'none', ghost: 0.2, snap: 0.4, tray: 'sorted', trayShow: 'all',
   edgeFirst: false, join: false, hintAfterSec: 20,
 };
 
 export const STAGES: readonly Stage[] = [
   { id: 'sprout', name: '새싹', pieces: [6, 12], rules: base },
   // 20조각부터는 쟁반에 다 펼치면 조각이 1/3 크기로 작아져서(1차 화면 확인) 12개씩 보여 준다
-  { id: 'leaf', name: '잎', pieces: [20, 24], rules: { ...base, ghost: 0.2, edgeFirst: true, trayShow: 12 } },
-  { id: 'flower', name: '꽃', pieces: [35, 48], rules: { ...base, ghost: 0.1, edgeFirst: true, trayShow: 8 } },
+  { id: 'leaf', name: '잎', pieces: [20, 24], rules: { ...base, ghost: 0.13, edgeFirst: true, trayShow: 12 } },
+  { id: 'flower', name: '꽃', pieces: [35, 48], rules: { ...base, ghost: 0.07, edgeFirst: true, trayShow: 8 } },
   { id: 'tree', name: '나무', pieces: [48, 63], rules: { ...base, ghost: 0, edgeFirst: true, trayShow: 8, rotation: 'tap90' } },
   { id: 'forest', name: '숲', pieces: [80, 108], rules: { ...base, ghost: 0, trayShow: 10, rotation: 'tap90', tray: 'scattered', join: true, cutStyle: 'irregular' } },
 ];
 
 export const stage = (id: StageId) => STAGES.find(s => s.id === id)!;
 
-/** 1차: 새싹 단계. 조각 수 고르기는 6·12·20까지 열어 두고 iPad에서 확인한다. */
+/** 1차: 새싹 단계. 아이에게 내는 조각 수는 grid.ts의 CHILD_MAX_PIECES(35)까지. 나무·숲 단계는 엔진에 남겨 두고 쓰지 않는다. */
 export const DEFAULT_RULES: JigsawRules = stage('sprout').rules;
 
 /**

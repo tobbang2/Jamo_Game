@@ -13,6 +13,13 @@ export const GRIDS: readonly Grid[] = [
   { pieces: 108, cols: 12, rows: 9 },
 ];
 
+/**
+ * 아이에게 내는 조각 수의 상한(보호자 결정 2026-12-01, 1차 iPad 확인):
+ * 만 4세 전후 기준. 6조각은 쉽게 해내고 80조각은 너무 오래 걸려 의미가 없다 → 35조각(7×5)까지만.
+ * 엔진은 108조각까지 그대로 지원하고, 아이가 자라면 이 숫자만 올린다. 그림의 maxPieces는 그림이 버티는 한도라 따로 둔다.
+ */
+export const CHILD_MAX_PIECES = 35;
+
 /** 그림 비율(가로/세로). 모든 그림은 4:3 */
 export const ASPECT = 4 / 3;
 
@@ -25,10 +32,11 @@ export function gridFor(pieces: number): Grid {
 /** 조각 수 → 자동 조절 단계(GRIDS 칸 번호) */
 export const stepOf = (pieces: number) => GRIDS.findIndex(g => g.pieces === pieces);
 
-/** 그림이 허락하는 가장 높은 단계 */
-export const maxStepFor = (maxPieces: number) => {
+/** 그림이 허락하고(maxPieces) 아이 나이 상한(CHILD_MAX_PIECES)을 넘지 않는 가장 높은 단계 */
+export const maxStepFor = (maxPieces: number, childMax = CHILD_MAX_PIECES) => {
+  const cap = Math.min(maxPieces, childMax);
   let s = 0;
-  GRIDS.forEach((g, i) => { if (g.pieces <= maxPieces) s = i; });
+  GRIDS.forEach((g, i) => { if (g.pieces <= cap) s = i; });
   return s;
 };
 
