@@ -1,0 +1,37 @@
+{
+  "engine": "elevenlabs",
+  "voice": "Sujin",
+  "voiceId": "pMGmTiH3eBuKZ8CJ6GxY",
+  "model": "eleven_v4_turbo",
+  "stability": 0.6,
+  "similarity": 0.75,
+  "tags": "src/audio/direction.ts",
+  "lines": 96,
+  "ofLines": 96,
+  "scope": "all",
+  "helperBuild": "202612011159-d96e15f6",
+  "helperMode": "all",
+  "createdAt": "2026-12-01T13:47:39.598Z",
+  "flagged": [],
+  "overrides": {},
+  "quiet": [],
+  "short": [],
+  "long": [],
+  "outliers": [
+    "추수",
+    "토끼"
+  ],
+  "failed": [],
+  "polished": {
+    "loudness": {
+      "I": -18.0,
+      "TP": -1.5,
+      "LRA": 11.0
+    },
+    "trim": "앞 0.03초·뒤 0.12초",
+    "mp3": "44.1kHz mono 96kbps",
+    "ok": 96,
+    "of": 96
+  },
+  "excludedSilent": []
+}
