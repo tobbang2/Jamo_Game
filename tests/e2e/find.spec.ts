@@ -1,17 +1,17 @@
 // 3차 찾기 놀이: 놀이 고르기 → 숨은 그림 찾기(엉뚱한 곳·다 찾기·기록)
 import { expect, test } from '@playwright/test';
-import { prefixOf, readKv } from './helpers';
+import { openTheme, prefixOf, readKv } from './helpers';
 
 test('재료가 있는 그림은 놀이 고르기가 뜨고, 숨은 그림을 다 찾으면 끝나고 기록이 남는다', async ({ page }) => {
   await page.goto('/');
   await page.locator('.start-btn').click({ force: true });
-  const c = await page.evaluate(async () => (await (await fetch('content.json')).json()) as { themes: { id: string; pictures: { id: string; seek?: { say: string; spots: number[][] }[] }[] }[] });
+  const c = await page.evaluate(async () => (await (await fetch('content.json')).json()) as { themes: { id: string; name: string; group: string; pictures: { id: string; seek?: { say: string; spots: number[][] }[] }[] }[] });
   const ti = c.themes.findIndex(t => t.pictures.some(p => p.seek?.length));
   expect(ti).toBeGreaterThanOrEqual(0);
   const theme = c.themes[ti];
   const pi = theme.pictures.findIndex(p => p.seek?.length);
   const pic = theme.pictures[pi];
-  await page.locator('.theme-card').nth(ti).click({ force: true });
+  await openTheme(page, theme);
   // 6장 넘으면 쪽을 넘긴다
   for (let i = 0; i < Math.floor(pi / 6); i++) await page.locator('.pic-turn.next').click({ force: true });
   const card = page.locator('.pic-card').nth(pi % 6);

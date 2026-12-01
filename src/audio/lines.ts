@@ -22,6 +22,14 @@ export const L = {
   pictures: '다른 그림',
   /** 스티커북 화면 제목(누르면 읽어 줌) */
   stickers: '스티커북',
+  /** 시작 화면 업데이트 확인(누르면 결과를 읽어 줌) */
+  updCheck: '업데이트 확인',
+  updLatest: '최신 버전이에요',
+  updNew: '새 버전을 받고 있어요',
+  updOffline: '인터넷에 연결되지 않았어요',
+  /** 홈의 큰 갈래(누르면 읽어 줌) */
+  groupArt: '명화',
+  groupCreative: '창작',
   /** 놀이 이름(놀이 고르기 단추를 누르면 읽어 줌, 3차) */
   modeJigsaw: '퍼즐 맞추기',
   modeSeek: '숨은 그림 찾기',

@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { drag, homeOf, solve, startPuzzle, state } from './helpers';
+import { openFirstTheme, drag, homeOf, solve, startPuzzle, state } from './helpers';
 
 const placedOf = async (page: Page) => (await state(page)).groups.filter(g => g.placed).length;
 
@@ -31,13 +31,13 @@ test('하다 만 퍼즐은 그림에 고리가 달리고, 누르면 고르기 �
   await startPuzzle(page, 12);
   await placeTwo(page);
   await page.locator('.jg-bar .home-btn').click({ force: true });
-  await page.locator('.theme-card').first().click({ force: true });
+  await openFirstTheme(page);
   const ring = page.locator('.pic-card').first().locator('.pic-resume');
   await expect(ring).toBeVisible();
   // 앱을 새로 열어도 남아 있다
   await page.reload();
   await page.locator('.start-btn').click({ force: true });
-  await page.locator('.theme-card').first().click({ force: true });
+  await openFirstTheme(page);
   await expect(ring).toBeVisible();
   await page.locator('.pic-card').first().click({ force: true });
   await expect(page.locator('.choice')).toHaveCount(0);
@@ -68,7 +68,7 @@ test('완성한 그림은 스티커북에 색으로 붙는다', async ({ page })
     expect(right).toBeLessThanOrEqual(arrow.x);
   }
   await page.locator('.stickers .home-btn').click({ force: true });
-  await page.locator('.theme-card').first().click({ force: true });
+  await openFirstTheme(page);
   await page.locator('.pic-card').first().click({ force: true });
   await page.locator('.choice[aria-label="6조각"]').click({ force: true });
   await page.waitForFunction(() => !!(window as unknown as { __jamo?: { state: () => unknown } }).__jamo?.state());
@@ -82,20 +82,20 @@ test('완성한 그림은 스티커북에 색으로 붙는다', async ({ page })
 test('보호자가 숨긴 그림은 아이 화면에 나오지 않고, 다시 켜면 돌아온다', async ({ page }) => {
   await page.goto('/');
   await page.locator('.start-btn').click({ force: true });
-  await page.locator('.theme-card').first().click({ force: true });
+  await openFirstTheme(page);
   const first = await page.locator('.pic-card').first().getAttribute('aria-label');
   await page.locator('.pictures .home-btn').click({ force: true });
   await openParent(page);
   const item = page.locator('.p-hide-item').first();
   await item.locator('input').uncheck();
   await page.locator('.panel .p-btn.primary', { hasText: '닫기' }).click();
-  await page.locator('.theme-card').first().click({ force: true });
+  await openFirstTheme(page);
   await expect(page.locator('.pic-card').first()).not.toHaveAttribute('aria-label', first!);
   await page.locator('.pictures .home-btn').click({ force: true });
   await openParent(page);
   await item.locator('input').check();
   await page.locator('.panel .p-btn.primary', { hasText: '닫기' }).click();
-  await page.locator('.theme-card').first().click({ force: true });
+  await openFirstTheme(page);
   await expect(page.locator('.pic-card').first()).toHaveAttribute('aria-label', first!);
 });
 

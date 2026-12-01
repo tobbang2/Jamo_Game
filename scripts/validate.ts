@@ -14,6 +14,7 @@ const lockedIds = readJson<string[]>(IDS_FILE, []);
 const seen = new Map<string, string>();
 
 for (const t of themes) {
+  if (t.group !== 'art' && t.group !== 'creative') err(`테마 갈래(group)는 art 또는 creative: ${t.id}`);
   if (!existsSync(join(THEMES_DIR, t.id, 'theme.json'))) err(`테마 폴더 이름과 id가 다름: ${t.id}`);
   if (!t.name?.trim() || !t.say?.trim()) err(`테마 이름·말 없음: ${t.id}`);
   for (const p of t.pictures) {

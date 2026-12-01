@@ -1,4 +1,5 @@
-// 홈: 테마 카드(그림이 있는 테마만). 카드 그림은 그 테마의 대표 그림 썸네일 — 글자를 몰라도 고를 수 있게.
+// 홈: 처음엔 큰 갈래 두 개(명화 · 창작), 갈래를 누르면 그 안의 테마 카드(명화 = 서양미술·동양미술, 창작 = 동물·동네·동화·여행…).
+// 카드 그림은 대표 그림 썸네일(갈래 카드는 안의 테마 대표 그림 4장 모음) — 글자를 몰라도 고를 수 있게.
 import { Dog, Cat } from '../character/Dog';
 import { Voice } from '../audio/voice';
 import { Sfx } from '../audio/sfx';
@@ -7,15 +8,29 @@ import { ParentGate } from '../parent/ParentGate';
 import { tapProps } from '../ui/tap';
 import { artUrl } from '../content/art';
 import { playableThemes, themeIcon, type Content } from '../content/load';
-import type { Theme } from '../content/types';
+import type { Theme, ThemeGroup } from '../content/types';
 import './home.css';
 
-export function HomeScreen({ content, onTheme, onOpenParent, onStickers }: { content: Content; onTheme: (t: Theme) => void; onOpenParent: () => void; onStickers: () => void }) {
-  const themes = playableThemes(content);
+const GROUPS: { id: ThemeGroup; name: string }[] = [{ id: 'art', name: L.groupArt }, { id: 'creative', name: L.groupCreative }];
+
+export function HomeScreen({ content, group, onGroup, onTheme, onOpenParent, onStickers }: {
+  content: Content; group: ThemeGroup | null; onGroup: (g: ThemeGroup | null) => void;
+  onTheme: (t: Theme) => void; onOpenParent: () => void; onStickers: () => void;
+}) {
+  const all = playableThemes(content);
+  const groups = GROUPS.filter(g => all.some(t => t.group === g.id));
+  // 갈래가 하나뿐이면(그림을 숨겨서 등) 바로 그 테마들
+  const cur = group ?? (groups.length === 1 ? groups[0].id : null);
+  const themes = cur ? all.filter(t => t.group === cur) : [];
   return (
     <section className="screen home">
       <header className="home-bar">
         <ParentGate onOpen={onOpenParent} />
+        {cur && groups.length > 1 && (
+          <button type="button" className="toy back-btn" aria-label="뒤로" {...tapProps(() => { Sfx.pop(); onGroup(null); })}>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 10 L15 24 L29 38" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+        )}
         <button type="button" className="toy sticker-btn" aria-label={L.stickers} {...tapProps(() => { Sfx.pop(); void Voice.say(L.stickers); onStickers(); })}>
           {/* 스티커북: 별 스티커가 붙은 책 */}
           <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -25,7 +40,21 @@ export function HomeScreen({ content, onTheme, onOpenParent, onStickers }: { con
           </svg>
         </button>
       </header>
-      <div className={`home-cards n${themes.length}`}>
+      {!cur && (
+        <div className={`home-cards n${groups.length} groups`}>
+          {groups.map((g, i) => {
+            const icons = all.filter(t => t.group === g.id).map(themeIcon).filter(Boolean).slice(0, 4);
+            return (
+              <button key={g.id} type="button" className={`toy theme-card group-card g-${g.id}`} style={{ '--tilt': `${i % 2 ? 1.5 : -1.5}deg` } as React.CSSProperties}
+                aria-label={g.name} {...tapProps(() => { void Voice.say(g.name); onGroup(g.id); })}>
+                <span className={`theme-art collage c${icons.length}`}>{icons.map(p => <img key={p!.id} src={artUrl(p!.thumb)} alt="" draggable={false} />)}</span>
+                <span className="theme-name">{g.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {cur && <div className={`home-cards n${themes.length}`}>
         {themes.map((t, i) => {
           const icon = themeIcon(t);
           return (
@@ -36,7 +65,7 @@ export function HomeScreen({ content, onTheme, onOpenParent, onStickers }: { con
             </button>
           );
         })}
-      </div>
+      </div>}
       <div className="home-pets" aria-hidden="true">
         <Dog mood="idle" talkWithVoice className="home-dog" />
         <Cat mood="idle" className="home-dog home-cat" />

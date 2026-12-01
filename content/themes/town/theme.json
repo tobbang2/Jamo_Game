@@ -2,7 +2,8 @@
   "id": "town",
   "name": "우리 동네",
   "say": "우리 동네",
-  "order": 3,
+  "order": 4,
+  "group": "creative",
   "icon": "fire-station",
   "pictures": [
     {

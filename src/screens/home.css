@@ -25,3 +25,13 @@
 .home-bar { display: flex; align-items: flex-start; justify-content: space-between; right: calc(env(safe-area-inset-right) + 18px); }
 .sticker-btn { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 28px; background: var(--sun); }
 .sticker-btn svg { width: 62px; height: 62px; }
+
+/* 큰 갈래(명화·창작): 카드 그림은 안의 테마 대표 그림 모음 */
+.home-cards.groups .theme-card { width: clamp(320px, 36vw, 480px); }
+.theme-art.collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; background: var(--ink); }
+.theme-art.collage img { width: 100%; height: 100%; object-fit: cover; }
+.theme-art.collage.c1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.theme-art.collage.c2 { grid-template-rows: 1fr; }
+.theme-art.collage.c3 img:first-child { grid-row: span 2; }
+.back-btn { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 28px; background: var(--paper); margin-right: auto; margin-left: 12px; }
+.back-btn svg { width: 54px; height: 54px; }

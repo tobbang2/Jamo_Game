@@ -38,3 +38,22 @@
 .art-status { font-family: var(--ui); font-weight: 700; font-size: 15px; color: var(--ink-soft); display: flex; align-items: center; gap: 10px; min-height: 24px; }
 .art-status .bar-out { width: 180px; height: 10px; border-radius: 5px; background: #fff; border: 2px solid var(--ink-soft); overflow: hidden; }
 .art-status .bar-in { height: 100%; background: var(--mint); transition: width .3s; }
+
+/* 명화 배경(2026-12-01): 그림 위에 크림색을 얇게 덮어 제목·단추가 잘 보이게 */
+.start { background-image: linear-gradient(rgb(255 248 235 / .3), rgb(255 248 235 / .42)), var(--start-bg); background-size: cover; background-position: center; }
+.start-in { padding: 18px 34px 22px; border-radius: 40px; background: rgb(255 248 235 / .72); box-shadow: 0 10px 40px rgb(59 42 79 / .18); }
+.start-credit { position: absolute; left: calc(env(safe-area-inset-left) + 20px); bottom: calc(env(safe-area-inset-bottom) + 14px); margin: 0;
+  font-family: var(--ui); font-size: 13px; font-weight: 700; color: var(--ink); background: rgb(255 248 235 / .8); padding: 4px 10px; border-radius: 10px; }
+
+/* 업데이트 확인(오른쪽 아래, 보호자용 작은 단추) */
+.upd { position: absolute; right: calc(env(safe-area-inset-right) + 20px); bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; align-items: center; gap: 12px;
+  font-family: var(--ui); font-weight: 700; }
+.upd-btn { display: flex; align-items: center; gap: 8px; font-size: 17px; padding: 10px 16px; border-radius: 18px; background: var(--paper); }
+.upd-btn svg { width: 26px; height: 26px; }
+.upd-btn svg.spin { animation: upd-spin 1s linear infinite; }
+.upd-state { display: grid; font-size: 15px; color: var(--ink); background: rgb(255 248 235 / .85); padding: 4px 12px; border-radius: 12px; min-height: 1.4em; }
+.upd-state:empty { display: none; }
+.upd-state small { font-size: 12px; color: var(--ink-soft); }
+.upd.ok .upd-state { box-shadow: inset 4px 0 0 var(--mint); }
+.upd.new .upd-state { box-shadow: inset 4px 0 0 var(--sun); }
+@keyframes upd-spin { to { rotate: 360deg; } }

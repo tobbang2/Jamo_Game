@@ -62,3 +62,29 @@ export function offlineStatus(): Promise<{ version: string; total: number; cache
   });
 }
 export const buildTime = () => (typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : '');
+
+/** 업데이트 확인 결과(시작 화면 오른쪽 아래 단추) */
+export type UpdateCheck =
+  | { kind: 'latest'; version: string }
+  | { kind: 'updating'; version: string; latest: string }
+  | { kind: 'offline'; version: string | null }
+  | { kind: 'unsupported' };
+
+/**
+ * 지금 버전(서비스 워커가 가진 것)과 서버의 최신 버전(version.json, 캐시 없이)을 비교한다.
+ * 다르면 새 버전을 받기 시작한다: 받기가 끝나면 시작 화면에서 저절로 적용되고 새로 고쳐진다(set → applyUpdate).
+ */
+export async function checkForUpdate(): Promise<UpdateCheck> {
+  if (!reg) return { kind: 'unsupported' };
+  const cur = (await offlineStatus())?.version ?? null;
+  let latest: string;
+  try {
+    const r = await fetch('./version.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error(String(r.status));
+    latest = ((await r.json()) as { version: string }).version;
+  } catch { return { kind: 'offline', version: cur }; }
+  if (cur && cur === latest && !reg.waiting) return { kind: 'latest', version: cur };
+  if (reg.waiting) { applyUpdate(); return { kind: 'updating', version: cur ?? '', latest }; }
+  try { await reg.update(); } catch { return { kind: 'offline', version: cur }; }
+  return { kind: 'updating', version: cur ?? '', latest };
+}

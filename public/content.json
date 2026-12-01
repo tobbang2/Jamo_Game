@@ -1,11 +1,12 @@
 {
-  "version": "57c2891999",
+  "version": "99cb6c6f08",
   "themes": [
     {
       "id": "masterpieces",
-      "name": "명화",
-      "say": "명화",
+      "name": "서양미술",
+      "say": "서양 명화",
       "order": 1,
+      "group": "art",
       "icon": "van-gogh-bedroom",
       "season": null,
       "pictures": [
@@ -218,7 +219,18 @@
           "jigsaw": {
             "maxPieces": 12
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "eastern",
+      "name": "동양미술",
+      "say": "우리 옛 그림",
+      "order": 2,
+      "group": "art",
+      "icon": "monkeys-landscape",
+      "season": null,
+      "pictures": [
         {
           "id": "guo-ziyi-banquet",
           "source": "builtin",
@@ -281,7 +293,8 @@
       "id": "animals",
       "name": "동물·식물",
       "say": "동물이랑 꽃",
-      "order": 2,
+      "order": 3,
+      "group": "creative",
       "icon": "hedgehog-garden",
       "season": null,
       "pictures": [
@@ -459,7 +472,8 @@
       "id": "town",
       "name": "우리 동네",
       "say": "우리 동네",
-      "order": 3,
+      "order": 4,
+      "group": "creative",
       "icon": "fire-station",
       "season": null,
       "pictures": [
@@ -511,7 +525,8 @@
       "id": "fairytale",
       "name": "동화",
       "say": "동화 나라",
-      "order": 4,
+      "order": 5,
+      "group": "creative",
       "icon": "jack-beanstalk",
       "season": null,
       "pictures": [
@@ -718,7 +733,8 @@
       "id": "travel",
       "name": "여행",
       "say": "여행 가자",
-      "order": 5,
+      "order": 6,
+      "group": "creative",
       "icon": "hokkaido-flower-hills",
       "season": null,
       "pictures": [

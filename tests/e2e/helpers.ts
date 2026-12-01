@@ -15,7 +15,7 @@ export async function prefixOf(page: Page): Promise<string> {
 /** 시작 화면에서 그림의 조각 고르기까지 가서 n조각으로 시작 */
 export async function startPuzzle(page: Page, pieces: number) {
   await page.locator('.start-btn').click({ force: true });
-  await page.locator('.theme-card').first().click({ force: true });
+  await openFirstTheme(page);
   await page.locator('.pic-card').first().click({ force: true });
   await page.locator(`.choice[aria-label="${pieces}조각"]`).click({ force: true });
   await page.waitForFunction(() => !!(window as Win).__jamo?.state());
@@ -62,3 +62,16 @@ export function readKv(page: Page, db: string, key: string) {
     r.onerror = () => rej(r.error);
   }), [db, key] as const);
 }
+
+/** 홈에서 테마 열기: 큰 갈래(명화·창작) 카드가 보이면 먼저 누르고, 그 안에서 테마를 누른다 */
+export async function openTheme(page: Page, theme: { name: string; group: string } | null = null) {
+  await page.locator('.home-cards').first().waitFor();
+  const groups = page.locator('.group-card');
+  if (await groups.count()) {
+    const g = theme ? page.locator(`.group-card.g-${theme.group}`) : groups.first();
+    await g.click({ force: true });
+  }
+  const card = theme ? page.locator(`.theme-card[aria-label="${theme.name}"]`) : page.locator('.theme-card').first();
+  await card.click({ force: true });
+}
+export const openFirstTheme = (page: Page) => openTheme(page, null);

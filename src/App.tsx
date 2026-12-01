@@ -20,7 +20,7 @@ import { addUsage, createSaver, defaultData, loadFrom, recordFind, recordJigsaw,
 import { makeBackup, parseBackup, shareOrDownload } from './storage/backup';
 import { loadContent, withoutHidden, type Content } from './content/load';
 import { syncArt } from './content/art';
-import type { Picture } from './content/types';
+import type { Picture, ThemeGroup } from './content/types';
 import { GRIDS, maxStepFor, stepOf } from './engines/jigsaw/grid';
 import { jigsawAdaptive, rulesFor } from './engines/jigsaw/presets';
 import { progressKey, validSnapshot, type JigsawSnapshot } from './engines/jigsaw/resume';
@@ -49,6 +49,8 @@ export default function App() {
   const [content, setContent] = useState<Content | null>(null);
   const [screen, setScreen] = useState<ScreenId>('start');
   const [themeId, setThemeId] = useState<string | null>(null);
+  /** 홈의 큰 갈래(명화·창작). 그림 고르기에서 집으로 오면 그 갈래의 테마들로 돌아온다 */
+  const [group, setGroup] = useState<ThemeGroup | null>(null);
   /** 이어서 하기 판: 그림 id → 판 */
   const [resumes, setResumes] = useState<Record<string, JigsawSnapshot>>({});
   const [play, setPlay] = useState<Play | null>(null);
@@ -214,7 +216,7 @@ export default function App() {
         void Voice.say(L.greet);
       }} />}
       <SafeScreen key={`${screen}-${screen === 'find' ? find?.n ?? 0 : play?.n ?? 0}`} where={screen} onHome={goHome}>
-        {screen === 'home' && visible && <HomeScreen content={visible} onOpenParent={openParent} onTheme={t => { setThemeId(t.id); setScreen('pictures'); }} onStickers={() => setScreen('stickers')} />}
+        {screen === 'home' && visible && <HomeScreen content={visible} group={group} onGroup={setGroup} onOpenParent={openParent} onTheme={t => { setThemeId(t.id); setScreen('pictures'); }} onStickers={() => setScreen('stickers')} />}
         {screen === 'home' && !visible && <div className="screen center-msg">그림 목록을 불러오는 중…</div>}
         {screen === 'pictures' && theme && <PicturesScreen theme={theme} data={data} step={step} resumes={resumes} onPlay={startPlay} onFind={startFind} onHome={goHome} />}
         {screen === 'stickers' && visible && <StickerScreen content={visible} data={data} onHome={goHome} />}

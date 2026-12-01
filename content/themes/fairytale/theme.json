@@ -2,7 +2,8 @@
   "id": "fairytale",
   "name": "동화",
   "say": "동화 나라",
-  "order": 4,
+  "order": 5,
+  "group": "creative",
   "icon": "jack-beanstalk",
   "pictures": [
     {

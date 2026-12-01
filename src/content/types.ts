@@ -7,11 +7,14 @@ export interface ThemeSource {
   /** 누르면 읽어 주는 말 */
   say: string;
   order: number;
+  /** 홈의 큰 갈래: art = 명화(서양미술·동양미술), creative = 창작(Gemini 그림 테마들) */
+  group: ThemeGroup;
   /** 대표 그림 id(없으면 첫 그림) */
   icon?: string;
   season?: { from: string; to: string } | null;
   pictures: PictureSource[];
 }
+export type ThemeGroup = 'art' | 'creative';
 
 export interface PictureSource {
   /** 영구 키: 바꾸거나 지우지 않는다 */
@@ -47,7 +50,7 @@ export interface ContentManifest {
   files: { path: string; bytes: number }[];
 }
 
-export interface Theme { id: string; name: string; say: string; order: number; icon: string; season: { from: string; to: string } | null; pictures: Picture[] }
+export interface Theme { id: string; name: string; say: string; order: number; group: ThemeGroup; icon: string; season: { from: string; to: string } | null; pictures: Picture[] }
 
 export interface Picture {
   /** 출처를 붙인 전체 id. 저장소 그림은 그대로, 기기 그림은 'local:…'(00-plan 6.4) */

@@ -57,7 +57,7 @@ export function buildManifest(themes: ThemeSource[], lock: Lock, size: (path: st
       }
       pictures.push(pic);
     }
-    out.push({ id: t.id, name: t.name, say: t.say, order: t.order, icon: t.icon ?? pictures[0]?.id ?? '', season: t.season ?? null, pictures });
+    out.push({ id: t.id, name: t.name, say: t.say, order: t.order, group: t.group, icon: t.icon ?? pictures[0]?.id ?? '', season: t.season ?? null, pictures });
   }
   const body = { themes: out, files };
   return { version: sha(JSON.stringify(body)).slice(0, 10), ...body };
