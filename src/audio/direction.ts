@@ -24,8 +24,8 @@ export interface VoiceSpec { slot: Slot; who: string; voiceName: string; voiceId
  */
 export const VOICES: Record<Slot, VoiceSpec> = {
   main: { slot: 'main', who: '안내(수진)', voiceName: ELEVEN.voiceName, voiceId: ELEVEN.voiceId, kinds: ['대사', '이름'] },
-  dog: { slot: 'dog', who: '멍이', voiceName: 'Taemin', voiceId: '', kinds: ['멍이'] },
-  cat: { slot: 'cat', who: '냥이', voiceName: 'Aria', voiceId: '', kinds: ['냥이'] },
+  dog: { slot: 'dog', who: '멍이', voiceName: 'Taemin', voiceId: 'Ir7oQcBXWiq4oFGROCfj', kinds: ['멍이'] },   // 2026-12-02 녹음에 쓴 id(보호자 내 목소리에 추가된 것)
+  cat: { slot: 'cat', who: '냥이', voiceName: 'Aria', voiceId: 'O2KReOFLpoR65nz6C9Se', kinds: ['냥이'] },   // Aria - Bright & Youthful Korean
 };
 export const slotOf = (k: Kind): Slot => (k === '멍이' ? 'dog' : k === '냥이' ? 'cat' : 'main');
 

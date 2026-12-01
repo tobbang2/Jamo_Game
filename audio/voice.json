@@ -6,7 +6,7 @@
   "stability": 0.6,
   "similarity": 0.75,
   "tags": "src/audio/direction.ts",
-  "lines": 96,
+  "lines": 105,
   "ofLines": 96,
   "scope": "all",
   "helperBuild": "202612011159-d96e15f6",
@@ -33,5 +33,120 @@
     "ok": 96,
     "of": 96
   },
-  "excludedSilent": []
+  "excludedSilent": [],
+  "fixes": {},
+  "addedAt": "2026-12-01T15:14:03.494Z",
+  "lastAdd": {
+    "engine": "elevenlabs",
+    "voice": "Sujin",
+    "model": "eleven_v4_turbo",
+    "helperBuild": "202612011454-360fadf9",
+    "lines": 9,
+    "ofLines": 9,
+    "scope": "all",
+    "quiet": [],
+    "short": [],
+    "long": [],
+    "outliers": [],
+    "failed": [],
+    "overrides": {},
+    "polished": {
+      "loudness": {
+        "I": -18.0,
+        "TP": -1.5,
+        "LRA": 11.0
+      },
+      "trim": "앞 0.03초·뒤 0.12초",
+      "mp3": "44.1kHz mono 96kbps",
+      "ok": 9,
+      "of": 9
+    }
+  },
+  "slots": {
+    "dog": {
+      "who": "멍이",
+      "voice": "Taemin",
+      "voiceId": "Ir7oQcBXWiq4oFGROCfj",
+      "voiceLabel": "Taemin - Melancholic, Clear and Steady · 한국어(내 목소리에 추가함)",
+      "model": "eleven_v4_turbo",
+      "stability": 0.6,
+      "similarity": 0.75,
+      "helperBuild": "202612011454-11eef7c9",
+      "createdAt": "2026-12-01T15:17:27.029Z",
+      "overrides": {},
+      "polished": {
+        "loudness": {
+          "I": -18.0,
+          "TP": -1.5,
+          "LRA": 11.0
+        },
+        "trim": "앞 0.03초·뒤 0.12초",
+        "mp3": "44.1kHz mono 96kbps",
+        "ok": 12,
+        "of": 12
+      },
+      "outliers": [
+        "연아야, 같이 놀자!",
+        "킁킁, 맛있는 냄새가 나는 것 같아."
+      ],
+      "long": [],
+      "failed": [],
+      "keys": [
+        "꼬리가 저절로 살랑살랑 흔들려!",
+        "나는 공놀이가 제일 좋아!",
+        "나는 뼈다귀 간식이 좋아!",
+        "냥이야, 같이 산책 가자!",
+        "멍멍! 나는 멍이야!",
+        "연아는 내 제일 좋은 친구야!",
+        "연아야, 같이 놀자!",
+        "연아야, 우리 하이파이브 할까?",
+        "오늘은 어떤 그림을 맞춰 볼까?",
+        "조각 맞추기, 내가 옆에서 응원할게!",
+        "킁킁, 맛있는 냄새가 나는 것 같아.",
+        "히히, 간지러워!"
+      ],
+      "excludedSilent": []
+    },
+    "cat": {
+      "who": "냥이",
+      "voice": "Aria",
+      "voiceId": "O2KReOFLpoR65nz6C9Se",
+      "voiceLabel": "Aria - Bright & Youthful Korean · 한국어(내 목소리에 추가함)",
+      "model": "eleven_v4_turbo",
+      "stability": 0.6,
+      "similarity": 0.75,
+      "helperBuild": "202612011454-53b2e300",
+      "createdAt": "2026-12-01T15:18:41.097Z",
+      "overrides": {},
+      "polished": {
+        "loudness": {
+          "I": -18.0,
+          "TP": -1.5,
+          "LRA": 11.0
+        },
+        "trim": "앞 0.03초·뒤 0.12초",
+        "mp3": "44.1kHz mono 96kbps",
+        "ok": 12,
+        "of": 12
+      },
+      "outliers": [],
+      "long": [],
+      "failed": [],
+      "keys": [
+        "골골골, 기분 좋아.",
+        "나는 낮잠 자는 게 제일 좋아.",
+        "내 꼬리는 물음표 모양이야!",
+        "내 수염 멋지지?",
+        "높은 곳에 올라가는 건 자신 있어!",
+        "멍이랑 나는 단짝 친구야!",
+        "생선 냄새가 솔솔 나는 것 같아.",
+        "쉿! 나는 숨바꼭질을 잘해.",
+        "야옹! 나는 냥이야.",
+        "연아야, 나랑 같이 그림 보자!",
+        "연아야, 오늘 기분은 어때?",
+        "털 고르기 하는 중이야. 반질반질!"
+      ],
+      "excludedSilent": []
+    }
+  }
 }
