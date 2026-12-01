@@ -65,6 +65,7 @@
 
 ## 명령
 - `npm run dev` / `npm run build`(JAMO_CHANNEL=stable|next, 없으면 dev) / `npm test` / `npm run lint`(경고 0) / `npm run validate`
+- 그림 묶음 프롬프트: `docs/art-batch-NN.md`(어떤 프롬프트로 어떤 그림이 나왔는지 기록)
 - 그림 넣기: (Gemini 로고가 있으면 먼저 `python3 scripts/gemini-unmark.py <원본> generated/<id>.png` → `.check.png` 확대 비교를 눈으로 확인) → `npm run images -- import <파일> <테마>/<id>` → theme.json에 항목 추가 → `npm run images`(변환·조각 단서 지도·content.json) → `generated/contact.png`를 직접 본다
 - 브라우저 시험: `npm run build && npx playwright test` (개발 환경은 `CHROME_PATH=/usr/bin/google-chrome`)
 - 두 갈래 시험: `scripts/build-site.sh . [stable 소스]` → `npx playwright test -c playwright.site.config.ts`

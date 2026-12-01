@@ -14,7 +14,7 @@ test('6조각을 끝까지 맞추면 완성 화면이 나오고 기록이 남는
   const prefix = await prefixOf(page);
   await expect.poll(async () => {
     const save = await readKv(page, `${prefix}play`, 'save') as { pictures?: Record<string, { jigsaw?: { done: number; best: number } }> } | undefined;
-    return save?.pictures?.['bunny-garden']?.jigsaw;
+    return save?.pictures?.['hedgehog-garden']?.jigsaw;
   }).toMatchObject({ done: 1, best: 6 });
 });
 

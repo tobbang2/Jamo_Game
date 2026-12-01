@@ -3,18 +3,19 @@
   "name": "동물·식물",
   "say": "동물이랑 꽃",
   "order": 2,
-  "icon": "bunny-garden",
+  "icon": "hedgehog-garden",
   "pictures": [
     {
       "id": "bunny-garden",
       "name": "토끼",
       "say": "꽃밭에 있는 토끼",
       "file": "bunny-garden.jpg",
-      "credit": "Gemini 생성(2026-11-30)",
+      "credit": "Gemini 생성(2026-11-30) · 2026-12-01 보호자 결정으로 숨김(원본 1195px, 고슴도치로 대체)",
       "addedAt": "2026-11-30",
       "jigsaw": {
         "maxPieces": 48
-      }
+      },
+      "hidden": true
     },
     {
       "id": "hedgehog-garden",

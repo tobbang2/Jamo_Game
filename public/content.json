@@ -1,5 +1,5 @@
 {
-  "version": "d21c9933ec",
+  "version": "e8cab890eb",
   "themes": [
     {
       "id": "masterpieces",
@@ -15,23 +15,9 @@
       "name": "동물·식물",
       "say": "동물이랑 꽃",
       "order": 2,
-      "icon": "bunny-garden",
+      "icon": "hedgehog-garden",
       "season": null,
       "pictures": [
-        {
-          "id": "bunny-garden",
-          "source": "builtin",
-          "name": "토끼",
-          "say": "꽃밭에 있는 토끼",
-          "credit": "Gemini 생성(2026-11-30)",
-          "art": "art/bunny-garden.ddc16087.webp",
-          "thumb": "art/bunny-garden.t.92c2ed80.webp",
-          "w": 2048,
-          "h": 1536,
-          "jigsaw": {
-            "maxPieces": 48
-          }
-        },
         {
           "id": "hedgehog-garden",
           "source": "builtin",
@@ -59,14 +45,6 @@
     }
   ],
   "files": [
-    {
-      "path": "art/bunny-garden.ddc16087.webp",
-      "bytes": 319000
-    },
-    {
-      "path": "art/bunny-garden.t.92c2ed80.webp",
-      "bytes": 32706
-    },
     {
       "path": "art/hedgehog-garden.558414ea.webp",
       "bytes": 395988

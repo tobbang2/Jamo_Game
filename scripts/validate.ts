@@ -36,7 +36,7 @@ for (const t of themes) {
       const h = f.split('.').at(-2)!;
       if (!sha(readFileSync(fp)).startsWith(h)) err(`파일 이름의 해시와 내용이 다름: art/${f}`);
     }
-    if (l.srcW < 1500) warn(`원본 해상도 낮음(가로 ${l.srcW}px, 확대해서 씀): ${where} — iPad에서 선명도 확인`);
+    if (!p.hidden && l.srcW < 1500) warn(`원본 해상도 낮음(가로 ${l.srcW}px, 확대해서 씀): ${where} — iPad에서 선명도 확인`);
   }
 }
 
