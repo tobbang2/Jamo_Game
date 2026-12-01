@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ContentManifest, ThemeSource, Picture, Theme } from '../src/content/types.ts';
+import type { ContentManifest, ThemeSource, Picture, Spot, Theme } from '../src/content/types.ts';
 
 export const ROOT = process.cwd();
 export const THEMES_DIR = join(ROOT, 'content/themes');
@@ -18,7 +18,11 @@ export const ART = { w: 2048, h: 1536, quality: 85, kernel: 'lanczos3', sharpenW
 export const THUMB = { w: 480, h: 360, quality: 80 } as const;
 export const PARAMS_KEY = JSON.stringify({ ART, THUMB });
 
-export interface LockEntry { src: string; params: string; art: string; thumb: string; srcW: number; srcH: number; clue?: Record<string, number>; alike?: Record<string, number> }
+export interface LockEntry {
+  src: string; params: string; art: string; thumb: string; srcW: number; srcH: number; clue?: Record<string, number>; alike?: Record<string, number>;
+  /** 틀린 그림 찾기의 바꾼 그림 변환 결과 */
+  diff?: { src: string; art: string };
+}
 export type Lock = Record<string, LockEntry>;
 
 export const sha = (buf: Buffer | string) => createHash('sha256').update(buf).digest('hex');
@@ -43,8 +47,15 @@ export function buildManifest(themes: ThemeSource[], lock: Lock, size: (path: st
       if (p.hidden) continue;
       const l = lock[p.id];
       if (!l) throw new Error(`변환 결과 없음: ${p.id} (npm run images)`);
-      pictures.push({ id: p.id, source: 'builtin', name: p.name, say: p.say, credit: p.credit, art: `art/${l.art}`, thumb: `art/${l.thumb}`, w: ART.w, h: ART.h, jigsaw: { ...p.jigsaw } });
+      const pic: Picture = { id: p.id, source: 'builtin', name: p.name, say: p.say, credit: p.credit, art: `art/${l.art}`, thumb: `art/${l.thumb}`, w: ART.w, h: ART.h, jigsaw: { ...p.jigsaw } };
       files.push({ path: `art/${l.art}`, bytes: size(`art/${l.art}`) }, { path: `art/${l.thumb}`, bytes: size(`art/${l.thumb}`) });
+      if (p.seek?.length) pic.seek = p.seek.map(t => ({ say: t.say, spots: t.spots.map(s => [...s] as Spot) }));
+      if (p.spotDiff?.spots.length) {
+        if (!l.diff) throw new Error(`바꾼 그림 변환 결과 없음: ${p.id} (npm run images)`);
+        pic.spotDiff = { art: `art/${l.diff.art}`, spots: p.spotDiff.spots.map(s => [...s] as Spot) };
+        files.push({ path: `art/${l.diff.art}`, bytes: size(`art/${l.diff.art}`) });
+      }
+      pictures.push(pic);
     }
     out.push({ id: t.id, name: t.name, say: t.say, order: t.order, icon: t.icon ?? pictures[0]?.id ?? '', season: t.season ?? null, pictures });
   }

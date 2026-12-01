@@ -23,7 +23,8 @@ const ALIKE_OK = 0.2;
 
 async function importSource(file: string, target: string) {
   const [themeId, id] = target.split('/');
-  if (!themeId || !id || !/^[a-z0-9-]+$/.test(id)) throw new Error('사용법: npm run images -- import <파일> <테마>/<id(영문 소문자·숫자·-)>');
+  // <id>.diff = 틀린 그림 찾기의 바꾼 그림(src/<id>.diff.jpg)
+  if (!themeId || !id || !/^[a-z0-9-]+(\.diff)?$/.test(id)) throw new Error('사용법: npm run images -- import <파일> <테마>/<id(영문 소문자·숫자·-)>[.diff]');
   if (!existsSync(join(THEMES_DIR, themeId, 'theme.json'))) throw new Error(`테마 없음: ${themeId}`);
   const img = sharp(file);
   const m = await img.metadata();
@@ -118,6 +119,24 @@ async function processAll() {
       writeFileSync(join(ART_DIR, thumbName), thumb);
       l = { src: srcHash, params: PARAMS_KEY, art: artName, thumb: thumbName, srcW: m.width!, srcH: m.height! };
       console.log(`변환: ${p.id} (${m.width}×${m.height}${up ? ', 확대' : ''}) → ${artName} ${(art.length / 1024).toFixed(0)}KB`);
+    }
+    // 틀린 그림 찾기: 바꾼 그림도 판 그림과 똑같이 자르고 줄여야 자리가 맞는다(같은 4:3 원본 → 같은 cover 변환)
+    if (p.spotDiff) {
+      const dp = srcPath(t.id, p.spotDiff.file);
+      if (!existsSync(dp)) throw new Error(`바꾼 그림 원본 없음: ${dp}`);
+      const dsrc = readFileSync(dp), dHash = sha(dsrc);
+      if (!l.diff || l.diff.src !== dHash || l.params !== PARAMS_KEY || !existsSync(join(ART_DIR, l.diff.art))) {
+        let pipe = sharp(dsrc).resize(ART.w, ART.h, { fit: 'cover', kernel: ART.kernel });
+        if ((await sharp(dsrc).metadata()).width! < ART.w) pipe = pipe.sharpen({ sigma: ART.sharpenWhenUpscaled });
+        const art = await pipe.webp({ quality: ART.quality, effort: 6 }).toBuffer();
+        const name = `${p.id}.d.${sha(art).slice(0, 8)}.webp`;
+        writeFileSync(join(ART_DIR, name), art);
+        l = { ...l, diff: { src: dHash, art: name } };
+        console.log(`변환: ${p.id} 바꾼 그림 → ${name} ${(art.length / 1024).toFixed(0)}KB`);
+      }
+      keep.add(l.diff!.art);
+    } else if (l.diff) {
+      l = { ...l, diff: undefined };
     }
     const artBuf = readFileSync(join(ART_DIR, l.art));
     const { flat, alike, cells } = await clueMap(artBuf);

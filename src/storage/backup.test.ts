@@ -31,7 +31,7 @@ describe('백업', () => {
   it('예전 저장 형식(schema 1)의 백업도 지금 형식으로 읽는다', () => {
     const f = { ...makeBackup(save(), {}, 'stable'), save: { ...save(), schema: 1, settings: { voice: false } } };
     const r = parseBackup(JSON.stringify(f));
-    expect(r.ok && r.save.schema === 2 && r.save.settings.voice === false && r.save.settings.hiddenPictures.length === 0).toBe(true);
+    expect(r.ok && r.save.schema === 3 && r.save.settings.voice === false && r.save.settings.hiddenPictures.length === 0).toBe(true);
   });
 
   it('다른 앱·더 새 형식·깨진 파일은 거절하고 이유를 알려 준다', () => {

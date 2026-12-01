@@ -16,7 +16,7 @@ import { unlockAudio } from './audio/context';
 import { L } from './audio/lines';
 import { setIdleScreen } from './pwa';
 import { kvGet, kvSet, persist, progClear, progDel, progEntries, progSet } from './storage/idb';
-import { addUsage, createSaver, defaultData, loadFrom, recordJigsaw, type Kv, type SaveData, type Settings } from './storage/store';
+import { addUsage, createSaver, defaultData, loadFrom, recordFind, recordJigsaw, type Kv, type SaveData, type Settings } from './storage/store';
 import { makeBackup, parseBackup, shareOrDownload } from './storage/backup';
 import { loadContent, withoutHidden, type Content } from './content/load';
 import { syncArt } from './content/art';
@@ -30,11 +30,14 @@ import { logError } from './ui/errorLog';
 import type { JigsawResult } from './screens/jigsaw/JigsawScreen';
 
 const JigsawScreen = lazy(() => import('./screens/jigsaw/JigsawScreen').then(m => ({ default: m.JigsawScreen })));
+// 3차 찾기 놀이(숨은 그림·틀린 그림)도 따로 싣는다
+const FindScreen = lazy(() => import('./screens/find/FindScreen'));
 
 const idbKv: Kv = { get: k => kvGet(k), set: (k, v) => kvSet(k, v) };
 const saver = createSaver(idbKv);
 
-type ScreenId = 'start' | 'home' | 'pictures' | 'jigsaw' | 'stickers';
+type ScreenId = 'start' | 'home' | 'pictures' | 'jigsaw' | 'stickers' | 'find';
+interface FindPlay { pic: Picture; mode: 'seek' | 'spotdiff'; n: number; intro: boolean }
 interface Play { pic: Picture; pieces: number; n: number; intro: boolean; resume: JigsawSnapshot | null }
 
 /** 이 그림에서 지금 낼 수 있는 조각 수인가(그림 maxPieces·아이 나이 상한) */
@@ -52,6 +55,8 @@ export default function App() {
   const [parent, setParent] = useState(false);
   const loaded = useRef(false);
   const introSaid = useRef(false);
+  const findIntroSaid = useRef<Set<string>>(new Set());
+  const [find, setFind] = useState<FindPlay | null>(null);
 
   // 기록 읽기: 오류면 저장을 잠근 채 몇 번 다시 읽어 본다
   useEffect(() => {
@@ -139,6 +144,14 @@ export default function App() {
     setScreen('jigsaw');
   };
 
+  /** 찾기 놀이 시작(놀이 안내는 앱을 켠 뒤 놀이마다 처음 한 번) */
+  const startFind = (pic: Picture, mode: 'seek' | 'spotdiff') => {
+    const intro = !findIntroSaid.current.has(mode);
+    findIntroSaid.current.add(mode);
+    setFind(f => ({ pic, mode, n: (f?.n ?? 0) + 1, intro }));
+    setScreen('find');
+  };
+
   /** 판 위에 놓을 때마다·떠날 때 저장, 완성하면 지움(저장 실패해도 놀이는 계속) */
   const onProgress = (pic: Picture, snap: JigsawSnapshot | null) => {
     const k = progressKey(pic.id);
@@ -200,10 +213,10 @@ export default function App() {
         unlockAudio(); Sfx.woof(); void persist(); setScreen('home');
         void Voice.say(L.greet);
       }} />}
-      <SafeScreen key={`${screen}-${play?.n ?? 0}`} where={screen} onHome={goHome}>
+      <SafeScreen key={`${screen}-${screen === 'find' ? find?.n ?? 0 : play?.n ?? 0}`} where={screen} onHome={goHome}>
         {screen === 'home' && visible && <HomeScreen content={visible} onOpenParent={openParent} onTheme={t => { setThemeId(t.id); setScreen('pictures'); }} onStickers={() => setScreen('stickers')} />}
         {screen === 'home' && !visible && <div className="screen center-msg">그림 목록을 불러오는 중…</div>}
-        {screen === 'pictures' && theme && <PicturesScreen theme={theme} data={data} step={step} resumes={resumes} onPlay={startPlay} onHome={goHome} />}
+        {screen === 'pictures' && theme && <PicturesScreen theme={theme} data={data} step={step} resumes={resumes} onPlay={startPlay} onFind={startFind} onHome={goHome} />}
         {screen === 'stickers' && visible && <StickerScreen content={visible} data={data} onHome={goHome} />}
         {screen === 'jigsaw' && play && (
           <Suspense fallback={null}>
@@ -214,6 +227,13 @@ export default function App() {
               onProgress={snap => onProgress(play.pic, snap)}
               onFinish={r => onFinish(play.pic, play.pieces, r)}
               onHome={goHome} onPictures={() => { setPlay(null); setScreen('pictures'); }} onPlay={n => startPlay(play.pic, n)} />
+          </Suspense>
+        )}
+        {screen === 'find' && find && (
+          <Suspense fallback={null}>
+            <FindScreen key={find.n} pic={find.pic} mode={find.mode} intro={find.intro}
+              onFinish={r => setData(d => ({ ...d, pictures: recordFind(d.pictures, find.pic.id, find.mode, r.ms) }))}
+              onHome={goHome} onPictures={() => { setFind(null); setScreen('pictures'); }} onAgain={() => startFind(find.pic, find.mode)} />
           </Suspense>
         )}
       </SafeScreen>

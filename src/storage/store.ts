@@ -26,10 +26,12 @@ export interface Settings {
 }
 
 export interface JigsawRecord { done: number; best: number; lastAt: number; bestMs?: number }
-export interface PictureRecord { jigsaw?: JigsawRecord }
+/** 찾기 놀이 기록(3차): 다 찾은 횟수 */
+export interface FindRecord { done: number; lastAt: number; bestMs?: number }
+export interface PictureRecord { jigsaw?: JigsawRecord; seek?: FindRecord; spotdiff?: FindRecord }
 
 export interface SaveData {
-  schema: 2;
+  schema: 3;
   settings: Settings;
   /** 모드별 난이도 상태(2차부터 자동 조절) */
   modes: Record<ModeId, AdaptiveState>;
@@ -40,7 +42,8 @@ export interface SaveData {
 }
 
 // schema 1 → 2(2차): settings.hiddenPictures 추가
-export const SCHEMA = 2;
+// schema 2 → 3(3차): 그림 기록에 seek·spotdiff(찾기 놀이) 칸이 생김 — 예전 기록은 그대로(칸이 없을 뿐)
+export const SCHEMA = 3;
 /** 직소 자동 조절의 시작 단계(조각 수 목록의 칸 번호: 0=6, 1=12, …) */
 export const JIGSAW_START_STEP = 1;
 
@@ -50,7 +53,7 @@ export const defaultSettings = (): Settings => ({
 });
 
 export const defaultData = (): SaveData => ({
-  schema: 2,
+  schema: 3,
   settings: defaultSettings(),
   modes: { jigsaw: newAdaptive(JIGSAW_START_STEP) },
   pictures: {},
@@ -71,7 +74,7 @@ export function migrate(raw: unknown): SaveData | null {
   if (!Array.isArray(settings.hiddenPictures)) settings.hiddenPictures = [];
   settings.hiddenPictures = settings.hiddenPictures.filter((x): x is string => typeof x === 'string');
   return {
-    schema: 2,
+    schema: 3,
     settings,
     modes: { jigsaw: { ...def.modes.jigsaw, ...(isObj(v.modes) && isObj(v.modes.jigsaw) ? v.modes.jigsaw : {}) } },
     pictures: isObj(v.pictures) ? { ...v.pictures } as SaveData['pictures'] : {},
@@ -135,6 +138,13 @@ export function addUsage(u: Record<string, number>, ms: number, now = Date.now()
   const keys = Object.keys(next).sort();
   while (keys.length > 120) delete next[keys.shift()!];
   return next;
+}
+
+/** 찾기 놀이를 다 했을 때 */
+export function recordFind(p: SaveData['pictures'], picId: string, mode: 'seek' | 'spotdiff', ms: number, now = Date.now()): SaveData['pictures'] {
+  const prev = p[picId]?.[mode];
+  const rec: FindRecord = { done: (prev?.done ?? 0) + 1, lastAt: now, bestMs: Math.min(prev?.bestMs ?? ms, ms) };
+  return { ...p, [picId]: { ...p[picId], [mode]: rec } };
 }
 
 export function recordJigsaw(p: SaveData['pictures'], picId: string, pieces: number, ms: number, now = Date.now()): SaveData['pictures'] {

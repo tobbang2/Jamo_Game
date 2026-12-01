@@ -24,6 +24,19 @@ export interface PictureSource {
   addedAt: string;
   hidden?: boolean;
   jigsaw: { maxPieces: number };
+  /** 숨은 그림 찾기(3차): 찾을 것마다 이름(읽어 줌)과 자리. 없으면 이 그림은 숨은 그림 놀이에 안 나온다 */
+  seek?: SeekTarget[];
+  /** 틀린 그림 찾기(3차): 바꾼 그림 원본(src 안)과 다른 곳. 없으면 이 놀이에 안 나온다 */
+  spotDiff?: { file: string; spots: Spot[] };
+}
+
+/** 그림 위의 자리: [x, y, 반지름] — 모두 그림 너비·높이에 대한 비율(0~1), 반지름은 너비 기준 */
+export type Spot = [number, number, number];
+export interface SeekTarget {
+  /** 찾을 것의 이름(누르면·찾으면 읽어 줌, 녹음 목록에 들어감) */
+  say: string;
+  /** 같은 것이 여러 군데 있으면 아무 데나 찾으면 된다 */
+  spots: Spot[];
 }
 
 /** 앱이 읽는 결과: public/content.json (npm run images가 만든다) */
@@ -49,4 +62,7 @@ export interface Picture {
   thumb: string;
   w: number; h: number;
   jigsaw: { maxPieces: number };
+  seek?: SeekTarget[];
+  /** art = 바꾼 그림(2048×1536 WebP, 판 그림과 같은 자르기라 자리가 맞는다) */
+  spotDiff?: { art: string; spots: Spot[] };
 }

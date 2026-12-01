@@ -22,6 +22,13 @@ export const L = {
   pictures: '다른 그림',
   /** 스티커북 화면 제목(누르면 읽어 줌) */
   stickers: '스티커북',
+  /** 놀이 이름(놀이 고르기 단추를 누르면 읽어 줌, 3차) */
+  modeJigsaw: '퍼즐 맞추기',
+  modeSeek: '숨은 그림 찾기',
+  modeSpot: '틀린 그림 찾기',
+  /** 찾기 놀이 첫 판에만 */
+  seekIntro: '그림 속에 숨어 있는 것을 찾아 볼까?',
+  spotIntro: '두 그림에서 다른 곳을 찾아 볼까?',
   /** 가로로 돌려 달라는 말(화면이 세로일 때 한 번) */
   rotate: '아이패드를 옆으로 눕혀 줄래?',
 };
@@ -36,7 +43,7 @@ export function allLineItems(content?: ContentManifest): Line[] {
   const seen = new Set<string>();
   const add = (kind: Kind, t: string) => { const n = norm(t); if (n && !seen.has(n)) { seen.add(n); out.push({ kind, text: n }); } };
   for (const v of Object.values(L)) if (typeof v === 'string') add('대사', v);
-  if (content) for (const t of content.themes) { add('이름', t.name); add('이름', t.say); for (const p of t.pictures) { add('이름', p.name); add('이름', p.say); } }
+  if (content) for (const t of content.themes) { add('이름', t.name); add('이름', t.say); for (const p of t.pictures) { add('이름', p.name); add('이름', p.say); for (const s of p.seek ?? []) add('이름', s.say); } }
   return out;
 }
 

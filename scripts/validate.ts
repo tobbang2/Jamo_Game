@@ -24,6 +24,16 @@ for (const t of themes) {
     if (!p.name?.trim() || !p.say?.trim()) err(`그림 이름·말 없음: ${where}`);
     if (!p.credit?.trim()) err(`출처(credit) 없음: ${where}`);
     if (!GRIDS.some(g => g.pieces === p.jigsaw?.maxPieces)) err(`maxPieces는 격자 조각 수 중 하나여야 함: ${where} (${p.jigsaw?.maxPieces})`);
+    // 3차 재료: 자리는 0~1 비율, 반지름은 너무 작거나 크지 않게(아이 손가락·한 군데만 가리키게)
+    const badSpot = (s: unknown) => !Array.isArray(s) || s.length !== 3 || s.some(v => typeof v !== 'number' || v < 0 || v > 1) || s[2] < 0.01 || s[2] > 0.25;
+    for (const [i, tg] of (p.seek ?? []).entries()) {
+      if (!tg.say?.trim()) err(`숨은 그림 ${i + 1}번 이름 없음: ${where}`);
+      if (!tg.spots?.length || tg.spots.some(badSpot)) err(`숨은 그림 자리 잘못됨: ${where} ${tg.say}`);
+    }
+    if (p.spotDiff) {
+      if (!p.spotDiff.file || !existsSync(srcPath(t.id, p.spotDiff.file))) err(`바꾼 그림 원본 없음: ${where} ${p.spotDiff.file}`);
+      if (!p.spotDiff.spots?.length || p.spotDiff.spots.some(badSpot)) err(`틀린 그림 자리 잘못됨: ${where}`);
+    }
     const sp = srcPath(t.id, p.file);
     if (!existsSync(sp)) { err(`원본 없음: ${sp}`); continue; }
     const l = lock[p.id];

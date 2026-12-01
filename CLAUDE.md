@@ -18,7 +18,7 @@
 
 ## 단계별 승인
 - 차수마다 설계 문서(`docs/design/`)를 쓰고, 사용자의 iPad 확인과 승인을 받은 뒤 다음 차수로 간다.
-- 0차(설계) 승인 2026-11-30. 1차(직소 수직 슬라이스)는 iPad에서 대강 확인(2026-12-01, `docs/design/01-slice1.md`). 차수는 2·3차로 줄임(2026-12-01). 2차(퍼즐 마무리) 승인·첫 stable 2026-12-01(`docs/design/02-slice2.md`, 녹음은 아직). 현재: **3차(색칠놀이·숨은 그림·틀린 그림) 준비 중** — 재료 그림 만들기부터.
+- 0차(설계) 승인 2026-11-30. 1차(직소 수직 슬라이스)는 iPad에서 대강 확인(2026-12-01, `docs/design/01-slice1.md`). 차수는 2·3차로 줄임(2026-12-01). 2차(퍼즐 마무리) 승인·첫 stable 2026-12-01(`docs/design/02-slice2.md`, 녹음은 아직). 현재: **3차 작업 중** — `docs/design/03-slice3.md`. 숨은 그림 찾기·틀린 그림 찾기 화면과 놀이 고르기는 만듦(숨은 그림 7장), 틀린 그림은 바꾼 그림을 기다림, 색칠은 선화가 오면.
 
 ## 한글게임에서 가져온 원칙
 - 틀려도 부드럽게: 경고음·빨간 강조 없음. 틀린 자리에 놓은 조각은 살짝 흔들리며 쟁반으로 돌아간다.
@@ -71,8 +71,10 @@
 - 브라우저 시험: `npm run build && npx playwright test` (개발 환경은 `CHROME_PATH=/usr/bin/google-chrome`)
 - 두 갈래 시험: `scripts/build-site.sh . [stable 소스]` → `npx playwright test -c playwright.site.config.ts`
 - 시험 도구는 앱의 CSP를 우회해야 페이지 안 코드를 실행할 수 있다(`bypassCSP`). CSP 자체는 `csp.spec.ts`가 우회 없이 확인.
+- 틀린 그림 넣기: `gemini-unmark.py` → `npm run images -- import <파일> <테마>/<id>.diff` → `npm run spotdiff -- <테마>/<id>`(확인 그림 `generated/<id>.diff-check.png`를 직접 본다) → `--write` → `npm run images`
 - 화면 확인: 시험 도우미 `window.__jamo`(조각 위치·정답 위치), `window.__diag()`(프레임·자르기 시간)
 
-## 구조 메모(1차)
+## 구조 메모
+- 3차: 놀이 등록표 `src/modes/modes.ts`(재료 있는 그림만), 찾기 엔진 `src/engines/find/find.ts`, 화면 `screens/find/FindScreen.tsx`(숨은 그림·틀린 그림 공용, lazy).
 - 직소 화면 = `screens/jigsaw/JigsawScreen.tsx`(위 막대·완성 화면, React) + `controller.ts`(조각 층, React 밖) + `render.ts`(조각 비트맵) + `layout.ts`(배치 계산).
 - 규칙은 `rulesFor(조각 수)`(presets.ts). 2차에서 보호자의 성장 단계 선택과 합친다.

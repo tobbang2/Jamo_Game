@@ -1,6 +1,6 @@
 // 저장 안전 규칙(00-plan 10.1) 시험: 읽기 오류·모르는 형식·잠금이 기록을 지키는지
 import { describe, expect, it } from 'vitest';
-import { createSaver, defaultData, loadFrom, migrate, recordJigsaw, addUsage, type Kv } from './store';
+import { createSaver, defaultData, loadFrom, migrate, recordFind, recordJigsaw, addUsage, type Kv } from './store';
 
 const memKv = (init: Record<string, unknown> = {}) => {
   const m = new Map(Object.entries(init));
@@ -51,10 +51,10 @@ describe('불러오기', () => {
     expect(d?.pictures).toEqual({});
   });
 
-  it('schema 1 → 2: 기록은 그대로, 숨긴 그림 목록이 생긴다', () => {
+  it('schema 1 → 3: 기록은 그대로, 숨긴 그림 목록이 생긴다', () => {
     const v1 = { schema: 1, settings: { voice: true }, modes: { jigsaw: { step: 3, sinceChange: 1, history: [], changes: [] } }, pictures: { a: { jigsaw: { done: 2, best: 12, lastAt: 5 } } }, usage: { '2026-12-01': 60000 } };
     const d = migrate(v1)!;
-    expect(d.schema).toBe(2);
+    expect(d.schema).toBe(3);
     expect(d.settings.hiddenPictures).toEqual([]);
     expect(d.modes.jigsaw.step).toBe(3);
     expect(d.pictures.a.jigsaw?.done).toBe(2);
@@ -116,5 +116,17 @@ describe('기록', () => {
     const t0 = new Date(2026, 0, 1).getTime();
     for (let i = 0; i < 130; i++) u = addUsage(u, 1000, t0 + i * 86400000);
     expect(Object.keys(u)).toHaveLength(120);
+  });
+
+  it('schema 2 → 3: 직소 기록은 그대로, 찾기 놀이 기록을 더할 수 있다', () => {
+    const v2 = { schema: 2, settings: { hiddenPictures: ['x'] }, pictures: { a: { jigsaw: { done: 1, best: 6, lastAt: 1 } } } };
+    const d = migrate(v2)!;
+    expect(d.schema).toBe(3);
+    expect(d.settings.hiddenPictures).toEqual(['x']);
+    let p = recordFind(d.pictures, 'a', 'spotdiff', 30_000, 5);
+    p = recordFind(p, 'a', 'spotdiff', 20_000, 6);
+    expect(p.a.jigsaw?.best).toBe(6);
+    expect(p.a.spotdiff).toEqual({ done: 2, lastAt: 6, bestMs: 20_000 });
+    expect(p.a.seek).toBeUndefined();
   });
 });
