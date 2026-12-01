@@ -1,5 +1,6 @@
 // 그림 고르기 + 조각 수 고르기(00-plan 7.7).
 // - 그림을 누르면 이름을 읽어 준다.
+// - 그림이 6장을 넘으면 6장씩 쪽으로 나누고 양옆 큰 화살표로 넘긴다(끌어 올리기는 누르는 순간 고르는 tapProps와 부딪혀서 쓰지 않음).
 // - 보호자 설정 '아이가 고르기'면 선택지 3개(한 칸 쉬운 것 · 추천 · 한 칸 어려운 것)를 그림 위 격자로 보여 준다. '자동'이면 바로 시작.
 import { useState } from 'react';
 import { Voice } from '../audio/voice';
@@ -12,9 +13,16 @@ import { choicesAround, gridFor } from '../engines/jigsaw/grid';
 import { MiniGrid } from '../ui/MiniGrid';
 import './pictures.css';
 
+/** 한 쪽에 보이는 그림 수(3×2, iPad 가로에서 끌어 올리지 않고 다 보이는 크기) */
+export const PAGE_SIZE = 6;
+
 export function PicturesScreen({ theme, data, step, onPlay, onHome }:
   { theme: Theme; data: SaveData; step: number; onPlay: (pic: Picture, pieces: number) => void; onHome: () => void }) {
   const [choosing, setChoosing] = useState<Picture | null>(null);
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, Math.ceil(theme.pictures.length / PAGE_SIZE));
+  const shown = theme.pictures.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const turn = (d: number) => { Sfx.pop(); setPage(p => (p + d + pages) % pages); };
   const tapPicture = (pic: Picture) => {
     void Voice.say(pic.name);
     const { recommended } = choicesAround(step, pic.jigsaw.maxPieces);
@@ -33,8 +41,10 @@ export function PicturesScreen({ theme, data, step, onPlay, onHome }:
         </button>
         <button type="button" className="pic-title" {...tapProps(() => void Voice.say(theme.say))}>{theme.name}</button>
       </header>
-      <div className={`pic-grid n${Math.min(theme.pictures.length, 6)}`}>
-        {theme.pictures.map(pic => {
+      <div className="pic-body">
+      {pages > 1 && <button type="button" className="toy pic-turn prev" aria-label="앞 그림들" {...tapProps(() => turn(-1))}><Chevron dir={-1} /></button>}
+      <div className={`pic-grid n${Math.min(theme.pictures.length, PAGE_SIZE)}`} key={page}>
+        {shown.map(pic => {
           const best = data.pictures[pic.id]?.jigsaw?.best;
           return (
             <button key={pic.id} type="button" className="toy pic-card" aria-label={pic.name} {...tapProps(() => tapPicture(pic))}>
@@ -44,8 +54,19 @@ export function PicturesScreen({ theme, data, step, onPlay, onHome }:
           );
         })}
       </div>
+      {pages > 1 && <button type="button" className="toy pic-turn next" aria-label="다음 그림들" {...tapProps(() => turn(1))}><Chevron dir={1} /></button>}
+      </div>
+      {pages > 1 && <div className="pic-dots" aria-hidden="true">{[...Array(pages)].map((_, i) => <span key={i} className={i === page ? 'on' : ''} />)}</div>}
       {choosing && <PieceChooser pic={choosing} step={step} onPick={n => { setChoosing(null); onPlay(choosing, n); }} onClose={() => setChoosing(null)} />}
     </section>
+  );
+}
+
+function Chevron({ dir }: { dir: 1 | -1 }) {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d={dir > 0 ? 'M18 10 L32 24 L18 38' : 'M30 10 L16 24 L30 38'} fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 

@@ -8,6 +8,12 @@
 }
 .theme-card:active { rotate: 0deg; }
 .home-cards.n1 .theme-card { width: clamp(320px, 42vw, 520px); }
+/* 테마가 넷 이상: 카드를 줄여 두 줄로(2×2, 3+2, 3+3) — 화면 안에 다 보이게 */
+.home-cards.n4 { max-width: 920px; }
+.home-cards.n4 .theme-card { width: clamp(240px, 28vw, 380px); }
+.home-cards.n5, .home-cards.n6 { max-width: 1180px; }
+.home-cards.n5 .theme-card, .home-cards.n6 .theme-card { width: clamp(220px, 25vw, 330px); }
+.home-cards.n5 .theme-name, .home-cards.n6 .theme-name { font-size: clamp(26px, 2.8vw, 36px); }
 .theme-art { display: block; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; border: 4px solid var(--ink); background: var(--bg-dot); }
 .theme-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .theme-name { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; }

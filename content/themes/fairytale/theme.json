@@ -1,0 +1,54 @@
+{
+  "id": "fairytale",
+  "name": "동화",
+  "say": "동화 나라",
+  "order": 4,
+  "icon": "jack-beanstalk",
+  "pictures": [
+    {
+      "id": "snow-white",
+      "name": "백설공주",
+      "say": "백설공주와 난쟁이들",
+      "file": "snow-white.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌 · 난쟁이가 여덟으로 그려짐(보호자 확인 대기)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 80
+      }
+    },
+    {
+      "id": "jack-beanstalk",
+      "name": "잭과 콩나무",
+      "say": "잭과 콩나무",
+      "file": "jack-beanstalk.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 80
+      }
+    },
+    {
+      "id": "cinderella",
+      "name": "신데렐라",
+      "say": "신데렐라",
+      "file": "cinderella.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 48
+      }
+    },
+    {
+      "id": "tortoise-hare",
+      "name": "토끼와 거북이",
+      "say": "토끼와 거북이",
+      "file": "tortoise-hare.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 80
+      }
+    }
+  ],
+  "season": null
+}

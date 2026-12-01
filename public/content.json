@@ -1,5 +1,5 @@
 {
-  "version": "a7f80ca444",
+  "version": "484103eb73",
   "themes": [
     {
       "id": "masterpieces",
@@ -270,6 +270,34 @@
           "jigsaw": {
             "maxPieces": 80
           }
+        },
+        {
+          "id": "octopus-sea",
+          "source": "builtin",
+          "name": "문어",
+          "say": "바닷속 정원의 문어",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-01.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/octopus-sea.4618d45b.webp",
+          "thumb": "art/octopus-sea.t.b3ffffa2.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 35
+          }
+        },
+        {
+          "id": "rainbow-sheep",
+          "source": "builtin",
+          "name": "무지개 양",
+          "say": "무지개 양 일곱 마리",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/rainbow-sheep.e4ca1d3c.webp",
+          "thumb": "art/rainbow-sheep.t.94c7f04f.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 63
+          }
         }
       ]
     },
@@ -278,9 +306,142 @@
       "name": "우리 동네",
       "say": "우리 동네",
       "order": 3,
-      "icon": "",
+      "icon": "fire-station",
       "season": null,
-      "pictures": []
+      "pictures": [
+        {
+          "id": "fire-station",
+          "source": "builtin",
+          "name": "소방서",
+          "say": "소방서 친구들",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌 · 너구리 옆 'zZ' 글자와 장화 위 로고 자국은 손으로 지움",
+          "art": "art/fire-station.842b7510.webp",
+          "thumb": "art/fire-station.t.847f0602.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 108
+          }
+        },
+        {
+          "id": "ice-cream-truck",
+          "source": "builtin",
+          "name": "아이스크림 차",
+          "say": "바닷가 아이스크림 차",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/ice-cream-truck.fdf0d7b7.webp",
+          "thumb": "art/ice-cream-truck.t.e08ecbea.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 35
+          }
+        },
+        {
+          "id": "kindergarten",
+          "source": "builtin",
+          "name": "유치원",
+          "say": "동물 친구들 유치원",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/kindergarten.b8a52a44.webp",
+          "thumb": "art/kindergarten.t.74650cf3.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "fairytale",
+      "name": "동화",
+      "say": "동화 나라",
+      "order": 4,
+      "icon": "jack-beanstalk",
+      "season": null,
+      "pictures": [
+        {
+          "id": "snow-white",
+          "source": "builtin",
+          "name": "백설공주",
+          "say": "백설공주와 난쟁이들",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌 · 난쟁이가 여덟으로 그려짐(보호자 확인 대기)",
+          "art": "art/snow-white.20a309b0.webp",
+          "thumb": "art/snow-white.t.158fc400.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 80
+          }
+        },
+        {
+          "id": "jack-beanstalk",
+          "source": "builtin",
+          "name": "잭과 콩나무",
+          "say": "잭과 콩나무",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/jack-beanstalk.1c506dec.webp",
+          "thumb": "art/jack-beanstalk.t.4664106f.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 80
+          }
+        },
+        {
+          "id": "cinderella",
+          "source": "builtin",
+          "name": "신데렐라",
+          "say": "신데렐라",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/cinderella.ecc01247.webp",
+          "thumb": "art/cinderella.t.98fb3b6a.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 48
+          }
+        },
+        {
+          "id": "tortoise-hare",
+          "source": "builtin",
+          "name": "토끼와 거북이",
+          "say": "토끼와 거북이",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/tortoise-hare.2574cc07.webp",
+          "thumb": "art/tortoise-hare.t.9dc8678c.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "여행",
+      "say": "여행 가자",
+      "order": 5,
+      "icon": "hokkaido-flower-hills",
+      "season": null,
+      "pictures": [
+        {
+          "id": "hokkaido-flower-hills",
+          "source": "builtin",
+          "name": "꽃 언덕",
+          "say": "홋카이도 꽃 언덕",
+          "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/hokkaido-flower-hills.953f94a4.webp",
+          "thumb": "art/hokkaido-flower-hills.t.046c8562.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 63
+          }
+        }
+      ]
     }
   ],
   "files": [
@@ -427,6 +588,86 @@
     {
       "path": "art/hedgehog-garden.t.586f43fa.webp",
       "bytes": 38000
+    },
+    {
+      "path": "art/octopus-sea.4618d45b.webp",
+      "bytes": 410842
+    },
+    {
+      "path": "art/octopus-sea.t.b3ffffa2.webp",
+      "bytes": 40110
+    },
+    {
+      "path": "art/rainbow-sheep.e4ca1d3c.webp",
+      "bytes": 523272
+    },
+    {
+      "path": "art/rainbow-sheep.t.94c7f04f.webp",
+      "bytes": 37766
+    },
+    {
+      "path": "art/fire-station.842b7510.webp",
+      "bytes": 276032
+    },
+    {
+      "path": "art/fire-station.t.847f0602.webp",
+      "bytes": 31034
+    },
+    {
+      "path": "art/ice-cream-truck.fdf0d7b7.webp",
+      "bytes": 261470
+    },
+    {
+      "path": "art/ice-cream-truck.t.e08ecbea.webp",
+      "bytes": 25984
+    },
+    {
+      "path": "art/kindergarten.b8a52a44.webp",
+      "bytes": 255562
+    },
+    {
+      "path": "art/kindergarten.t.74650cf3.webp",
+      "bytes": 26582
+    },
+    {
+      "path": "art/snow-white.20a309b0.webp",
+      "bytes": 316384
+    },
+    {
+      "path": "art/snow-white.t.158fc400.webp",
+      "bytes": 30574
+    },
+    {
+      "path": "art/jack-beanstalk.1c506dec.webp",
+      "bytes": 388192
+    },
+    {
+      "path": "art/jack-beanstalk.t.4664106f.webp",
+      "bytes": 33160
+    },
+    {
+      "path": "art/cinderella.ecc01247.webp",
+      "bytes": 439342
+    },
+    {
+      "path": "art/cinderella.t.98fb3b6a.webp",
+      "bytes": 31894
+    },
+    {
+      "path": "art/tortoise-hare.2574cc07.webp",
+      "bytes": 650062
+    },
+    {
+      "path": "art/tortoise-hare.t.9dc8678c.webp",
+      "bytes": 47950
+    },
+    {
+      "path": "art/hokkaido-flower-hills.953f94a4.webp",
+      "bytes": 482158
+    },
+    {
+      "path": "art/hokkaido-flower-hills.t.046c8562.webp",
+      "bytes": 38390
     }
   ]
 }

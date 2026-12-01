@@ -27,6 +27,28 @@
       "jigsaw": {
         "maxPieces": 80
       }
+    },
+    {
+      "id": "octopus-sea",
+      "name": "문어",
+      "say": "바닷속 정원의 문어",
+      "file": "octopus-sea.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-01.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 35
+      }
+    },
+    {
+      "id": "rainbow-sheep",
+      "name": "무지개 양",
+      "say": "무지개 양 일곱 마리",
+      "file": "rainbow-sheep.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 63
+      }
     }
   ],
   "season": null

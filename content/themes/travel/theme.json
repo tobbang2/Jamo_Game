@@ -1,0 +1,21 @@
+{
+  "id": "travel",
+  "name": "여행",
+  "say": "여행 가자",
+  "order": 5,
+  "icon": "hokkaido-flower-hills",
+  "pictures": [
+    {
+      "id": "hokkaido-flower-hills",
+      "name": "꽃 언덕",
+      "say": "홋카이도 꽃 언덕",
+      "file": "hokkaido-flower-hills.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 63
+      }
+    }
+  ],
+  "season": null
+}

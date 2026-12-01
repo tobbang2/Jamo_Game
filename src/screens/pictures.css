@@ -1,10 +1,17 @@
 /* 그림 고르기 */
 .pic-bar { gap: 20px; }
 .pic-title { font-size: clamp(32px, 3.6vw, 46px); padding: 0 8px; }
-.pic-grid { flex: 1; display: grid; gap: clamp(18px, 2.4vw, 32px); align-content: center; justify-content: center; padding: 10px 24px 24px;
+.pic-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1.6vw, 22px); }
+.pic-turn { flex: none; width: 84px; height: 132px; display: grid; place-items: center; background: var(--sun); border-radius: 30px; }
+.pic-turn svg { width: 46px; height: 46px; }
+.pic-dots { display: flex; justify-content: center; gap: 12px; padding-bottom: 6px; }
+.pic-dots span { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); }
+.pic-dots span.on { background: var(--sun); }
+.pic-grid { display: grid; animation: fade-in .2s; gap: clamp(18px, 2.4vw, 32px); align-content: center; justify-content: center; padding: 10px 24px 24px;
   grid-template-columns: repeat(3, minmax(0, clamp(220px, 27vw, 360px))); }
 .pic-grid.n1 { grid-template-columns: minmax(0, clamp(320px, 46vw, 560px)); }
 .pic-grid.n2 { grid-template-columns: repeat(2, minmax(0, clamp(280px, 36vw, 460px))); }
+.pic-grid.n6 { grid-template-columns: repeat(3, minmax(0, clamp(200px, 24vw, 330px))); }
 .pic-grid.n4 { grid-template-columns: repeat(2, minmax(0, clamp(260px, 32vw, 420px))); }
 .pic-card { position: relative; padding: 10px; border-radius: 30px; background: var(--paper); }
 .pic-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; border: 4px solid var(--ink); }

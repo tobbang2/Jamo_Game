@@ -3,6 +3,41 @@
   "name": "우리 동네",
   "say": "우리 동네",
   "order": 3,
-  "pictures": [],
+  "icon": "fire-station",
+  "pictures": [
+    {
+      "id": "fire-station",
+      "name": "소방서",
+      "say": "소방서 친구들",
+      "file": "fire-station.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌 · 너구리 옆 'zZ' 글자와 장화 위 로고 자국은 손으로 지움",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 108
+      }
+    },
+    {
+      "id": "ice-cream-truck",
+      "name": "아이스크림 차",
+      "say": "바닷가 아이스크림 차",
+      "file": "ice-cream-truck.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 35
+      }
+    },
+    {
+      "id": "kindergarten",
+      "name": "유치원",
+      "say": "동물 친구들 유치원",
+      "file": "kindergarten.jpg",
+      "credit": "Gemini 생성(2026-12-01, docs/art-batch-02.md), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 48
+      }
+    }
+  ],
   "season": null
 }
