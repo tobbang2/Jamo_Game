@@ -7,7 +7,7 @@ export interface ThemeSource {
   /** 누르면 읽어 주는 말 */
   say: string;
   order: number;
-  /** 홈의 큰 갈래: art = 명화(서양미술·동양미술), creative = 창작(Gemini 그림 테마들) */
+  /** 홈의 큰 갈래: art = 명화(주제 5개: 동물·식물·해수변·인물·풍경), creative = 창작(Gemini 그림 테마들) */
   group: ThemeGroup;
   /** 대표 그림 id(없으면 첫 그림) */
   icon?: string;

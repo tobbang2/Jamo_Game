@@ -19,9 +19,9 @@ test('홈은 큰 갈래(명화·창작) → 테마 카드, 모두 화면 안에 
   await expect(groups).toHaveCount(2);
   await inView(page, groups);
   await page.locator('.group-card.g-art').click({ force: true });
-  await expect(page.locator('.theme-card')).toHaveCount(2);
-  await expect(page.locator('.theme-card[aria-label="서양미술"]')).toBeVisible();
-  await expect(page.locator('.theme-card[aria-label="동양미술"]')).toBeVisible();
+  await expect(page.locator('.theme-card')).toHaveCount(5);
+  for (const n of ['동물', '식물', '해수변', '인물', '풍경']) await expect(page.locator(`.theme-card[aria-label="${n}"]`)).toBeVisible();
+  await inView(page, page.locator('.theme-card'));
   await page.locator('.back-btn').click({ force: true });
   await page.locator('.group-card.g-creative').click({ force: true });
   const cards = page.locator('.theme-card');
@@ -32,7 +32,7 @@ test('홈은 큰 갈래(명화·창작) → 테마 카드, 모두 화면 안에 
 test('그림이 6장을 넘는 테마는 6장씩 쪽으로 넘긴다', async ({ page }) => {
   await page.goto('/');
   await page.locator('.start-btn').click({ force: true });
-  // 그림이 가장 많은 테마를 고른다(서양미술 15장)
+  // 그림이 가장 많은 테마를 고른다(명화 주제마다 8장)
   const counts = await page.evaluate(async () => {
     const c = await (await fetch('content.json')).json() as { themes: { id: string; name: string; group: string; pictures: { hidden?: boolean }[] }[] };
     return c.themes.map(t => ({ name: t.name, group: t.group, n: t.pictures.filter(p => !p.hidden).length }));

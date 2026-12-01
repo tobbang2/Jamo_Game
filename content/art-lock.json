@@ -928,5 +928,635 @@
       "80": 0.9,
       "108": 0.935
     }
+  },
+  "hicks-peaceable-kingdom": {
+    "src": "3da46e0695cf3ee1383d51c1cc7fafe16e1e99ae63789b0612db368c8e804e07",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "hicks-peaceable-kingdom.22c084ea.webp",
+    "thumb": "hicks-peaceable-kingdom.t.408ab186.webp",
+    "srcW": 3400,
+    "srcH": 2550,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.029,
+      "48": 0.063,
+      "63": 0.048,
+      "80": 0.125,
+      "108": 0.231
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.35,
+      "24": 0.292,
+      "35": 0.371,
+      "48": 0.521,
+      "63": 0.651,
+      "80": 0.65,
+      "108": 0.704
+    }
+  },
+  "bonheur-cattle-alps": {
+    "src": "4ba6fe229b21e71e06b2d008353ad0402e2967bc83053a85671a881db8a6c07e",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "bonheur-cattle-alps.ba3bea5e.webp",
+    "thumb": "bonheur-cattle-alps.t.2c62a2c2.webp",
+    "srcW": 2723,
+    "srcH": 2042,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.15,
+      "24": 0.208,
+      "35": 0.229,
+      "48": 0.292,
+      "63": 0.286,
+      "80": 0.388,
+      "108": 0.389
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0.5,
+      "20": 0.5,
+      "24": 0.583,
+      "35": 0.743,
+      "48": 0.833,
+      "63": 0.794,
+      "80": 0.825,
+      "108": 0.88
+    }
+  },
+  "elephant-maharana": {
+    "src": "26f9b614e77c3d8be4dbf9b4c3f46019745988ebf89ed5a806f9b899603d1464",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "elephant-maharana.c9c9edb5.webp",
+    "thumb": "elephant-maharana.t.dd607511.webp",
+    "srcW": 2393,
+    "srcH": 1795,
+    "clue": {
+      "6": 0,
+      "12": 0.083,
+      "20": 0.15,
+      "24": 0.125,
+      "35": 0.2,
+      "48": 0.188,
+      "63": 0.19,
+      "80": 0.188,
+      "108": 0.213
+    },
+    "alike": {
+      "6": 0.667,
+      "12": 0.5,
+      "20": 0.65,
+      "24": 0.625,
+      "35": 0.629,
+      "48": 0.625,
+      "63": 0.619,
+      "80": 0.713,
+      "108": 0.648
+    }
+  },
+  "monkey-portrait": {
+    "src": "a34ac3ffae8c513fed122770e011456e21906d24454b4c152f411b6914eec228",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monkey-portrait.c356fc0a.webp",
+    "thumb": "monkey-portrait.t.8d4a54fd.webp",
+    "srcW": 2783,
+    "srcH": 2087,
+    "clue": {
+      "6": 0.167,
+      "12": 0.083,
+      "20": 0.1,
+      "24": 0.125,
+      "35": 0.229,
+      "48": 0.229,
+      "63": 0.27,
+      "80": 0.275,
+      "108": 0.315
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.5,
+      "20": 0.55,
+      "24": 0.708,
+      "35": 0.714,
+      "48": 0.688,
+      "63": 0.698,
+      "80": 0.75,
+      "108": 0.75
+    }
+  },
+  "van-marcke-cow": {
+    "src": "2fbb03055367a904fe48e542342b391acef04e31af19ffffbe4d365faf08fa7c",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "van-marcke-cow.82f08daf.webp",
+    "thumb": "van-marcke-cow.t.6a287735.webp",
+    "srcW": 2720,
+    "srcH": 2040,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.15,
+      "24": 0.167,
+      "35": 0.029,
+      "48": 0.229,
+      "63": 0.238,
+      "80": 0.275,
+      "108": 0.287
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0.25,
+      "20": 0.5,
+      "24": 0.458,
+      "35": 0.457,
+      "48": 0.479,
+      "63": 0.603,
+      "80": 0.625,
+      "108": 0.704
+    }
+  },
+  "philipsen-geese": {
+    "src": "71f95fa9bd9c330e1d5246b7651bd4112095053a4a43cd42070b81f1bb70949d",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "philipsen-geese.ff59e2ae.webp",
+    "thumb": "philipsen-geese.t.6f8af46d.webp",
+    "srcW": 2939,
+    "srcH": 2204,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0.048,
+      "80": 0.1,
+      "108": 0.176
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0.333,
+      "20": 0.45,
+      "24": 0.583,
+      "35": 0.629,
+      "48": 0.729,
+      "63": 0.825,
+      "80": 0.912,
+      "108": 0.898
+    }
+  },
+  "troyon-pasture": {
+    "src": "1e69b6cb91d192006e3cae8827d317e3e68a1142658c90ae8037b114f6562809",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "troyon-pasture.a07daea7.webp",
+    "thumb": "troyon-pasture.t.8b5bede2.webp",
+    "srcW": 2793,
+    "srcH": 2095,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.05,
+      "24": 0.042,
+      "35": 0.057,
+      "48": 0.104,
+      "63": 0.143,
+      "80": 0.138,
+      "108": 0.157
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.25,
+      "20": 0.2,
+      "24": 0.333,
+      "35": 0.371,
+      "48": 0.438,
+      "63": 0.54,
+      "80": 0.6,
+      "108": 0.546
+    }
+  },
+  "van-gogh-grapes": {
+    "src": "45152280b835f7943153ccb3756686f9e00c806ecbb94e82e61c5330c5cb99b1",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "van-gogh-grapes.f40e68c0.webp",
+    "thumb": "van-gogh-grapes.t.e68f9fff.webp",
+    "srcW": 2717,
+    "srcH": 2038,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0.016,
+      "80": 0.013,
+      "108": 0.046
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.208,
+      "35": 0.343,
+      "48": 0.333,
+      "63": 0.349,
+      "80": 0.313,
+      "108": 0.352
+    }
+  },
+  "renoir-chrysanthemums": {
+    "src": "ee658f79380221211334220712bc37c06703f1145df5f02b8284a0e1899d5b8a",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "renoir-chrysanthemums.ade879d8.webp",
+    "thumb": "renoir-chrysanthemums.t.827b3112.webp",
+    "srcW": 2703,
+    "srcH": 2027,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0,
+      "108": 0.009
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.083,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0.025,
+      "108": 0.12
+    }
+  },
+  "renoir-fruits-midi": {
+    "src": "605c4bfab1359eacf1df718e71c120756c728b301deb01cfc40bfcb02a21fd7d",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "renoir-fruits-midi.d770bce7.webp",
+    "thumb": "renoir-fruits-midi.t.d4de0896.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.086,
+      "48": 0.104,
+      "63": 0.143,
+      "80": 0.163,
+      "108": 0.176
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.25,
+      "35": 0.2,
+      "48": 0.271,
+      "63": 0.302,
+      "80": 0.4,
+      "108": 0.389
+    }
+  },
+  "potthast-holiday": {
+    "src": "9cd0327db66927ea34a6aecf680fecd45d2cee3d13143eeff36888185339a4df",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "potthast-holiday.20fbb712.webp",
+    "thumb": "potthast-holiday.t.353c3089.webp",
+    "srcW": 2992,
+    "srcH": 2244,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.042,
+      "35": 0.057,
+      "48": 0.104,
+      "63": 0.238,
+      "80": 0.225,
+      "108": 0.287
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.417,
+      "20": 0.3,
+      "24": 0.458,
+      "35": 0.629,
+      "48": 0.521,
+      "63": 0.698,
+      "80": 0.625,
+      "108": 0.657
+    }
+  },
+  "sorolla-biarritz": {
+    "src": "bd078c338fd5bd028a1ad6b4f0d17f458fa2c1a38e2bf154b1a3d3b251a97878",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "sorolla-biarritz.2540ec37.webp",
+    "thumb": "sorolla-biarritz.t.033369b7.webp",
+    "srcW": 2375,
+    "srcH": 1781,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.05,
+      "24": 0.042,
+      "35": 0.057,
+      "48": 0.063,
+      "63": 0.079,
+      "80": 0.1,
+      "108": 0.139
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.15,
+      "24": 0.25,
+      "35": 0.229,
+      "48": 0.417,
+      "63": 0.317,
+      "80": 0.45,
+      "108": 0.565
+    }
+  },
+  "monet-sainte-adresse": {
+    "src": "539e42b90f13dbaa3e83247c6f6a01687256a87dca2b4f6ddf5707bd95ef6374",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monet-sainte-adresse.09a262e6.webp",
+    "thumb": "monet-sainte-adresse.t.f2c27591.webp",
+    "srcW": 2956,
+    "srcH": 2217,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.05,
+      "24": 0,
+      "35": 0.2,
+      "48": 0.188,
+      "63": 0.254,
+      "80": 0.3,
+      "108": 0.287
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.417,
+      "20": 0.6,
+      "24": 0.667,
+      "35": 0.629,
+      "48": 0.75,
+      "63": 0.746,
+      "80": 0.738,
+      "108": 0.778
+    }
+  },
+  "monet-cliff-walk": {
+    "src": "1bbd653345c6e9f9476cb5649ed17a59ab7241746d960235c9fdcfe60fc4e205",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monet-cliff-walk.21f35f01.webp",
+    "thumb": "monet-cliff-walk.t.c0739517.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.057,
+      "48": 0.042,
+      "63": 0.063,
+      "80": 0.113,
+      "108": 0.148
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.167,
+      "20": 0.55,
+      "24": 0.708,
+      "35": 0.714,
+      "48": 0.792,
+      "63": 0.841,
+      "80": 0.912,
+      "108": 0.917
+    }
+  },
+  "signac-les-andelys": {
+    "src": "d294fe2e1f9fe6f5cf82f5f4d64a224bc190f0e59fce8cb15b77ce32c123ae54",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "signac-les-andelys.5f3d0c22.webp",
+    "thumb": "signac-les-andelys.t.b26a4612.webp",
+    "srcW": 2613,
+    "srcH": 1960,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.229,
+      "48": 0.208,
+      "63": 0.175,
+      "80": 0.188,
+      "108": 0.269
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.167,
+      "20": 0.1,
+      "24": 0.208,
+      "35": 0.314,
+      "48": 0.375,
+      "63": 0.365,
+      "80": 0.438,
+      "108": 0.519
+    }
+  },
+  "bellows-love-of-winter": {
+    "src": "f5c59aa0e90a64085d4a53f697eb1ca21aa54ca47a94b7b06be228ef1a5de2f3",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "bellows-love-of-winter.432c79d7.webp",
+    "thumb": "bellows-love-of-winter.t.3d6457cf.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0.037,
+      "108": 0.056
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.167,
+      "35": 0.257,
+      "48": 0.188,
+      "63": 0.286,
+      "80": 0.275,
+      "108": 0.352
+    }
+  },
+  "renoir-near-the-lake": {
+    "src": "0e058b5e4d8bd417e4597c4fa9c0a633cd727fac9769dafe0c648f1c9dcbc0d4",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "renoir-near-the-lake.21279d9c.webp",
+    "thumb": "renoir-near-the-lake.t.643b7717.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0,
+      "108": 0
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.083,
+      "35": 0,
+      "48": 0.083,
+      "63": 0.079,
+      "80": 0.025,
+      "108": 0.139
+    }
+  },
+  "caillebotte-rainy-day": {
+    "src": "027e37acdc41ca6d2522f194cbc75191d2e6b88c84c165e838c93eb0c71a94e2",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "caillebotte-rainy-day.3d17db85.webp",
+    "thumb": "caillebotte-rainy-day.t.a567dd92.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0.063,
+      "80": 0.025,
+      "108": 0.093
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.167,
+      "35": 0.143,
+      "48": 0.167,
+      "63": 0.397,
+      "80": 0.338,
+      "108": 0.444
+    }
+  },
+  "monet-poppy-field": {
+    "src": "f7b29c31af639202c16b4a3df2942ad95208ed57fd22381a2639285f9a859114",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monet-poppy-field.8f359a54.webp",
+    "thumb": "monet-poppy-field.t.7df534a8.webp",
+    "srcW": 2597,
+    "srcH": 1948,
+    "clue": {
+      "6": 0,
+      "12": 0.083,
+      "20": 0.15,
+      "24": 0.167,
+      "35": 0.2,
+      "48": 0.208,
+      "63": 0.286,
+      "80": 0.275,
+      "108": 0.296
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.667,
+      "20": 0.75,
+      "24": 0.792,
+      "35": 0.8,
+      "48": 0.875,
+      "63": 0.778,
+      "80": 0.775,
+      "108": 0.769
+    }
+  },
+  "monet-sandvika": {
+    "src": "0d340a13b1896cae4931d66709f42ef577f6b16728c7c25ce6834aa22149b535",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monet-sandvika.3a6cb2da.webp",
+    "thumb": "monet-sandvika.t.583d0fd4.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0.083,
+      "20": 0.1,
+      "24": 0.167,
+      "35": 0.229,
+      "48": 0.229,
+      "63": 0.27,
+      "80": 0.3,
+      "108": 0.278
+    },
+    "alike": {
+      "6": 0.667,
+      "12": 0.917,
+      "20": 0.85,
+      "24": 0.875,
+      "35": 0.886,
+      "48": 0.896,
+      "63": 0.857,
+      "80": 0.975,
+      "108": 0.935
+    }
+  },
+  "cezanne-auvers": {
+    "src": "5abdfd52c383b148846bfe929f17fdfd28b1ef8fb098d640bc2b5f8077a70880",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "cezanne-auvers.b69191ac.webp",
+    "thumb": "cezanne-auvers.t.b1dfef39.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0.042,
+      "63": 0.143,
+      "80": 0.125,
+      "108": 0.12
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0.833,
+      "20": 0.95,
+      "24": 0.875,
+      "35": 0.914,
+      "48": 0.896,
+      "63": 0.905,
+      "80": 0.863,
+      "108": 0.889
+    }
   }
 }

@@ -1,0 +1,98 @@
+{
+  "id": "art-plant",
+  "name": "식물",
+  "say": "꽃과 과일 명화",
+  "order": 2,
+  "group": "art",
+  "icon": "renoir-chrysanthemums",
+  "pictures": [
+    {
+      "id": "van-gogh-sunflowers",
+      "name": "해바라기",
+      "say": "고흐가 그린 해바라기",
+      "file": "van-gogh-sunflowers.jpg",
+      "credit": "Vincent van Gogh, 「Sunflowers」(1887), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436524 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "van-gogh-irises",
+      "name": "붓꽃",
+      "say": "고흐가 그린 붓꽃",
+      "file": "van-gogh-irises.jpg",
+      "credit": "Vincent van Gogh, 「Irises」(1890), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436528 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "van-gogh-oleanders",
+      "name": "꽃병",
+      "say": "고흐가 그린 협죽도 꽃병",
+      "file": "van-gogh-oleanders.jpg",
+      "credit": "Vincent van Gogh, 「Oleanders」(1888), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436530 · 4:3으로 자름(아래 조금 잘라 냄)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "cezanne-apples-primroses",
+      "name": "사과와 꽃",
+      "say": "세잔이 그린 사과와 앵초 화분",
+      "file": "cezanne-apples-primroses.jpg",
+      "credit": "Paul Cézanne, 「Still Life with Apples and a Pot of Primroses」(ca. 1890), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435882 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "cezanne-basket-apples",
+      "name": "사과 바구니",
+      "say": "세잔이 그린 사과 바구니",
+      "file": "cezanne-basket-apples.jpg",
+      "credit": "Paul Cezanne, 「The Basket of Apples」(c. 1893), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/111436 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 35
+      }
+    },
+    {
+      "id": "van-gogh-grapes",
+      "name": "포도와 과일",
+      "say": "고흐가 그린 포도와 과일",
+      "file": "van-gogh-grapes.jpg",
+      "credit": "Vincent van Gogh, 「Grapes, Lemons, Pears, and Apples」(1887), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/64957 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "renoir-chrysanthemums",
+      "name": "국화 꽃병",
+      "say": "르누아르가 그린 국화 꽃병",
+      "file": "renoir-chrysanthemums.jpg",
+      "credit": "Pierre-Auguste Renoir, 「Chrysanthemums」(1881–82), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/16617 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "renoir-fruits-midi",
+      "name": "알록달록 과일",
+      "say": "르누아르가 그린 알록달록 과일",
+      "file": "renoir-fruits-midi.jpg",
+      "credit": "Pierre-Auguste Renoir, 「Fruits of the Midi」(1881), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/16629 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    }
+  ]
+}

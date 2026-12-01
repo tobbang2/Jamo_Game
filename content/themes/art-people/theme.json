@@ -1,0 +1,98 @@
+{
+  "id": "art-people",
+  "name": "인물",
+  "say": "사람들 명화",
+  "order": 4,
+  "group": "art",
+  "icon": "seurat-grande-jatte",
+  "pictures": [
+    {
+      "id": "seurat-grande-jatte",
+      "name": "공원 나들이",
+      "say": "쇠라가 그린 공원 나들이",
+      "file": "seurat-grande-jatte.jpg",
+      "credit": "Georges Seurat, 「A Sunday on La Grande Jatte — 1884」(1884–86, border added 1888–89), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/27992 · 4:3으로 자름(오른쪽 조금 잘라 냄)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "manet-monet-family",
+      "name": "정원의 가족",
+      "say": "마네가 그린 정원의 모네 가족",
+      "file": "manet-monet-family.jpg",
+      "credit": "Edouard Manet, 「The Monet Family in Their Garden at Argenteuil」(1874), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436965 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "homer-croquet",
+      "name": "크로케 놀이",
+      "say": "호머가 그린 크로케 놀이",
+      "file": "homer-croquet.jpg",
+      "credit": "Winslow Homer, 「Croquet Scene」(1866), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/44018 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "guo-ziyi-banquet",
+      "name": "잔치",
+      "say": "곽분양행락도, 잔치하는 모습",
+      "file": "guo-ziyi-banquet.jpg",
+      "credit": "작가 미상(조선), 「곽분양행락도」(The Banquet of Guo Ziyi, late 19th century) 8폭 병풍 중 왼쪽 가운데 부분, 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/852446 · 4:3으로 자름(원본 해상도가 작아 확대)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "guo-ziyi-palace",
+      "name": "아이들 놀이",
+      "say": "곽분양행락도, 아이들이 노는 모습",
+      "file": "guo-ziyi-palace.jpg",
+      "credit": "작가 미상(조선), 「곽분양행락도」(The Banquet of Guo Ziyi, late 19th century) 8폭 병풍 중 오른쪽 부분, 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/852446 · 4:3으로 자름(원본 해상도가 작아 확대)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "bellows-love-of-winter",
+      "name": "스케이트 타는 날",
+      "say": "벨로스가 그린 스케이트 타는 사람들",
+      "file": "bellows-love-of-winter.jpg",
+      "credit": "George Wesley Bellows, 「Love of Winter」(1914), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/109780 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 35
+      }
+    },
+    {
+      "id": "renoir-near-the-lake",
+      "name": "호숫가에서",
+      "say": "르누아르가 그린 호숫가의 사람들",
+      "file": "renoir-near-the-lake.jpg",
+      "credit": "Pierre-Auguste Renoir, 「Near the Lake」(1879–80), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/95654 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "caillebotte-rainy-day",
+      "name": "비 오는 거리",
+      "say": "카유보트가 그린 비 오는 날 우산 쓴 사람들",
+      "file": "caillebotte-rainy-day.jpg",
+      "credit": "Gustave Caillebotte, 「Paris Street; Rainy Day」(1877), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/20684 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    }
+  ]
+}

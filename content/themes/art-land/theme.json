@@ -1,0 +1,98 @@
+{
+  "id": "art-land",
+  "name": "풍경",
+  "say": "풍경 명화",
+  "order": 5,
+  "group": "art",
+  "icon": "van-gogh-wheat-field",
+  "pictures": [
+    {
+      "id": "van-gogh-wheat-field",
+      "name": "밀밭",
+      "say": "고흐가 그린 밀밭과 사이프러스 나무",
+      "file": "van-gogh-wheat-field.jpg",
+      "credit": "Vincent van Gogh, 「Wheat Field with Cypresses」(1889), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436535 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "bruegel-harvesters",
+      "name": "추수",
+      "say": "브뤼헐이 그린 추수하는 사람들",
+      "file": "bruegel-harvesters.jpg",
+      "credit": "Pieter Bruegel the Elder, 「The Harvesters」(1565), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435809 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 63
+      }
+    },
+    {
+      "id": "kandinsky-two-poplars",
+      "name": "알록달록 풍경",
+      "say": "칸딘스키가 그린 포플러 두 그루가 있는 풍경",
+      "file": "kandinsky-two-poplars.jpg",
+      "credit": "Vasily Kandinsky, 「Landscape with Two Poplars」(1912), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/8980 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 80
+      }
+    },
+    {
+      "id": "van-gogh-bedroom",
+      "name": "고흐의 방",
+      "say": "고흐가 그린 침실",
+      "file": "van-gogh-bedroom.jpg",
+      "credit": "Vincent van Gogh, 「The Bedroom」(1889), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/28560 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 48
+      }
+    },
+    {
+      "id": "chaekgeori-screen",
+      "name": "책거리",
+      "say": "책거리 병풍, 책장 그림",
+      "file": "chaekgeori-screen.jpg",
+      "credit": "Yi Taek-gyun (Korean, 1808–after 1883), 「Books and Scholars’ Accoutrements」(late 1800s) 10폭 병풍 중 가운데 책장 부분, 클리블랜드 미술관 소장(2011.37) · CC0 · https://clevelandart.org/art/2011.37 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "monet-poppy-field",
+      "name": "양귀비 들판",
+      "say": "모네가 그린 빨간 양귀비 들판",
+      "file": "monet-poppy-field.jpg",
+      "credit": "Claude Monet, 「Poppy Field (Giverny)」(1890–91), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/4783 · 4:3으로 자름(양옆을 조금 잘라 냄)",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "monet-sandvika",
+      "name": "눈 덮인 마을",
+      "say": "모네가 그린 눈 덮인 마을과 다리",
+      "file": "monet-sandvika.jpg",
+      "credit": "Claude Monet, 「Sandvika, Norway」(1895), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/86998 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "cezanne-auvers",
+      "name": "언덕 위 마을",
+      "say": "세잔이 그린 언덕 위 마을",
+      "file": "cezanne-auvers.jpg",
+      "credit": "Paul Cezanne, 「Auvers, Panoramic View」(1873–75), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14556 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    }
+  ]
+}

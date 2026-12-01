@@ -1,0 +1,98 @@
+{
+  "id": "art-animal",
+  "name": "동물",
+  "say": "동물 명화",
+  "order": 1,
+  "group": "art",
+  "icon": "elephant-maharana",
+  "pictures": [
+    {
+      "id": "monkeys-landscape",
+      "name": "원숭이들",
+      "say": "원숭이들이 노는 그림",
+      "file": "monkeys-landscape.jpg",
+      "credit": "작가 미상, 「Gibbons in a Landscape」(early 1900s) 병풍 중 가운데 부분, 클리블랜드 미술관 소장(1996.256) · CC0 · https://clevelandart.org/art/1996.256 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "hicks-peaceable-kingdom",
+      "name": "사이좋은 동물들",
+      "say": "힉스가 그린 사이좋은 동물 나라",
+      "file": "hicks-peaceable-kingdom.jpg",
+      "credit": "Edward Hicks (American, 1780–1849), 「The Peaceable Kingdom」(c. 1816–18), 클리블랜드 미술관 소장(1945.38) · CC0 · https://clevelandart.org/art/1945.38 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "bonheur-cattle-alps",
+      "name": "언덕 위의 소",
+      "say": "보뇌르가 그린 언덕에서 쉬는 소",
+      "file": "bonheur-cattle-alps.jpg",
+      "credit": "Rosa Bonheur, 「Cattle at Rest on a Hillside in the Alps」(1885), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/39542 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "elephant-maharana",
+      "name": "코끼리와 말",
+      "say": "옛날 인도 그림 속 코끼리와 말",
+      "file": "elephant-maharana.jpg",
+      "credit": "작가 미상, 「The Elephant of Maharana Jai Singh of Mewar (r. 1680–98) Catches a Horse by the Tail」(c. 1680), 클리블랜드 미술관 소장(2018.137) · CC0 · https://clevelandart.org/art/2018.137 · 빨간 테두리·위쪽 글씨를 빼고 4:3으로 자름(왼쪽 사람 하나가 잘림)",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "monkey-portrait",
+      "name": "커다란 원숭이",
+      "say": "옛날 인도 그림 속 커다란 원숭이",
+      "file": "monkey-portrait.jpg",
+      "credit": "작가 미상, 「A Monumental Portrait of a Monkey」(c. 1705–1710), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/210511 · 빨간 테두리를 빼고 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "van-marcke-cow",
+      "name": "얼룩소",
+      "say": "반 마르케가 그린 얼룩소",
+      "file": "van-marcke-cow.jpg",
+      "credit": "Emile van Marcke de Lummen, 「Study of a Cow」(c. 1875–90), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/86298 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "philipsen-geese",
+      "name": "거위들",
+      "say": "필립센이 그린 물가의 거위들",
+      "file": "philipsen-geese.jpg",
+      "credit": "Theodor Esbern Philipsen, 「Les Oies」(1897), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/222003 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "troyon-pasture",
+      "name": "목장의 소와 양",
+      "say": "트루아용이 그린 목장의 소와 양",
+      "file": "troyon-pasture.jpg",
+      "credit": "Constant Troyon, 「Pasture in Normandy」(1852), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/897 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    }
+  ]
+}

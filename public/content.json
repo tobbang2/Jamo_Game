@@ -1,37 +1,23 @@
 {
-  "version": "99cb6c6f08",
+  "version": "c68d11a396",
   "themes": [
     {
-      "id": "masterpieces",
-      "name": "서양미술",
-      "say": "서양 명화",
+      "id": "art-animal",
+      "name": "동물",
+      "say": "동물 명화",
       "order": 1,
       "group": "art",
-      "icon": "van-gogh-bedroom",
+      "icon": "elephant-maharana",
       "season": null,
       "pictures": [
         {
-          "id": "van-gogh-bedroom",
+          "id": "monkeys-landscape",
           "source": "builtin",
-          "name": "고흐의 방",
-          "say": "고흐가 그린 침실",
-          "credit": "Vincent van Gogh, 「The Bedroom」(1889), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/28560 · 4:3으로 자름",
-          "art": "art/van-gogh-bedroom.22d81cf1.webp",
-          "thumb": "art/van-gogh-bedroom.t.bb68f838.webp",
-          "w": 2048,
-          "h": 1536,
-          "jigsaw": {
-            "maxPieces": 48
-          }
-        },
-        {
-          "id": "seurat-grande-jatte",
-          "source": "builtin",
-          "name": "공원 나들이",
-          "say": "쇠라가 그린 공원 나들이",
-          "credit": "Georges Seurat, 「A Sunday on La Grande Jatte — 1884」(1884–86, border added 1888–89), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/27992 · 4:3으로 자름(오른쪽 조금 잘라 냄)",
-          "art": "art/seurat-grande-jatte.2c1a4bec.webp",
-          "thumb": "art/seurat-grande-jatte.t.2fb0245f.webp",
+          "name": "원숭이들",
+          "say": "원숭이들이 노는 그림",
+          "credit": "작가 미상, 「Gibbons in a Landscape」(early 1900s) 병풍 중 가운데 부분, 클리블랜드 미술관 소장(1996.256) · CC0 · https://clevelandart.org/art/1996.256 · 4:3으로 자름",
+          "art": "art/monkeys-landscape.07cdd4e1.webp",
+          "thumb": "art/monkeys-landscape.t.2c4ba3ff.webp",
           "w": 2048,
           "h": 1536,
           "jigsaw": {
@@ -39,13 +25,83 @@
           }
         },
         {
-          "id": "van-gogh-wheat-field",
+          "id": "hicks-peaceable-kingdom",
           "source": "builtin",
-          "name": "밀밭",
-          "say": "고흐가 그린 밀밭과 사이프러스 나무",
-          "credit": "Vincent van Gogh, 「Wheat Field with Cypresses」(1889), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436535 · 4:3으로 자름",
-          "art": "art/van-gogh-wheat-field.41e744d6.webp",
-          "thumb": "art/van-gogh-wheat-field.t.ca2870ab.webp",
+          "name": "사이좋은 동물들",
+          "say": "힉스가 그린 사이좋은 동물 나라",
+          "credit": "Edward Hicks (American, 1780–1849), 「The Peaceable Kingdom」(c. 1816–18), 클리블랜드 미술관 소장(1945.38) · CC0 · https://clevelandart.org/art/1945.38 · 4:3으로 자름",
+          "art": "art/hicks-peaceable-kingdom.22c084ea.webp",
+          "thumb": "art/hicks-peaceable-kingdom.t.408ab186.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "bonheur-cattle-alps",
+          "source": "builtin",
+          "name": "언덕 위의 소",
+          "say": "보뇌르가 그린 언덕에서 쉬는 소",
+          "credit": "Rosa Bonheur, 「Cattle at Rest on a Hillside in the Alps」(1885), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/39542 · 4:3으로 자름",
+          "art": "art/bonheur-cattle-alps.ba3bea5e.webp",
+          "thumb": "art/bonheur-cattle-alps.t.2c62a2c2.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "elephant-maharana",
+          "source": "builtin",
+          "name": "코끼리와 말",
+          "say": "옛날 인도 그림 속 코끼리와 말",
+          "credit": "작가 미상, 「The Elephant of Maharana Jai Singh of Mewar (r. 1680–98) Catches a Horse by the Tail」(c. 1680), 클리블랜드 미술관 소장(2018.137) · CC0 · https://clevelandart.org/art/2018.137 · 빨간 테두리·위쪽 글씨를 빼고 4:3으로 자름(왼쪽 사람 하나가 잘림)",
+          "art": "art/elephant-maharana.c9c9edb5.webp",
+          "thumb": "art/elephant-maharana.t.dd607511.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "monkey-portrait",
+          "source": "builtin",
+          "name": "커다란 원숭이",
+          "say": "옛날 인도 그림 속 커다란 원숭이",
+          "credit": "작가 미상, 「A Monumental Portrait of a Monkey」(c. 1705–1710), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/210511 · 빨간 테두리를 빼고 4:3으로 자름",
+          "art": "art/monkey-portrait.c356fc0a.webp",
+          "thumb": "art/monkey-portrait.t.8d4a54fd.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "van-marcke-cow",
+          "source": "builtin",
+          "name": "얼룩소",
+          "say": "반 마르케가 그린 얼룩소",
+          "credit": "Emile van Marcke de Lummen, 「Study of a Cow」(c. 1875–90), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/86298 · 4:3으로 자름",
+          "art": "art/van-marcke-cow.82f08daf.webp",
+          "thumb": "art/van-marcke-cow.t.6a287735.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "philipsen-geese",
+          "source": "builtin",
+          "name": "거위들",
+          "say": "필립센이 그린 물가의 거위들",
+          "credit": "Theodor Esbern Philipsen, 「Les Oies」(1897), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/222003 · 4:3으로 자름",
+          "art": "art/philipsen-geese.ff59e2ae.webp",
+          "thumb": "art/philipsen-geese.t.6f8af46d.webp",
           "w": 2048,
           "h": 1536,
           "jigsaw": {
@@ -53,27 +109,38 @@
           }
         },
         {
-          "id": "bruegel-harvesters",
+          "id": "troyon-pasture",
           "source": "builtin",
-          "name": "추수",
-          "say": "브뤼헐이 그린 추수하는 사람들",
-          "credit": "Pieter Bruegel the Elder, 「The Harvesters」(1565), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435809 · 4:3으로 자름",
-          "art": "art/bruegel-harvesters.fc911635.webp",
-          "thumb": "art/bruegel-harvesters.t.4a1459f7.webp",
+          "name": "목장의 소와 양",
+          "say": "트루아용이 그린 목장의 소와 양",
+          "credit": "Constant Troyon, 「Pasture in Normandy」(1852), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/897 · 4:3으로 자름",
+          "art": "art/troyon-pasture.a07daea7.webp",
+          "thumb": "art/troyon-pasture.t.8b5bede2.webp",
           "w": 2048,
           "h": 1536,
           "jigsaw": {
-            "maxPieces": 63
+            "maxPieces": 20
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "art-plant",
+      "name": "식물",
+      "say": "꽃과 과일 명화",
+      "order": 2,
+      "group": "art",
+      "icon": "renoir-chrysanthemums",
+      "season": null,
+      "pictures": [
         {
-          "id": "van-gogh-oleanders",
+          "id": "van-gogh-sunflowers",
           "source": "builtin",
-          "name": "꽃병",
-          "say": "고흐가 그린 협죽도 꽃병",
-          "credit": "Vincent van Gogh, 「Oleanders」(1888), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436530 · 4:3으로 자름(아래 조금 잘라 냄)",
-          "art": "art/van-gogh-oleanders.731f089b.webp",
-          "thumb": "art/van-gogh-oleanders.t.c3b4689e.webp",
+          "name": "해바라기",
+          "say": "고흐가 그린 해바라기",
+          "credit": "Vincent van Gogh, 「Sunflowers」(1887), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436524 · 4:3으로 자름",
+          "art": "art/van-gogh-sunflowers.33a1199a.webp",
+          "thumb": "art/van-gogh-sunflowers.t.c6ac159c.webp",
           "w": 2048,
           "h": 1536,
           "jigsaw": {
@@ -94,6 +161,101 @@
             "maxPieces": 24
           }
         },
+        {
+          "id": "van-gogh-oleanders",
+          "source": "builtin",
+          "name": "꽃병",
+          "say": "고흐가 그린 협죽도 꽃병",
+          "credit": "Vincent van Gogh, 「Oleanders」(1888), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436530 · 4:3으로 자름(아래 조금 잘라 냄)",
+          "art": "art/van-gogh-oleanders.731f089b.webp",
+          "thumb": "art/van-gogh-oleanders.t.c3b4689e.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "cezanne-apples-primroses",
+          "source": "builtin",
+          "name": "사과와 꽃",
+          "say": "세잔이 그린 사과와 앵초 화분",
+          "credit": "Paul Cézanne, 「Still Life with Apples and a Pot of Primroses」(ca. 1890), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435882 · 4:3으로 자름",
+          "art": "art/cezanne-apples-primroses.1c2f283d.webp",
+          "thumb": "art/cezanne-apples-primroses.t.310a24e8.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "cezanne-basket-apples",
+          "source": "builtin",
+          "name": "사과 바구니",
+          "say": "세잔이 그린 사과 바구니",
+          "credit": "Paul Cezanne, 「The Basket of Apples」(c. 1893), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/111436 · 4:3으로 자름",
+          "art": "art/cezanne-basket-apples.4b94c5cf.webp",
+          "thumb": "art/cezanne-basket-apples.t.d129d53b.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 35
+          }
+        },
+        {
+          "id": "van-gogh-grapes",
+          "source": "builtin",
+          "name": "포도와 과일",
+          "say": "고흐가 그린 포도와 과일",
+          "credit": "Vincent van Gogh, 「Grapes, Lemons, Pears, and Apples」(1887), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/64957 · 4:3으로 자름",
+          "art": "art/van-gogh-grapes.f40e68c0.webp",
+          "thumb": "art/van-gogh-grapes.t.e68f9fff.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "renoir-chrysanthemums",
+          "source": "builtin",
+          "name": "국화 꽃병",
+          "say": "르누아르가 그린 국화 꽃병",
+          "credit": "Pierre-Auguste Renoir, 「Chrysanthemums」(1881–82), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/16617 · 4:3으로 자름",
+          "art": "art/renoir-chrysanthemums.ade879d8.webp",
+          "thumb": "art/renoir-chrysanthemums.t.827b3112.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "renoir-fruits-midi",
+          "source": "builtin",
+          "name": "알록달록 과일",
+          "say": "르누아르가 그린 알록달록 과일",
+          "credit": "Pierre-Auguste Renoir, 「Fruits of the Midi」(1881), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/16629 · 4:3으로 자름",
+          "art": "art/renoir-fruits-midi.d770bce7.webp",
+          "thumb": "art/renoir-fruits-midi.t.d4de0896.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "art-water",
+      "name": "해수변",
+      "say": "바다와 물가 명화",
+      "order": 3,
+      "group": "art",
+      "icon": "potthast-holiday",
+      "season": null,
+      "pictures": [
         {
           "id": "monet-bordighera",
           "source": "builtin",
@@ -123,31 +285,112 @@
           }
         },
         {
-          "id": "cezanne-basket-apples",
+          "id": "monet-water-lily-pond",
           "source": "builtin",
-          "name": "사과 바구니",
-          "say": "세잔이 그린 사과 바구니",
-          "credit": "Paul Cezanne, 「The Basket of Apples」(c. 1893), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/111436 · 4:3으로 자름",
-          "art": "art/cezanne-basket-apples.4b94c5cf.webp",
-          "thumb": "art/cezanne-basket-apples.t.d129d53b.webp",
+          "name": "연못과 다리",
+          "say": "모네가 그린 수련 연못",
+          "credit": "Claude Monet, 「Water Lily Pond」(1900), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/87088 · 4:3으로 자름",
+          "art": "art/monet-water-lily-pond.c6e8dc90.webp",
+          "thumb": "art/monet-water-lily-pond.t.bf46d625.webp",
           "w": 2048,
           "h": 1536,
           "jigsaw": {
-            "maxPieces": 35
+            "maxPieces": 12
           }
         },
         {
-          "id": "cezanne-apples-primroses",
+          "id": "potthast-holiday",
           "source": "builtin",
-          "name": "사과와 꽃",
-          "say": "세잔이 그린 사과와 앵초 화분",
-          "credit": "Paul Cézanne, 「Still Life with Apples and a Pot of Primroses」(ca. 1890), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435882 · 4:3으로 자름",
-          "art": "art/cezanne-apples-primroses.1c2f283d.webp",
-          "thumb": "art/cezanne-apples-primroses.t.310a24e8.webp",
+          "name": "바닷가 놀이",
+          "say": "포타스트가 그린 바닷가에서 노는 아이들",
+          "credit": "Edward Henry Potthast, 「A Holiday」(c. 1915), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/71573 · 4:3으로 자름",
+          "art": "art/potthast-holiday.20fbb712.webp",
+          "thumb": "art/potthast-holiday.t.353c3089.webp",
           "w": 2048,
           "h": 1536,
           "jigsaw": {
             "maxPieces": 24
+          }
+        },
+        {
+          "id": "sorolla-biarritz",
+          "source": "builtin",
+          "name": "바위 해변",
+          "say": "소로야가 그린 바위 해변",
+          "credit": "Joaquín Sorolla y Bastida, 「Rocks at the Lighthouse, Biarritz」(1906), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/66144 · 4:3으로 자름(양옆을 조금 잘라 냄)",
+          "art": "art/sorolla-biarritz.2540ec37.webp",
+          "thumb": "art/sorolla-biarritz.t.033369b7.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "monet-sainte-adresse",
+          "source": "builtin",
+          "name": "해변의 배",
+          "say": "모네가 그린 해변과 배",
+          "credit": "Claude Monet, 「The Beach at Sainte-Adresse」(1867), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14598 · 4:3으로 자름",
+          "art": "art/monet-sainte-adresse.09a262e6.webp",
+          "thumb": "art/monet-sainte-adresse.t.f2c27591.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "monet-cliff-walk",
+          "source": "builtin",
+          "name": "바닷가 언덕",
+          "say": "모네가 그린 바닷가 언덕 산책",
+          "credit": "Claude Monet, 「Cliff Walk at Pourville」(1882), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14620 · 4:3으로 자름",
+          "art": "art/monet-cliff-walk.21f35f01.webp",
+          "thumb": "art/monet-cliff-walk.t.c0739517.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "signac-les-andelys",
+          "source": "builtin",
+          "name": "강가 마을",
+          "say": "시냐크가 그린 강가 마을",
+          "credit": "Paul Signac, 「Les Andelys, Côte d'Aval」(1886), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/122130 · 4:3으로 자름(양옆을 조금 잘라 냄)",
+          "art": "art/signac-les-andelys.5f3d0c22.webp",
+          "thumb": "art/signac-les-andelys.t.b26a4612.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "art-people",
+      "name": "인물",
+      "say": "사람들 명화",
+      "order": 4,
+      "group": "art",
+      "icon": "seurat-grande-jatte",
+      "season": null,
+      "pictures": [
+        {
+          "id": "seurat-grande-jatte",
+          "source": "builtin",
+          "name": "공원 나들이",
+          "say": "쇠라가 그린 공원 나들이",
+          "credit": "Georges Seurat, 「A Sunday on La Grande Jatte — 1884」(1884–86, border added 1888–89), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/27992 · 4:3으로 자름(오른쪽 조금 잘라 냄)",
+          "art": "art/seurat-grande-jatte.2c1a4bec.webp",
+          "thumb": "art/seurat-grande-jatte.t.2fb0245f.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
           }
         },
         {
@@ -179,59 +422,6 @@
           }
         },
         {
-          "id": "van-gogh-sunflowers",
-          "source": "builtin",
-          "name": "해바라기",
-          "say": "고흐가 그린 해바라기",
-          "credit": "Vincent van Gogh, 「Sunflowers」(1887), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436524 · 4:3으로 자름",
-          "art": "art/van-gogh-sunflowers.33a1199a.webp",
-          "thumb": "art/van-gogh-sunflowers.t.c6ac159c.webp",
-          "w": 2048,
-          "h": 1536,
-          "jigsaw": {
-            "maxPieces": 24
-          }
-        },
-        {
-          "id": "kandinsky-two-poplars",
-          "source": "builtin",
-          "name": "알록달록 풍경",
-          "say": "칸딘스키가 그린 포플러 두 그루가 있는 풍경",
-          "credit": "Vasily Kandinsky, 「Landscape with Two Poplars」(1912), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/8980 · 4:3으로 자름",
-          "art": "art/kandinsky-two-poplars.0d877e47.webp",
-          "thumb": "art/kandinsky-two-poplars.t.0f23c02f.webp",
-          "w": 2048,
-          "h": 1536,
-          "jigsaw": {
-            "maxPieces": 80
-          }
-        },
-        {
-          "id": "monet-water-lily-pond",
-          "source": "builtin",
-          "name": "연못과 다리",
-          "say": "모네가 그린 수련 연못",
-          "credit": "Claude Monet, 「Water Lily Pond」(1900), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/87088 · 4:3으로 자름",
-          "art": "art/monet-water-lily-pond.c6e8dc90.webp",
-          "thumb": "art/monet-water-lily-pond.t.bf46d625.webp",
-          "w": 2048,
-          "h": 1536,
-          "jigsaw": {
-            "maxPieces": 12
-          }
-        }
-      ]
-    },
-    {
-      "id": "eastern",
-      "name": "동양미술",
-      "say": "우리 옛 그림",
-      "order": 2,
-      "group": "art",
-      "icon": "monkeys-landscape",
-      "season": null,
-      "pictures": [
-        {
           "id": "guo-ziyi-banquet",
           "source": "builtin",
           "name": "잔치",
@@ -260,6 +450,115 @@
           }
         },
         {
+          "id": "bellows-love-of-winter",
+          "source": "builtin",
+          "name": "스케이트 타는 날",
+          "say": "벨로스가 그린 스케이트 타는 사람들",
+          "credit": "George Wesley Bellows, 「Love of Winter」(1914), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/109780 · 4:3으로 자름",
+          "art": "art/bellows-love-of-winter.432c79d7.webp",
+          "thumb": "art/bellows-love-of-winter.t.3d6457cf.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 35
+          }
+        },
+        {
+          "id": "renoir-near-the-lake",
+          "source": "builtin",
+          "name": "호숫가에서",
+          "say": "르누아르가 그린 호숫가의 사람들",
+          "credit": "Pierre-Auguste Renoir, 「Near the Lake」(1879–80), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/95654 · 4:3으로 자름",
+          "art": "art/renoir-near-the-lake.21279d9c.webp",
+          "thumb": "art/renoir-near-the-lake.t.643b7717.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "caillebotte-rainy-day",
+          "source": "builtin",
+          "name": "비 오는 거리",
+          "say": "카유보트가 그린 비 오는 날 우산 쓴 사람들",
+          "credit": "Gustave Caillebotte, 「Paris Street; Rainy Day」(1877), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/20684 · 4:3으로 자름",
+          "art": "art/caillebotte-rainy-day.3d17db85.webp",
+          "thumb": "art/caillebotte-rainy-day.t.a567dd92.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "art-land",
+      "name": "풍경",
+      "say": "풍경 명화",
+      "order": 5,
+      "group": "art",
+      "icon": "van-gogh-wheat-field",
+      "season": null,
+      "pictures": [
+        {
+          "id": "van-gogh-wheat-field",
+          "source": "builtin",
+          "name": "밀밭",
+          "say": "고흐가 그린 밀밭과 사이프러스 나무",
+          "credit": "Vincent van Gogh, 「Wheat Field with Cypresses」(1889), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436535 · 4:3으로 자름",
+          "art": "art/van-gogh-wheat-field.41e744d6.webp",
+          "thumb": "art/van-gogh-wheat-field.t.ca2870ab.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "bruegel-harvesters",
+          "source": "builtin",
+          "name": "추수",
+          "say": "브뤼헐이 그린 추수하는 사람들",
+          "credit": "Pieter Bruegel the Elder, 「The Harvesters」(1565), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435809 · 4:3으로 자름",
+          "art": "art/bruegel-harvesters.fc911635.webp",
+          "thumb": "art/bruegel-harvesters.t.4a1459f7.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 63
+          }
+        },
+        {
+          "id": "kandinsky-two-poplars",
+          "source": "builtin",
+          "name": "알록달록 풍경",
+          "say": "칸딘스키가 그린 포플러 두 그루가 있는 풍경",
+          "credit": "Vasily Kandinsky, 「Landscape with Two Poplars」(1912), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/8980 · 4:3으로 자름",
+          "art": "art/kandinsky-two-poplars.0d877e47.webp",
+          "thumb": "art/kandinsky-two-poplars.t.0f23c02f.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 80
+          }
+        },
+        {
+          "id": "van-gogh-bedroom",
+          "source": "builtin",
+          "name": "고흐의 방",
+          "say": "고흐가 그린 침실",
+          "credit": "Vincent van Gogh, 「The Bedroom」(1889), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/28560 · 4:3으로 자름",
+          "art": "art/van-gogh-bedroom.22d81cf1.webp",
+          "thumb": "art/van-gogh-bedroom.t.bb68f838.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 48
+          }
+        },
+        {
           "id": "chaekgeori-screen",
           "source": "builtin",
           "name": "책거리",
@@ -274,13 +573,41 @@
           }
         },
         {
-          "id": "monkeys-landscape",
+          "id": "monet-poppy-field",
           "source": "builtin",
-          "name": "원숭이들",
-          "say": "원숭이들이 노는 그림",
-          "credit": "작가 미상, 「Gibbons in a Landscape」(early 1900s) 병풍 중 가운데 부분, 클리블랜드 미술관 소장(1996.256) · CC0 · https://clevelandart.org/art/1996.256 · 4:3으로 자름",
-          "art": "art/monkeys-landscape.07cdd4e1.webp",
-          "thumb": "art/monkeys-landscape.t.2c4ba3ff.webp",
+          "name": "양귀비 들판",
+          "say": "모네가 그린 빨간 양귀비 들판",
+          "credit": "Claude Monet, 「Poppy Field (Giverny)」(1890–91), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/4783 · 4:3으로 자름(양옆을 조금 잘라 냄)",
+          "art": "art/monet-poppy-field.8f359a54.webp",
+          "thumb": "art/monet-poppy-field.t.7df534a8.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "monet-sandvika",
+          "source": "builtin",
+          "name": "눈 덮인 마을",
+          "say": "모네가 그린 눈 덮인 마을과 다리",
+          "credit": "Claude Monet, 「Sandvika, Norway」(1895), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/86998 · 4:3으로 자름",
+          "art": "art/monet-sandvika.3a6cb2da.webp",
+          "thumb": "art/monet-sandvika.t.583d0fd4.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "cezanne-auvers",
+          "source": "builtin",
+          "name": "언덕 위 마을",
+          "say": "세잔이 그린 언덕 위 마을",
+          "credit": "Paul Cezanne, 「Auvers, Panoramic View」(1873–75), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14556 · 4:3으로 자름",
+          "art": "art/cezanne-auvers.b69191ac.webp",
+          "thumb": "art/cezanne-auvers.t.b1dfef39.webp",
           "w": 2048,
           "h": 1536,
           "jigsaw": {
@@ -293,7 +620,7 @@
       "id": "animals",
       "name": "동물·식물",
       "say": "동물이랑 꽃",
-      "order": 3,
+      "order": 6,
       "group": "creative",
       "icon": "hedgehog-garden",
       "season": null,
@@ -472,7 +799,7 @@
       "id": "town",
       "name": "우리 동네",
       "say": "우리 동네",
-      "order": 4,
+      "order": 7,
       "group": "creative",
       "icon": "fire-station",
       "season": null,
@@ -525,7 +852,7 @@
       "id": "fairytale",
       "name": "동화",
       "say": "동화 나라",
-      "order": 5,
+      "order": 8,
       "group": "creative",
       "icon": "jack-beanstalk",
       "season": null,
@@ -733,7 +1060,7 @@
       "id": "travel",
       "name": "여행",
       "say": "여행 가자",
-      "order": 6,
+      "order": 9,
       "group": "creative",
       "icon": "hokkaido-flower-hills",
       "season": null,
@@ -799,36 +1126,84 @@
   ],
   "files": [
     {
-      "path": "art/van-gogh-bedroom.22d81cf1.webp",
-      "bytes": 636710
+      "path": "art/monkeys-landscape.07cdd4e1.webp",
+      "bytes": 308164
     },
     {
-      "path": "art/van-gogh-bedroom.t.bb68f838.webp",
-      "bytes": 28708
+      "path": "art/monkeys-landscape.t.2c4ba3ff.webp",
+      "bytes": 20966
     },
     {
-      "path": "art/seurat-grande-jatte.2c1a4bec.webp",
-      "bytes": 662282
+      "path": "art/hicks-peaceable-kingdom.22c084ea.webp",
+      "bytes": 611518
     },
     {
-      "path": "art/seurat-grande-jatte.t.2fb0245f.webp",
-      "bytes": 22946
+      "path": "art/hicks-peaceable-kingdom.t.408ab186.webp",
+      "bytes": 20960
     },
     {
-      "path": "art/van-gogh-wheat-field.41e744d6.webp",
-      "bytes": 1233366
+      "path": "art/bonheur-cattle-alps.ba3bea5e.webp",
+      "bytes": 770782
     },
     {
-      "path": "art/van-gogh-wheat-field.t.ca2870ab.webp",
-      "bytes": 45764
+      "path": "art/bonheur-cattle-alps.t.2c62a2c2.webp",
+      "bytes": 16456
     },
     {
-      "path": "art/bruegel-harvesters.fc911635.webp",
-      "bytes": 705032
+      "path": "art/elephant-maharana.c9c9edb5.webp",
+      "bytes": 340654
     },
     {
-      "path": "art/bruegel-harvesters.t.4a1459f7.webp",
-      "bytes": 34968
+      "path": "art/elephant-maharana.t.dd607511.webp",
+      "bytes": 17764
+    },
+    {
+      "path": "art/monkey-portrait.c356fc0a.webp",
+      "bytes": 287706
+    },
+    {
+      "path": "art/monkey-portrait.t.8d4a54fd.webp",
+      "bytes": 11764
+    },
+    {
+      "path": "art/van-marcke-cow.82f08daf.webp",
+      "bytes": 1076376
+    },
+    {
+      "path": "art/van-marcke-cow.t.6a287735.webp",
+      "bytes": 21106
+    },
+    {
+      "path": "art/philipsen-geese.ff59e2ae.webp",
+      "bytes": 667542
+    },
+    {
+      "path": "art/philipsen-geese.t.6f8af46d.webp",
+      "bytes": 23248
+    },
+    {
+      "path": "art/troyon-pasture.a07daea7.webp",
+      "bytes": 1132450
+    },
+    {
+      "path": "art/troyon-pasture.t.8b5bede2.webp",
+      "bytes": 28044
+    },
+    {
+      "path": "art/van-gogh-sunflowers.33a1199a.webp",
+      "bytes": 883238
+    },
+    {
+      "path": "art/van-gogh-sunflowers.t.c6ac159c.webp",
+      "bytes": 40068
+    },
+    {
+      "path": "art/van-gogh-irises.6ad6b6f8.webp",
+      "bytes": 1016132
+    },
+    {
+      "path": "art/van-gogh-irises.t.850928bf.webp",
+      "bytes": 35770
     },
     {
       "path": "art/van-gogh-oleanders.731f089b.webp",
@@ -839,12 +1214,44 @@
       "bytes": 33976
     },
     {
-      "path": "art/van-gogh-irises.6ad6b6f8.webp",
-      "bytes": 1016132
+      "path": "art/cezanne-apples-primroses.1c2f283d.webp",
+      "bytes": 409626
     },
     {
-      "path": "art/van-gogh-irises.t.850928bf.webp",
-      "bytes": 35770
+      "path": "art/cezanne-apples-primroses.t.310a24e8.webp",
+      "bytes": 20504
+    },
+    {
+      "path": "art/cezanne-basket-apples.4b94c5cf.webp",
+      "bytes": 347152
+    },
+    {
+      "path": "art/cezanne-basket-apples.t.d129d53b.webp",
+      "bytes": 19134
+    },
+    {
+      "path": "art/van-gogh-grapes.f40e68c0.webp",
+      "bytes": 841908
+    },
+    {
+      "path": "art/van-gogh-grapes.t.e68f9fff.webp",
+      "bytes": 44234
+    },
+    {
+      "path": "art/renoir-chrysanthemums.ade879d8.webp",
+      "bytes": 1108742
+    },
+    {
+      "path": "art/renoir-chrysanthemums.t.827b3112.webp",
+      "bytes": 49266
+    },
+    {
+      "path": "art/renoir-fruits-midi.d770bce7.webp",
+      "bytes": 748360
+    },
+    {
+      "path": "art/renoir-fruits-midi.t.d4de0896.webp",
+      "bytes": 22932
     },
     {
       "path": "art/monet-bordighera.5f11af0c.webp",
@@ -863,20 +1270,60 @@
       "bytes": 37726
     },
     {
-      "path": "art/cezanne-basket-apples.4b94c5cf.webp",
-      "bytes": 347152
+      "path": "art/monet-water-lily-pond.c6e8dc90.webp",
+      "bytes": 677804
     },
     {
-      "path": "art/cezanne-basket-apples.t.d129d53b.webp",
-      "bytes": 19134
+      "path": "art/monet-water-lily-pond.t.bf46d625.webp",
+      "bytes": 37184
     },
     {
-      "path": "art/cezanne-apples-primroses.1c2f283d.webp",
-      "bytes": 409626
+      "path": "art/potthast-holiday.20fbb712.webp",
+      "bytes": 645748
     },
     {
-      "path": "art/cezanne-apples-primroses.t.310a24e8.webp",
-      "bytes": 20504
+      "path": "art/potthast-holiday.t.353c3089.webp",
+      "bytes": 24330
+    },
+    {
+      "path": "art/sorolla-biarritz.2540ec37.webp",
+      "bytes": 571794
+    },
+    {
+      "path": "art/sorolla-biarritz.t.033369b7.webp",
+      "bytes": 28698
+    },
+    {
+      "path": "art/monet-sainte-adresse.09a262e6.webp",
+      "bytes": 379592
+    },
+    {
+      "path": "art/monet-sainte-adresse.t.f2c27591.webp",
+      "bytes": 19986
+    },
+    {
+      "path": "art/monet-cliff-walk.21f35f01.webp",
+      "bytes": 575338
+    },
+    {
+      "path": "art/monet-cliff-walk.t.c0739517.webp",
+      "bytes": 25818
+    },
+    {
+      "path": "art/signac-les-andelys.5f3d0c22.webp",
+      "bytes": 1327342
+    },
+    {
+      "path": "art/signac-les-andelys.t.b26a4612.webp",
+      "bytes": 48230
+    },
+    {
+      "path": "art/seurat-grande-jatte.2c1a4bec.webp",
+      "bytes": 662282
+    },
+    {
+      "path": "art/seurat-grande-jatte.t.2fb0245f.webp",
+      "bytes": 22946
     },
     {
       "path": "art/manet-monet-family.99490d54.webp",
@@ -895,30 +1342,6 @@
       "bytes": 15296
     },
     {
-      "path": "art/van-gogh-sunflowers.33a1199a.webp",
-      "bytes": 883238
-    },
-    {
-      "path": "art/van-gogh-sunflowers.t.c6ac159c.webp",
-      "bytes": 40068
-    },
-    {
-      "path": "art/kandinsky-two-poplars.0d877e47.webp",
-      "bytes": 779654
-    },
-    {
-      "path": "art/kandinsky-two-poplars.t.0f23c02f.webp",
-      "bytes": 27686
-    },
-    {
-      "path": "art/monet-water-lily-pond.c6e8dc90.webp",
-      "bytes": 677804
-    },
-    {
-      "path": "art/monet-water-lily-pond.t.bf46d625.webp",
-      "bytes": 37184
-    },
-    {
       "path": "art/guo-ziyi-banquet.abd52a00.webp",
       "bytes": 769624
     },
@@ -935,6 +1358,62 @@
       "bytes": 34862
     },
     {
+      "path": "art/bellows-love-of-winter.432c79d7.webp",
+      "bytes": 565522
+    },
+    {
+      "path": "art/bellows-love-of-winter.t.3d6457cf.webp",
+      "bytes": 33572
+    },
+    {
+      "path": "art/renoir-near-the-lake.21279d9c.webp",
+      "bytes": 1048542
+    },
+    {
+      "path": "art/renoir-near-the-lake.t.643b7717.webp",
+      "bytes": 46468
+    },
+    {
+      "path": "art/caillebotte-rainy-day.3d17db85.webp",
+      "bytes": 281930
+    },
+    {
+      "path": "art/caillebotte-rainy-day.t.a567dd92.webp",
+      "bytes": 20656
+    },
+    {
+      "path": "art/van-gogh-wheat-field.41e744d6.webp",
+      "bytes": 1233366
+    },
+    {
+      "path": "art/van-gogh-wheat-field.t.ca2870ab.webp",
+      "bytes": 45764
+    },
+    {
+      "path": "art/bruegel-harvesters.fc911635.webp",
+      "bytes": 705032
+    },
+    {
+      "path": "art/bruegel-harvesters.t.4a1459f7.webp",
+      "bytes": 34968
+    },
+    {
+      "path": "art/kandinsky-two-poplars.0d877e47.webp",
+      "bytes": 779654
+    },
+    {
+      "path": "art/kandinsky-two-poplars.t.0f23c02f.webp",
+      "bytes": 27686
+    },
+    {
+      "path": "art/van-gogh-bedroom.22d81cf1.webp",
+      "bytes": 636710
+    },
+    {
+      "path": "art/van-gogh-bedroom.t.bb68f838.webp",
+      "bytes": 28708
+    },
+    {
       "path": "art/chaekgeori-screen.9859ed22.webp",
       "bytes": 317602
     },
@@ -943,12 +1422,28 @@
       "bytes": 20160
     },
     {
-      "path": "art/monkeys-landscape.07cdd4e1.webp",
-      "bytes": 308164
+      "path": "art/monet-poppy-field.8f359a54.webp",
+      "bytes": 450122
     },
     {
-      "path": "art/monkeys-landscape.t.2c4ba3ff.webp",
-      "bytes": 20966
+      "path": "art/monet-poppy-field.t.7df534a8.webp",
+      "bytes": 20104
+    },
+    {
+      "path": "art/monet-sandvika.3a6cb2da.webp",
+      "bytes": 511434
+    },
+    {
+      "path": "art/monet-sandvika.t.583d0fd4.webp",
+      "bytes": 20318
+    },
+    {
+      "path": "art/cezanne-auvers.b69191ac.webp",
+      "bytes": 551042
+    },
+    {
+      "path": "art/cezanne-auvers.t.b1dfef39.webp",
+      "bytes": 24540
     },
     {
       "path": "art/hedgehog-garden.558414ea.webp",

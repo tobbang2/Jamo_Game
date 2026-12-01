@@ -1,0 +1,98 @@
+{
+  "id": "art-water",
+  "name": "해수변",
+  "say": "바다와 물가 명화",
+  "order": 3,
+  "group": "art",
+  "icon": "potthast-holiday",
+  "pictures": [
+    {
+      "id": "monet-bordighera",
+      "name": "바닷가 숲",
+      "say": "모네가 그린 보르디게라",
+      "file": "monet-bordighera.jpg",
+      "credit": "Claude Monet, 「Bordighera」(1884), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/81537 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 35
+      }
+    },
+    {
+      "id": "van-gogh-fishing-spring",
+      "name": "봄날의 낚시",
+      "say": "고흐가 그린 봄날의 낚시",
+      "file": "van-gogh-fishing-spring.jpg",
+      "credit": "Vincent van Gogh, 「Fishing in Spring, the Pont de Clichy (Asnières)」(1887), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/109314 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "monet-water-lily-pond",
+      "name": "연못과 다리",
+      "say": "모네가 그린 수련 연못",
+      "file": "monet-water-lily-pond.jpg",
+      "credit": "Claude Monet, 「Water Lily Pond」(1900), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/87088 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "potthast-holiday",
+      "name": "바닷가 놀이",
+      "say": "포타스트가 그린 바닷가에서 노는 아이들",
+      "file": "potthast-holiday.jpg",
+      "credit": "Edward Henry Potthast, 「A Holiday」(c. 1915), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/71573 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "sorolla-biarritz",
+      "name": "바위 해변",
+      "say": "소로야가 그린 바위 해변",
+      "file": "sorolla-biarritz.jpg",
+      "credit": "Joaquín Sorolla y Bastida, 「Rocks at the Lighthouse, Biarritz」(1906), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/66144 · 4:3으로 자름(양옆을 조금 잘라 냄)",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "monet-sainte-adresse",
+      "name": "해변의 배",
+      "say": "모네가 그린 해변과 배",
+      "file": "monet-sainte-adresse.jpg",
+      "credit": "Claude Monet, 「The Beach at Sainte-Adresse」(1867), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14598 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "monet-cliff-walk",
+      "name": "바닷가 언덕",
+      "say": "모네가 그린 바닷가 언덕 산책",
+      "file": "monet-cliff-walk.jpg",
+      "credit": "Claude Monet, 「Cliff Walk at Pourville」(1882), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14620 · 4:3으로 자름",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "signac-les-andelys",
+      "name": "강가 마을",
+      "say": "시냐크가 그린 강가 마을",
+      "file": "signac-les-andelys.jpg",
+      "credit": "Paul Signac, 「Les Andelys, Côte d'Aval」(1886), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/122130 · 4:3으로 자름(양옆을 조금 잘라 냄)",
+      "addedAt": "2026-12-02",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    }
+  ]
+}

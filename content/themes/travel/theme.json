@@ -2,7 +2,7 @@
   "id": "travel",
   "name": "여행",
   "say": "여행 가자",
-  "order": 6,
+  "order": 9,
   "group": "creative",
   "icon": "hokkaido-flower-hills",
   "pictures": [
