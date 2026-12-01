@@ -12,7 +12,7 @@
 - 조각 수: 만 4세 전후 기준 35조각까지(`CHILD_MAX_PIECES`, 보호자 결정 2026-12-01). 엔진은 108까지 지원.
 - 그림: **AI 일러스트(Gemini 나노바나나)**. 화풍 기준 프롬프트는 `docs/art-prompts.md`. 명화는 저작권이 끝난 작품만. Claude가 그린 SVG 그림은 쓰지 않는다(마스코트 제외).
 - 마스코트: 한글게임의 강아지 **멍이**와 검은 고양이 **냥이**를 그대로 쓴다(그림·이름 동일).
-- 음성: 한글게임과 같은 **ElevenLabs Sujin · eleven_v4_turbo · 안정성 0.6 · 줄마다 고정 seed**. 사전 녹음 파일 → 없으면 iPad 내장 음성. 실시간 TTS·서버 없음. 키는 녹음 도우미에 그때그때 붙여 넣고 저장하지 않는다.
+- 음성: 한글게임과 같은 **ElevenLabs Sujin · eleven_v4_turbo · 안정성 0.6 · 줄마다 고정 seed**. 멍이·냥이 혼잣말은 따로 **멍이 Taemin · 냥이 Aria**(같은 모델·안정성, 2026-12-01 보호자 결정, `src/audio/direction.ts` VOICES). 사전 녹음 파일 → 없으면 iPad 내장 음성. 실시간 TTS·서버 없음. 키는 녹음 도우미에 그때그때 붙여 넣고 저장하지 않는다.
 - 데이터: 기기 안(IndexedDB)에만. 백업 내보내기/불러오기 포함. 계정·광고·외부 링크·분석 없음.
 - 진동 없음(iPad에 진동 부품 없음): 손맛은 소리 + 움직임으로.
 
@@ -41,6 +41,12 @@
 - 차수 작업은 `main`에만 올린다. **`stable`로 올리는 것은 보호자가 next에서 확인하고 요청했을 때만.**
 - CI: validate → test → lint(경고 0) → build → 브라우저 시험(Playwright) → 배포. 하나라도 실패하면 배포하지 않는다.
 - index.html에 CSP(자기 주소·blob·data만). 외부 주소를 부르는 코드를 넣지 않는다.
+
+## 캐릭터 혼잣말(2026-12-01)
+- 멍이·냥이를 누르면 `src/character/talk.ts`가 `DOG_TALK`·`CAT_TALK`(lines.ts)에서 한 줄: 섞은 주머니(`src/engines/talk/bag.ts`)라 한 바퀴 안에서 겹치지 않고, 바퀴 경계에서도 연달아 같은 말 없음. 주머니는 localStorage `jamo-*talk-dog|cat`.
+- `Voice.say(text, { who: 'dog'|'cat' })`: 입·손짓은 말하는 쪽만(`Voice.speaker`). 안내 목소리(main)는 멍이 입. 녹음이 없으면 iPad 음성 높낮이로만 구분.
+- 녹음 도우미는 목소리마다 한 파일(`tools/voice-helper[-dog|-cat][-missing].html`). 멍이·냥이 압축(`jamo-audio-eleven-dog|cat-*.zip`)은 `import_audio.py`가 언제나 더하기로, voice.json `slots.dog|cat`에 따로 적는다. 묶음은 `pack-chars.mp3`.
+- 세 목소리 문장은 서로 겹치면 안 된다(녹음 열쇠가 문장, 단위 시험이 확인).
 
 ## 코드 규칙
 - 그림 id는 영구 키: 바꾸거나 지우지 않는다(빼려면 `hidden: true`).

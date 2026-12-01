@@ -69,3 +69,32 @@ test('시작 화면: 명화 배경이 보이고, 오른쪽 아래 업데이트 �
   await expect(page.locator('.upd-state')).toContainText('최신 버전이에요', { timeout: 15_000 });
   await expect(page.locator('.upd-state small')).toContainText('버전');
 });
+
+test('고르기 화면에 명화 배경, 멍이·냥이를 누르면 자기 목소리로 혼잣말을 겹치지 않게 한다', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.start-btn').click({ force: true });
+  // 홈 배경(모네) — 그림 파일이 실제로 불러와지는지
+  const bg = await page.locator('.home .backdrop').evaluate(e => getComputedStyle(e).backgroundImage);
+  expect(bg).toContain('select-bg.webp');
+  expect((await page.request.get(bg.match(/url\("?([^")]+)"?\)/g)!.pop()!.replace(/^url\("?|"?\)$/g, ''))).ok()).toBe(true);
+
+  // 멍이를 12번(한 바퀴) 누르면 12줄이 모두 한 번씩, 모두 멍이 목소리
+  const dog = page.locator('.home-pets .dog:not(.is-cat)');
+  const said: string[] = [];
+  for (let i = 0; i < 12; i++) {
+    await dog.click();
+    await page.waitForTimeout(80);
+    said.push(await page.evaluate(() => { const v = (window as unknown as { __voice: { log: { text: string }[]; speaker: string } }).__voice; return v.speaker + '|' + v.log.at(-1)!.text; }));
+  }
+  expect(said.every(s => s.startsWith('dog|'))).toBe(true);
+  expect(new Set(said).size).toBe(12);
+  // 냥이는 냥이 목소리
+  await page.locator('.home-pets .dog.is-cat').click();
+  await page.waitForTimeout(80);
+  expect(await page.evaluate(() => (window as unknown as { __voice: { speaker: string } }).__voice.speaker)).toBe('cat');
+
+  // 그림 고르기에도 배경
+  await page.locator('.group-card').first().click();
+  await page.locator('.theme-card').first().click();
+  await expect(page.locator('.pictures .backdrop')).toBeVisible();
+});

@@ -1,0 +1,7 @@
+/* 고르기 화면 배경: 화면 맨 뒤 한 장(움직이지 않음 — 성능). 화면이 쌓임 맥락을 만들어(isolation) 그 안의 맨 아래에 깐다. */
+.screen.has-backdrop { isolation: isolate; }
+.backdrop { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; pointer-events: none; }
+.backdrop-credit {
+  position: absolute; left: calc(env(safe-area-inset-left) + 12px); bottom: calc(env(safe-area-inset-bottom) + 8px); z-index: -1;
+  margin: 0; padding: 3px 10px; border-radius: 99px; background: rgb(255 248 235 / .8); color: var(--ink); font-size: 12px; opacity: .8; pointer-events: none;
+}

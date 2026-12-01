@@ -23,7 +23,11 @@ const VOICE_CACHE = key('voice-');
 const PACK_WAIT_MS = 1200;
 const wait = (ms: number) => new Promise<null>(r => setTimeout(() => r(null), ms));
 
-export interface SayOpts { queue?: boolean; after?: boolean; rate?: number }
+/** 누가 말하나: main = 안내 목소리(입은 멍이가 움직임), dog = 멍이 목소리, cat = 냥이 목소리 */
+export type Speaker = 'main' | 'dog' | 'cat';
+export interface SayOpts { queue?: boolean; after?: boolean; rate?: number; who?: Speaker }
+/** 녹음이 없을 때 iPad 음성으로 캐릭터 느낌만 살짝(높낮이) */
+const TTS_PITCH: Record<Speaker, number> = { main: 1.1, dog: 0.85, cat: 1.45 };
 
 const KOREAN_SCORE = (v: SpeechSynthesisVoice) => {
   const n = `${v.name} ${v.voiceURI}`;
@@ -68,6 +72,8 @@ class VoiceSystem {
   private current: { key: string; at: number; done: Promise<void> } | null = null;
   private listeners = new Set<Listener>();
   private speaking = false;
+  /** 지금(또는 마지막으로) 말하는 쪽: 캐릭터 입·손짓이 이것을 보고 움직인다 */
+  speaker: Speaker = 'main';
   /** 마지막으로 낸 소리의 출처(시험·보호자 확인용) */
   lastSource: 'file' | 'tts' | null = null;
   /** 최근 말 기록(30개) */
@@ -294,6 +300,7 @@ class VoiceSystem {
   private play(text: string, key: string, my: number, o: SayOpts): Promise<void> {
     if (my !== this.gen) return Promise.resolve();
     const t0 = performance.now();
+    this.speaker = o.who ?? 'main';
     const done = (async () => {
       let entry: SpeechLog | null = null;
       try {
@@ -353,7 +360,7 @@ class VoiceSystem {
           const u = new SpeechSynthesisUtterance(clean);
           u.lang = this.voice?.lang ?? 'ko-KR';
           if (this.voice) u.voice = this.voice;
-          u.rate = o.rate ?? this.rate; u.pitch = this.pitch; u.volume = 1;
+          u.rate = o.rate ?? this.rate; u.pitch = o.who ? TTS_PITCH[o.who] : this.pitch; u.volume = 1;
           u.onstart = () => { if (my === this.gen) this.setSpeaking(true); };
           this.lastSource = 'tts';
           u.onend = fin; u.onerror = fin;

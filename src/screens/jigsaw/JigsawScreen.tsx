@@ -118,7 +118,7 @@ export function JigsawScreen(p: Props) {
             <rect x="20" y="27" width="8" height="11" rx="2" fill="currentColor" />
           </svg>
         </button>
-        <DogStrip mood={dog.mood} paused={dragging} onTap={() => { Sfx.woof(); flash('happy'); }} />
+        <DogStrip mood={dog.mood} paused={dragging} onTap={() => flash('happy')} />
         <div className={`jg-progress${pieces > 12 ? ' as-bar' : ''}`} role="img" aria-label={`${pieces}조각 중 ${placed}조각`}>
           {pieces <= 12
             ? [...Array(pieces)].map((_, i) => <span key={i} className={i < placed ? 'on' : ''} />)

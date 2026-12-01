@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Dog, type Mood, type Kind } from './Dog';
 import { useDogMood } from './useDogMood';
 import { Voice } from '../audio/voice';
-import { Sfx } from '../audio/sfx';
+import { charTalk } from './talk';
 import './dogstrip.css';
 
 const SPEED = 70;                  // px/초
@@ -67,26 +67,28 @@ function Walker({ kind, mood, attention, track, pos, start, onTap, label, paused
 
   return (
     <div className={`dog-walker ${kind}${gait === 'stand' ? '' : ` walking ${gait}`}`} ref={walkerRef}>
-      <Dog kind={kind} mood={mood} onTap={onTap} label={label} talkWithVoice={kind === 'dog'} className="strip-dog" />
+      <Dog kind={kind} mood={mood} onTap={onTap} label={label} talkWithVoice className="strip-dog" />
     </div>
   );
 }
 
+/** onTap: 멍이를 눌렀을 때 게임이 따로 할 일(표정 등). 누르면 멍이·냥이는 언제나 혼잣말 한 줄(talk.ts). */
 export function DogStrip({ mood, onTap, label = '강아지 친구 멍이', paused = false }: { mood: Mood; onTap?: () => void; label?: string; paused?: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const pos = useRef<Pos>({ dog: 0, cat: 0 });
   const [talking, setTalking] = useState(false);
+  const [catTalking, setCatTalking] = useState(false);
   const cat = useDogMood();
-  useEffect(() => Voice.onSpeaking(setTalking), []);
+  useEffect(() => Voice.onSpeaking(on => { setTalking(on); setCatTalking(on && Voice.speaker === 'cat'); }), []);
   const attention = talking || mood !== 'idle';
-  // 말하는데 게임이 특별한 표정을 주지 않았으면 멍이는 손을 흔든다. 냥이는 게임 표정을 같이 짓는다.
-  const dogMood: Mood = mood !== 'idle' ? mood : talking ? 'wave' : 'idle';
-  const catMood: Mood = cat.mood !== 'idle' ? cat.mood : mood;
+  // 말하는데 게임이 특별한 표정을 주지 않았으면 말하는 쪽이 손을 흔든다(안내·멍이 목소리 = 멍이, 냥이 목소리 = 냥이).
+  const dogMood: Mood = mood !== 'idle' ? mood : talking && !catTalking ? 'wave' : 'idle';
+  const catMood: Mood = cat.mood !== 'idle' ? cat.mood : catTalking ? 'wave' : mood;
   return (
     <div className={`dog-track${paused ? ' frozen' : ''}`} ref={trackRef}>
-      <Walker kind="dog" mood={dogMood} attention={attention} track={trackRef} pos={pos} start={0.3} onTap={onTap} label={label} paused={paused} />
+      <Walker kind="dog" mood={dogMood} attention={attention} track={trackRef} pos={pos} start={0.3} onTap={() => { onTap?.(); charTalk('dog'); }} label={label} paused={paused} />
       <Walker kind="cat" mood={catMood} attention={attention || cat.mood !== 'idle'} track={trackRef} pos={pos} start={0.7} paused={paused}
-        onTap={() => { Sfx.meow(); cat.flash('happy', 1400); }} label="고양이 친구 냥이" />
+        onTap={() => { cat.flash('happy', 1400); charTalk('cat'); }} label="고양이 친구 냥이" />
     </div>
   );
 }

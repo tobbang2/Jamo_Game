@@ -2,6 +2,8 @@
 // 배경: 명화 한 점(반 고흐 「사이프러스가 있는 밀밭」, 메트로폴리탄 CC0) 위에 크림색을 얇게 덮어 글자가 잘 보이게(2026-12-01 보호자 요청).
 // 오른쪽 아래: 업데이트 확인 단추와 지금 버전·최신 여부.
 import { Dog, Cat } from '../character/Dog';
+import { useDogMood } from '../character/useDogMood';
+import { charTalk } from '../character/talk';
 import { Voice } from '../audio/voice';
 import { unlockAudio } from '../audio/context';
 import { L } from '../audio/lines';
@@ -19,13 +21,15 @@ const sayChar = (ch: string) => { unlockAudio(); void Voice.say(ch); };
 
 export function StartScreen({ onStart, onOpenParent }: { onStart: () => void; onOpenParent: () => void }) {
   let i = 0;
+  const dog = useDogMood('wave'), cat = useDogMood('wave');
   return (
     <section className="screen start" style={{ '--start-bg': `url(${BG})` } as React.CSSProperties}>
       <header className="start-bar"><ParentGate onOpen={onOpenParent} /></header>
       <div className="start-in">
         <div className="start-pets">
-          <Dog mood="wave" talkWithVoice={false} className="start-dog" />
-          <Cat mood="wave" className="start-dog start-cat" />
+          {/* 누르면 혼잣말(멍이 Taemin · 냥이 Aria). 안내 목소리(인사)는 여기서 하지 않으므로 입은 자기 목소리에만 */}
+          <Dog mood={dog.mood === 'idle' ? 'wave' : dog.mood} talkWithVoice className="start-dog" label="강아지 친구 멍이" onTap={() => { dog.flash('happy'); charTalk('dog'); }} />
+          <Cat mood={cat.mood === 'idle' ? 'wave' : cat.mood} className="start-dog start-cat" label="고양이 친구 냥이" onTap={() => { cat.flash('happy'); charTalk('cat'); }} />
         </div>
         <h1 className="title" aria-label={L.title}>
           {Array.from(L.title).map((ch, k) => ch === ' '

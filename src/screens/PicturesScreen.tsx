@@ -17,6 +17,7 @@ import { placedCount } from '../engines/jigsaw/board';
 import type { JigsawSnapshot } from '../engines/jigsaw/resume';
 import { modesFor, type PlayMode } from '../modes/modes';
 import { ModeIcon } from '../modes/ModeIcon';
+import { SelectBackdrop } from '../ui/Backdrop';
 import './pictures.css';
 
 /** 한 쪽에 보이는 그림 수(3×2, iPad 가로에서 끌어 올리지 않고 다 보이는 크기) */
@@ -49,7 +50,8 @@ export function PicturesScreen({ theme, data, step, resumes, onPlay, onFind, onH
     else { Sfx.pop(); setChoosing(pic); }
   };
   return (
-    <section className="screen pictures">
+    <section className="screen pictures has-backdrop">
+      <SelectBackdrop />
       <header className="bar pic-bar">
         <button type="button" className="toy home-btn" aria-label="집으로" onClick={onHome}>
           <svg viewBox="0 0 48 48" aria-hidden="true">

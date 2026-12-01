@@ -124,7 +124,7 @@ export default function FindScreen(p: Props) {
             <rect x="20" y="27" width="8" height="11" rx="2" fill="currentColor" />
           </svg>
         </button>
-        <DogStrip mood={dog.mood} onTap={() => { Sfx.woof(); dog.flash('happy'); }} />
+        <DogStrip mood={dog.mood} onTap={() => dog.flash('happy')} />
         {mode === 'seek' ? (
           <div className="fd-targets">
             {(pic.seek ?? []).map((t, i) => {

@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<!-- 원본: 한글게임 tools/voice-helper.template.html(64e0d9f). 바뀐 점: 앱 이름, 묶음 종류(대사·이름), 저장 이름 jamo- 접두어. -->
+<!-- 원본: 한글게임 tools/voice-helper.template.html(64e0d9f). 바뀐 점: 앱 이름, 묶음 종류(대사·이름·멍이·냥이), 저장 이름 jamo- 접두어,
+     목소리마다 따로 만든 파일(META.slot: main 수진 · dog 멍이 Taemin · cat 냥이 Aria), id를 모르는 목소리는 이름으로 찾기. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>음성 녹음 도우미 · 연아의 그림 놀이집</title>
@@ -54,7 +55,7 @@ table.kv{border-collapse:collapse;font-size:15px}table.kv td{padding:2px 10px 2p
 <body>
 <main>
   <h1>음성 녹음 도우미</h1>
-  <p class="sub">연아의 그림 놀이집이 말하는 문장 <b id="cnt"></b>개를 ElevenLabs로 녹음해 압축 파일로 내려받습니다. <span id="mode"></span></p>
+  <p class="sub"><b id="who"></b> 연아의 그림 놀이집 문장 <b id="cnt"></b>개를 ElevenLabs로 녹음해 압축 파일로 내려받습니다. <span id="mode"></span></p>
 
   <section class="step" id="s0">
     <h2><span class="num">!</span>시작하기 전에</h2>
@@ -123,10 +124,15 @@ const norm = t => t.replace(/\s+/g, ' ').trim();   // 앱의 norm(lines.ts)과 �
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const hangul = t => (t.match(/[가-힣]/g) || []).length;
 const E = META.eleven || {};
-const PROFILES = ['대사', '이름'];
+const PROFILES = META.profiles || ['대사', '이름'];
+const SLOT = META.slot || 'main';
+$('#who').textContent = (META.who || '') + ' 목소리(' + (E.voiceName || '') + ') ·';
+document.title = '음성 녹음 도우미 · ' + (META.who || '') + ' · 연아의 그림 놀이집';
 
 // 지난번에 찾은 목소리 id(내 목록에 추가된 id)는 기억해 둔다: 키를 넣기 전에도 저장된 녹음을 찾을 수 있게
-let lastVoice = ''; try { lastVoice = localStorage.getItem('jamo-eleven-voice') || ''; } catch (e) { /* 없어도 됨 */ }
+// 목소리마다 따로 기억(안내 수진은 예전 이름 그대로: 저장된 녹음을 이어서 찾을 수 있게)
+const VOICE_MEM = SLOT === 'main' ? 'jamo-eleven-voice' : 'jamo-eleven-voice-' + SLOT;
+let lastVoice = ''; try { lastVoice = localStorage.getItem(VOICE_MEM) || ''; } catch (e) { /* 없어도 됨 */ }
 let key = '', voiceId = '', voiceLabel = E.voiceName || '';
 const results = new Map();   // norm(text) → { bytes, file, kind, profile, text, sent, seed, tagUsed, peak, rms, dur, lead, tail, warn }
 const failed = new Map();
@@ -220,15 +226,21 @@ async function synth(text, tag, seed) {
 
 /* ── 1. 키 · 목소리 찾기 ── */
 async function findVoice() {
-  // 내 목록에 있는 Sujin(공유 원본 id로 찾음) → 없으면 공유 라이브러리에서 추가
-  const mine = await call('/v2/voices?page_size=100').catch(() => ({ voices: [] }));
+  // 내 목록에 있는 목소리(공유 원본 id 또는 이름으로 찾음) → 없으면 공유 라이브러리에서 추가
+  // id를 모르는 목소리(멍이 Taemin·냥이 Aria)는 이름으로: 한국어 목소리를 먼저, 이름이 정확히 같은 것을 먼저
+  const named = x => String(x.name || '').trim().toLowerCase().startsWith(String(E.voiceName).toLowerCase());
+  const korean = x => /^ko/i.test(String(x.language || x.locale || (x.labels && x.labels.language) || '')) || (x.verified_languages || []).some(l => /^ko/i.test(String(l.language || l.locale || '')));
+  const exact = x => String(x.name || '').trim().toLowerCase().split(/[\s\-–—(·,]/)[0] === String(E.voiceName).toLowerCase();
+  const best = list => list.filter(named).sort((a, b) => (korean(b) - korean(a)) || (exact(b) - exact(a)))[0];
+  const mine = await call('/v2/voices?page_size=100&search=' + encodeURIComponent(E.voiceName)).catch(() => ({ voices: [] }));
   const vs = mine.voices || [];
-  const v = vs.find(x => x.voice_id === E.voiceId) || vs.find(x => x.sharing && x.sharing.original_voice_id === E.voiceId) || vs.find(x => String(x.name || '').startsWith(E.voiceName));
-  if (v) return { id: v.voice_id, label: v.name };
-  const sh = await call('/v1/shared-voices?page_size=30&search=' + encodeURIComponent(E.voiceName)).catch(() => ({ voices: [] }));
-  const s = (sh.voices || []).find(x => x.voice_id === E.voiceId);
-  if (s) { const j = await call('/v1/voices/add/' + encodeURIComponent(s.public_owner_id) + '/' + encodeURIComponent(s.voice_id), { method: 'POST', body: JSON.stringify({ new_name: s.name }) }); return { id: j.voice_id, label: s.name + '(내 목소리에 추가함)' }; }
-  return null;
+  // 기본 제공(premade) 목소리는 같은 이름이라도 영어일 수 있다(예: 기본 Aria): 한국어가 아니면 공유 라이브러리의 한국어 목소리를 먼저
+  const v = (E.voiceId && (vs.find(x => x.voice_id === E.voiceId) || vs.find(x => x.sharing && x.sharing.original_voice_id === E.voiceId))) || best(vs.filter(x => x.category !== 'premade' || korean(x)));
+  if (v) return { id: v.voice_id, label: v.name + (korean(v) ? ' · 한국어' : '') };
+  const sh = await call('/v1/shared-voices?page_size=50&language=ko&search=' + encodeURIComponent(E.voiceName)).catch(() => ({ voices: [] }));
+  const s = E.voiceId ? (sh.voices || []).find(x => x.voice_id === E.voiceId) : best(sh.voices || []);
+  if (s) { const j = await call('/v1/voices/add/' + encodeURIComponent(s.public_owner_id) + '/' + encodeURIComponent(s.voice_id), { method: 'POST', body: JSON.stringify({ new_name: s.name }) }); return { id: j.voice_id, label: s.name + (korean(s) ? ' · 한국어' : '') + '(내 목소리에 추가함)' }; }
+  return null;   // 못 찾으면 화면에서 목소리 ID를 직접 넣는다(영어 기본 목소리로 녹음하지 않게)
 }
 async function credits() {
   try { const s = await call('/v1/user/subscription'); if (s && s.character_limit) return { left: s.character_limit - s.character_count, limit: s.character_limit, tier: s.tier }; } catch (e) { /* 권한 없으면 표시만 생략 */ }
@@ -237,7 +249,7 @@ async function credits() {
 let credit = null;
 function ready(id, label) {
   voiceId = id; voiceLabel = label;
-  try { localStorage.setItem('jamo-eleven-voice', id); } catch (e) { /* 없어도 됨 */ }
+  try { localStorage.setItem(VOICE_MEM, id); } catch (e) { /* 없어도 됨 */ }
   const n = t => LINES.filter(l => l.tag === t).length;
   $('#setbox').innerHTML = '<table class="kv"><tr><td>목소리</td><td><b>' + esc(voiceLabel) + '</b></td></tr><tr><td>모델</td><td><b>' + esc(E.model) + '</b></td></tr><tr><td>안정성</td><td><b>' + E.stability + '</b> · 비슷함 ' + E.similarity + ' · 줄마다 고정 seed</td></tr>' +
     '<tr><td>감정 지시</td><td>[playfully] ' + fmt(n('[playfully]')) + ' · 없음 ' + fmt(n('')) + '</td></tr></table>';
@@ -478,13 +490,13 @@ $('#dl').onclick = () => {
   const isTest = LINES.filter(l => l.test).every(l => results.has(norm(l.text))) && results.size < LINES.length;
   files.push({ name: 'audio/manifest.json', data: enc.encode(JSON.stringify(manifest)) });
   files.push({ name: 'audio/voice.json', data: enc.encode(JSON.stringify({
-    engine: 'elevenlabs', voice: E.voiceName, voiceId, model: E.model, stability: E.stability, similarity: E.similarity, tags: 'src/audio/direction.ts',
+    engine: 'elevenlabs', slot: SLOT, who: META.who, voice: E.voiceName, voiceId, voiceLabel, model: E.model, stability: E.stability, similarity: E.similarity, tags: 'src/audio/direction.ts',
     lines: results.size, ofLines: LINES.length, scope: isTest ? 'test' : (results.size === LINES.length ? 'all' : 'partial'),
     helperBuild: META.build, helperMode: META.mode, createdAt: new Date().toISOString(), flagged: [...flagged], overrides,
     quiet: warn.quiet || [], short: warn.short || [], long: warn.long || [], outliers: [...out], failed: [...failed.keys()],
   }, null, 2)) });
   const d = new Date(), p = n => String(n).padStart(2, '0');
-  const name = 'jamo-audio-eleven-' + (isTest ? 'test-' : '') + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '-' + results.size + '.zip';
+  const name = 'jamo-audio-eleven-' + (SLOT === 'main' ? '' : SLOT + '-') + (isTest ? 'test-' : '') + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '-' + results.size + '.zip';
   const a = document.createElement('a'); a.href = URL.createObjectURL(zip(files)); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   $('#m4').className = 'msg'; $('#m4').textContent = name + '(' + fmt(results.size) + '개)를 내려받았습니다. 이 파일을 Claude에게 보내 주세요.';

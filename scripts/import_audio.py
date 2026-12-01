@@ -14,6 +14,8 @@
 - ElevenLabs 녹음(voice.json engine=elevenlabs)은 들여올 때 소리를 다듬는다(앱에서 고르게 들리도록):
   앞뒤 빈 시간 자르기(앞 0.03초·뒤 0.12초 남김) → 소리 크기 맞추기(EBU R128, -18 LUFS, 최대 -1.5 dBTP, 두 번 재서 선형으로)
   → 44.1kHz 모노 96kbps mp3(2026-11 iPad 확인: 24kHz 40kbps는 '해상도가 낮게' 들려 올림). --raw 를 붙이면 다듬지 않는다.
+- 멍이(Taemin)·냥이(Aria) 압축(voice.json slot=dog|cat)은 언제나 더하기: 기존 녹음에 넣고, voice.json의 slots.<slot>에
+  목소리·문장 목록을 따로 적는다(안내 Sujin의 설정·elevenKeys는 건드리지 않음). 같은 칸의 목소리가 바뀌면 멈춘다(--force).
 - 끝나면 아직 녹음이 없는 문장 수를 알려 준다. 그다음 npm run audio:pack(또는 build)으로 앱용 묶음을 만든다.
 """
 import json, os, re, shutil, subprocess, sys, zipfile
@@ -37,9 +39,18 @@ lost = sorted(t for t, f in man.items() if f'audio/{f}' not in names)
 if lost:
     sys.exit(f'목록에는 있는데 압축 안에 없는 녹음이 {len(lost)}개 있습니다(파일이 덜 내려받아졌을 수 있음): {lost[:5]}')
 
+slot = meta.get('slot') if meta.get('slot') in ('dog', 'cat') else None
+if slot:
+    add = True   # 캐릭터 목소리는 안내 녹음 위에 더한다
 old_man = json.load(open(f'{dst}/manifest.json')) if add and os.path.exists(f'{dst}/manifest.json') else {}
 old_meta = json.load(open(f'{dst}/voice.json')) if add and os.path.exists(f'{dst}/voice.json') else {}
-if add and old_meta.get('voice'):
+if slot:
+    prev = old_meta.get('slots', {}).get(slot, {})
+    diff = [(k, prev.get(k), meta.get(k)) for k in ('voice', 'voiceId', 'model', 'stability') if prev.get(k) and prev.get(k) != meta.get(k)]
+    if diff and not force:
+        sys.exit(f'{slot} 칸의 기존 녹음과 설정이 다릅니다: ' + ', '.join(f'{k} 기존 {a} → 새 {b}' for k, a, b in diff)
+                 + '\n그대로 섞으려면 --force 를 붙이세요.')
+elif add and old_meta.get('voice'):
     diff = [(k, old_meta.get(k), meta.get(k)) for k in ('engine', 'voice', 'model', 'stability', 'rate', 'syllableRate') if old_meta.get(k) != meta.get(k)]
     if diff and not force:
         sys.exit('기존 녹음과 설정이 다릅니다: ' + ', '.join(f'{k} 기존 {a} → 새 {b}' for k, a, b in diff)
@@ -112,7 +123,17 @@ for f in set(man.values()) - set(keep.values()):
         os.remove(p)
 
 new_meta_engine = meta.get('engine')
-if add:
+if slot:
+    new_count = len(keep)
+    replaced = sorted(set(keep) & set(old_man))
+    prev = old_meta.get('slots', {}).get(slot, {})
+    slot_meta = {k: meta.get(k) for k in ('who', 'voice', 'voiceId', 'voiceLabel', 'model', 'stability', 'similarity', 'helperBuild', 'createdAt', 'overrides', 'polished', 'outliers', 'long', 'failed') if k in meta}
+    slot_meta['keys'] = sorted(set(prev.get('keys', [])) | set(keep))
+    slot_meta['excludedSilent'] = bad
+    keep = {**old_man, **keep}
+    meta = {**old_meta, 'slots': {**old_meta.get('slots', {}), slot: slot_meta}}
+    print(f"더한 {slot} 녹음: {new_count}개" + (f' (기존 것을 새로 바꾼 것 {len(replaced)}개)' if replaced else ''))
+elif add:
     new_count = len(keep)
     replaced = sorted(set(keep) & set(old_man))
     keep = {**old_man, **keep}
@@ -126,7 +147,8 @@ if add:
         meta['mixed'] = True
         meta['elevenKeys'] = sorted(set(old_meta.get('elevenKeys', [])) | set(t for t in man if t not in bad))
     print(f'더한 녹음: {new_count}개' + (f' (기존 것을 새로 바꾼 것 {len(replaced)}개)' if replaced else ''))
-meta['excludedSilent'] = bad
+if not slot:
+    meta['excludedSilent'] = bad
 json.dump(keep, open(f'{dst}/manifest.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(meta, open(f'{dst}/voice.json', 'w'), ensure_ascii=False, indent=2)
 

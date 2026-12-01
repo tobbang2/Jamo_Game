@@ -41,8 +41,42 @@ export const L = {
   rotate: '아이패드를 옆으로 눕혀 줄래?',
 };
 
-/** 녹음 묶음 종류: 대사(앱 고정 문장) · 이름(테마·그림 이름과 말 — 그림을 더할 때마다 늘어난다) */
-export type Kind = '대사' | '이름';
+/**
+ * 멍이·냥이 혼잣말(2026-12-01 보호자 요청): 캐릭터를 누르면 하나씩, 한 바퀴 다 말하기 전에는 같은 말을 되풀이하지 않는다
+ * (`src/engines/talk/bag.ts`). 목소리가 따로다 — 멍이 Taemin, 냥이 Aria(direction.ts VOICES).
+ * 같은 문장이 두 캐릭터·안내에 겹치면 안 된다(녹음 열쇠가 문장이므로, 시험이 확인).
+ */
+export const DOG_TALK = [
+  `멍멍! 나는 ${DOG}야!`,
+  `${NAME}야, 같이 놀자!`,
+  '히히, 간지러워!',
+  '나는 공놀이가 제일 좋아!',
+  '꼬리가 저절로 살랑살랑 흔들려!',
+  '오늘은 어떤 그림을 맞춰 볼까?',
+  '킁킁, 맛있는 냄새가 나는 것 같아.',
+  `${NAME}야, 우리 하이파이브 할까?`,
+  `${CAT}야, 같이 산책 가자!`,
+  '나는 뼈다귀 간식이 좋아!',
+  '조각 맞추기, 내가 옆에서 응원할게!',
+  `${NAME}는 내 제일 좋은 친구야!`,
+];
+export const CAT_TALK = [
+  `야옹! 나는 ${CAT}야.`,
+  '골골골, 기분 좋아.',
+  '쉿! 나는 숨바꼭질을 잘해.',
+  '나는 낮잠 자는 게 제일 좋아.',
+  '내 수염 멋지지?',
+  `${NAME}야, 나랑 같이 그림 보자!`,
+  '털 고르기 하는 중이야. 반질반질!',
+  `${DOG}랑 나는 단짝 친구야!`,
+  '생선 냄새가 솔솔 나는 것 같아.',
+  '내 꼬리는 물음표 모양이야!',
+  `${NAME}야, 오늘 기분은 어때?`,
+  '높은 곳에 올라가는 건 자신 있어!',
+];
+
+/** 녹음 묶음 종류: 대사(앱 고정 문장) · 이름(테마·그림 이름과 말 — 그림을 더할 때마다 늘어난다) · 멍이·냥이(캐릭터 목소리) */
+export type Kind = '대사' | '이름' | '멍이' | '냥이';
 export interface Line { kind: Kind; text: string }
 
 /** 녹음 목록(종류 포함): 고정 대사 + 테마·그림 이름과 말. 같은 문장은 한 번만(먼저 나온 종류) */
@@ -51,6 +85,8 @@ export function allLineItems(content?: ContentManifest): Line[] {
   const seen = new Set<string>();
   const add = (kind: Kind, t: string) => { const n = norm(t); if (n && !seen.has(n)) { seen.add(n); out.push({ kind, text: n }); } };
   for (const v of Object.values(L)) if (typeof v === 'string') add('대사', v);
+  for (const t of DOG_TALK) add('멍이', t);
+  for (const t of CAT_TALK) add('냥이', t);
   if (content) for (const t of content.themes) { add('이름', t.name); add('이름', t.say); for (const p of t.pictures) { add('이름', p.name); add('이름', p.say); for (const s of p.seek ?? []) add('이름', s.say); } }
   return out;
 }
