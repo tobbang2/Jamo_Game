@@ -1,0 +1,734 @@
+{
+ "selected": {
+  "동물": [
+   "cma-acc-1945.38",
+   "aic-39542",
+   "cma-acc-2018.137",
+   "aic-210511",
+   "aic-86298",
+   "aic-222003",
+   "aic-897"
+  ],
+  "식물": [
+   "aic-64957",
+   "aic-16617",
+   "aic-16629"
+  ],
+  "해수변": [
+   "aic-71573",
+   "aic-66144",
+   "aic-14598",
+   "aic-14620",
+   "aic-122130"
+  ],
+  "인물": [
+   "aic-109780",
+   "aic-95654",
+   "aic-20684"
+  ],
+  "풍경": [
+   "aic-4783",
+   "aic-86998",
+   "aic-14556"
+  ]
+ },
+ "alternates": [
+  "cma-acc-1967.193.f",
+  "aic-16633",
+  "aic-81555",
+  "cma-acc-1985.270",
+  "aic-64818",
+  "aic-45838",
+  "aic-181702"
+ ],
+ "items": {
+  "cma-acc-1945.38": {
+   "key": "cma-acc-1945.38",
+   "src": "cma",
+   "id": "1945.38",
+   "title": "The Peaceable Kingdom",
+   "artist": "Edward Hicks",
+   "date": "c. 1816–18",
+   "w": 3400,
+   "h": 2669,
+   "pd": true,
+   "page": "https://clevelandart.org/art/1945.38",
+   "image": "https://openaccess-cdn.clevelandart.org/1945.38/1945.38_print.jpg",
+   "thumb": "https://openaccess-cdn.clevelandart.org/1945.38/1945.38_web.jpg",
+   "credit": "Edward Hicks (American, 1780–1849), 「The Peaceable Kingdom」(c. 1816–18), 클리블랜드 미술관 소장(1945.38) · CC0 · https://clevelandart.org/art/1945.38",
+   "topic": "동물"
+  },
+  "aic-39542": {
+   "key": "aic-39542",
+   "src": "aic",
+   "id": "39542",
+   "title": "Cattle at Rest on a Hillside in the Alps",
+   "artist": "Rosa Bonheur",
+   "date": "1885",
+   "origin": "France",
+   "w": 2723,
+   "h": 2250,
+   "topic": "동물",
+   "also": [
+    "land"
+   ],
+   "page": "https://www.artic.edu/artworks/39542",
+   "image": "https://www.artic.edu/iiif/2/efdd5540-5579-8761-fd1d-af318f65a0a6/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/efdd5540-5579-8761-fd1d-af318f65a0a6/full/843,/0/default.jpg",
+   "credit": "Rosa Bonheur, 「Cattle at Rest on a Hillside in the Alps」(1885), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/39542",
+   "words": "Cattle at Rest on a Hillside in the Alps | animals | nature | clouds | mountain | sky | hills | landscape | cows | cattle | oil on canvas | animals | oil paint (paint) | painting techniques | 19th century | nature | clouds | mountain | sky | hills | landscape | cows | cattle | french | oil paintings (visual works) | paint | canvas | paint | painting | oil painting | painting | painting (image making) | painting | european painting",
+   "score": {
+    "lum": 122,
+    "color": 25,
+    "clue": 0.4,
+    "total": 42
+   }
+  },
+  "cma-acc-2018.137": {
+   "key": "cma-acc-2018.137",
+   "src": "cma",
+   "id": "2018.137",
+   "title": "The Elephant of Maharana Jai Singh of Mewar (r. 1680–98) Catches a Horse by the Tail",
+   "artist": "작가 미상",
+   "date": "c. 1680",
+   "origin": "Northwestern India, Rajasthan, Rajput Kingdom of Mewar",
+   "w": 3400,
+   "h": 2229,
+   "topic": "동물",
+   "also": [],
+   "page": "https://clevelandart.org/art/2018.137",
+   "image": "https://openaccess-cdn.clevelandart.org/2018.137/2018.137_print.jpg",
+   "thumb": "https://openaccess-cdn.clevelandart.org/2018.137/2018.137_web.jpg",
+   "credit": "작가 미상, 「The Elephant of Maharana Jai Singh of Mewar (r. 1680–98) Catches a Horse by the Tail」(c. 1680), 클리블랜드 미술관 소장(2018.137) · CC0 · https://clevelandart.org/art/2018.137",
+   "words": "The Elephant of Maharana Jai Singh of Mewar (r. 1680–98) Catches a Horse by the Tail | The elephant driver holds his hands and the goad helplessly up in the air as the frenzied royal elephant grabs the tail of a galloping horse with its trunk. The horse rider turns around in astonishment and tries to whip the elephant’s trunk. A group of royal servants run erratically and try to contain the elepha",
+   "score": {
+    "lum": 150,
+    "color": 63,
+    "clue": 0.55,
+    "total": 77
+   }
+  },
+  "aic-210511": {
+   "key": "aic-210511",
+   "src": "aic",
+   "id": "210511",
+   "title": "A Monumental Portrait of a Monkey",
+   "artist": "작가 미상",
+   "date": "c. 1705–1710",
+   "origin": "India",
+   "w": 10145,
+   "h": 8319,
+   "topic": "동물",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/210511",
+   "image": "https://www.artic.edu/iiif/2/4c44ca9b-ed2f-154a-2d2e-c3f25ff9e7a2/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/4c44ca9b-ed2f-154a-2d2e-c3f25ff9e7a2/full/843,/0/default.jpg",
+   "credit": "작가 미상, 「A Monumental Portrait of a Monkey」(c. 1705–1710), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/210511",
+   "words": "A Monumental Portrait of a Monkey | monkeys | animals | paper (fiber product) | painting (image making) | monkeys | asian art | South Asian | gold | watercolor | animals | watercolor | painting",
+   "score": {
+    "lum": 134,
+    "color": 35,
+    "clue": 0.55,
+    "total": 57
+   }
+  },
+  "aic-86298": {
+   "key": "aic-86298",
+   "src": "aic",
+   "id": "86298",
+   "title": "Study of a Cow",
+   "artist": "Emile van Marcke de Lummen",
+   "date": "c. 1875–90",
+   "origin": "France",
+   "w": 3000,
+   "h": 2040,
+   "topic": "동물",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/86298",
+   "image": "https://www.artic.edu/iiif/2/c2bf35ea-3878-ffd1-18c3-311f13db873a/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/c2bf35ea-3878-ffd1-18c3-311f13db873a/full/843,/0/default.jpg",
+   "credit": "Emile van Marcke de Lummen, 「Study of a Cow」(c. 1875–90), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/86298",
+   "words": "Study of a Cow | cows | sky | pastures | landscape | farm | clouds | animals | painting | cows | nineteenth century | oil painting | oil paint (paint) | sky | pastures | landscape | farm | clouds | animals | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | french | paint | oil paintings (visual works) | oil on canvas | european painting",
+   "score": {
+    "lum": 92,
+    "color": 33,
+    "clue": 0.9,
+    "total": 52
+   }
+  },
+  "aic-222003": {
+   "key": "aic-222003",
+   "src": "aic",
+   "id": "222003",
+   "title": "Les Oies",
+   "artist": "Theodor Esbern Philipsen",
+   "date": "1897",
+   "origin": "Denmark",
+   "w": 2939,
+   "h": 2250,
+   "topic": "동물",
+   "also": [
+    "water"
+   ],
+   "page": "https://www.artic.edu/artworks/222003",
+   "image": "https://www.artic.edu/iiif/2/3a3c9e9e-5d5d-caf5-017a-99fcc52367d0/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/3a3c9e9e-5d5d-caf5-017a-99fcc52367d0/full/843,/0/default.jpg",
+   "credit": "Theodor Esbern Philipsen, 「Les Oies」(1897), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/222003",
+   "words": "Les Oies | geese | bird | birds | water | animals | horse | horses | rocking chair | lake | feathers | gray (color) | white (color) | landscape | nature | nineteenth century | oil painting | oil paint (paint) | geese | painting | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | paint | oil paintings (visual works) | oil on canvas | european painting | bird | birds | water | animals | horse | horses | rocking chair | lake | feathers | gray (color) | white (color) | landscape | nature",
+   "score": {
+    "lum": 104,
+    "color": 33,
+    "clue": 0.8,
+    "total": 54
+   }
+  },
+  "aic-897": {
+   "key": "aic-897",
+   "src": "aic",
+   "id": "897",
+   "title": "Pasture in Normandy",
+   "artist": "Constant Troyon",
+   "date": "1852",
+   "origin": "France",
+   "w": 3000,
+   "h": 2095,
+   "topic": "동물",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/897",
+   "image": "https://www.artic.edu/iiif/2/5ae91cbf-66c5-cf9b-f355-629e458cb063/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/5ae91cbf-66c5-cf9b-f355-629e458cb063/full/843,/0/default.jpg",
+   "credit": "Constant Troyon, 「Pasture in Normandy」(1852), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/897",
+   "words": "Pasture in Normandy | animals | trees | sky | sheep | pastures | nature | landscapes | landscape | figures | farm | cows | clouds | painting | animals | Realism | oil painting | oil paint (paint) | trees | sky | sheep | pastures | nature | landscapes | landscape | figures | farm | cows | clouds | nineteenth century | 19th century | panel painting | painting techniques | painting (image making) | painting | wood (plant material) | plant material | panel (wood) | painting | paint | organic material | paint | oil paintings (visual works) | oil on panel | french | european painting",
+   "score": {
+    "lum": 102,
+    "color": 38,
+    "clue": 0.7,
+    "total": 51
+   }
+  },
+  "aic-64957": {
+   "key": "aic-64957",
+   "src": "aic",
+   "id": "64957",
+   "title": "Grapes, Lemons, Pears, and Apples",
+   "artist": "Vincent van Gogh",
+   "date": "1887",
+   "origin": "Paris",
+   "w": 2717,
+   "h": 2250,
+   "topic": "식물",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/64957",
+   "image": "https://www.artic.edu/iiif/2/f11bd233-6cc3-4221-59eb-f7363be4119e/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/f11bd233-6cc3-4221-59eb-f7363be4119e/full/843,/0/default.jpg",
+   "credit": "Vincent van Gogh, 「Grapes, Lemons, Pears, and Apples」(1887), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/64957",
+   "words": "Grapes, Lemons, Pears, and Apples | still life | apples | blue (color) | fruit | grapes | green (color) | leaf | leaves | lemons | pears | pink (color) | purple (color) | red (color) | food | oil on canvas | oil painting | Post-Impressionism | still life | oil paint (paint) | still life | dutch | paint | oil paintings (visual works) | canvas | paint | painting | painting | painting (image making) | painting techniques | 19th century | nineteenth century | apples | blue (color) | fruit | grapes | green (color) | leaf | leaves | lemons | pears | pink (color) | purple (color) | red (color) | painting | european painting | food",
+   "score": {
+    "lum": 143,
+    "color": 45,
+    "clue": 1,
+    "total": 81
+   }
+  },
+  "aic-16617": {
+   "key": "aic-16617",
+   "src": "aic",
+   "id": "16617",
+   "title": "Chrysanthemums",
+   "artist": "Pierre-Auguste Renoir",
+   "date": "1881–82",
+   "origin": "France",
+   "w": 2703,
+   "h": 2250,
+   "topic": "식물",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/16617",
+   "image": "https://www.artic.edu/iiif/2/479aff61-784e-e833-fd82-50ba8c819514/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/479aff61-784e-e833-fd82-50ba8c819514/full/843,/0/default.jpg",
+   "credit": "Pierre-Auguste Renoir, 「Chrysanthemums」(1881–82), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/16617",
+   "words": "Chrysanthemums | chrysanthemums | yellow (color) | white (color) | vase | table | red (color) | leaves | leaf | green (color) | foliage | flowers | floral | flora | orange (color) | still life | Century of Progress | world's fairs | Chicago World's Fairs | painting | Impressionism | chrysanthemums | oil painting | oil paint (paint) | yellow (color) | white (color) | vase | table | red (color) | leaves | leaf | green (color) | foliage | flowers | floral | flora | nineteenth century | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | still life | paint | oil paintings (visual works) | oil on canvas | french | orange (color) | european painting | still life | Century of Progress | world's fairs | Chicago World's Fairs",
+   "score": {
+    "lum": 116,
+    "color": 63,
+    "clue": 1,
+    "total": 80
+   }
+  },
+  "aic-16629": {
+   "key": "aic-16629",
+   "src": "aic",
+   "id": "16629",
+   "title": "Fruits of the Midi",
+   "artist": "Pierre-Auguste Renoir",
+   "date": "1881",
+   "origin": "France",
+   "w": 15754,
+   "h": 12149,
+   "topic": "식물",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/16629",
+   "image": "https://www.artic.edu/iiif/2/3e005f8a-d37f-871b-15bb-89756f1ed2e9/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/3e005f8a-d37f-871b-15bb-89756f1ed2e9/full/843,/0/default.jpg",
+   "credit": "Pierre-Auguste Renoir, 「Fruits of the Midi」(1881), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/16629",
+   "words": "Fruits of the Midi | still life | white (color) | tablecloth | table | pomegranates | peppers | leaves | leaf | bowl | food | Century of Progress | world's fairs | Chicago World's Fairs | painting | Impressionism | oil painting | still life | oil paint (paint) | white (color) | tablecloth | table | pomegranates | peppers | leaves | leaf | bowl | nineteenth century | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | still life | paint | oil paintings (visual works) | oil on canvas | french | european painting | food | Century of Progress | world's fairs | Chicago World's Fairs",
+   "score": {
+    "lum": 146,
+    "color": 54,
+    "clue": 0.7,
+    "total": 76
+   }
+  },
+  "aic-71573": {
+   "key": "aic-71573",
+   "src": "aic",
+   "id": "71573",
+   "title": "A Holiday",
+   "artist": "Edward Henry Potthast",
+   "date": "c. 1915",
+   "origin": "United States",
+   "w": 5778,
+   "h": 4322,
+   "topic": "해수변",
+   "also": [
+    "people"
+   ],
+   "page": "https://www.artic.edu/artworks/71573",
+   "image": "https://www.artic.edu/iiif/2/a67c4473-57a4-9807-a94e-1136d3daf876/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/a67c4473-57a4-9807-a94e-1136d3daf876/full/843,/0/default.jpg",
+   "credit": "Edward Henry Potthast, 「A Holiday」(c. 1915), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/71573",
+   "words": "A Holiday | people | weather/seasons | leisure | children | water | painting | people | oil paint (paint) | Impressionism | modern and contemporary art | weather/seasons | leisure | children | water",
+   "score": {
+    "lum": 163,
+    "color": 44,
+    "clue": 0.75,
+    "total": 78
+   }
+  },
+  "aic-66144": {
+   "key": "aic-66144",
+   "src": "aic",
+   "id": "66144",
+   "title": "Rocks at the Lighthouse, Biarritz",
+   "artist": "Joaquín Sorolla y Bastida",
+   "date": "1906",
+   "origin": "Spain",
+   "w": 3000,
+   "h": 1781,
+   "topic": "해수변",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/66144",
+   "image": "https://www.artic.edu/iiif/2/0558d3c0-dd86-7d26-2e55-126c1470ca41/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/0558d3c0-dd86-7d26-2e55-126c1470ca41/full/843,/0/default.jpg",
+   "credit": "Joaquín Sorolla y Bastida, 「Rocks at the Lighthouse, Biarritz」(1906), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/66144",
+   "words": "Rocks at the Lighthouse, Biarritz | beach | water | coasts | coastal scenes | rocks | children | women | people | Spain | oil on canvas | beach | oil | painting | 20th Century | water | coasts | coastal scenes | rocks | children | women | people | Spain | european painting | paint | canvas | oil paint (paint) | paint | painting | painting (image making) | painting techniques | Impressionism | painting | modern and contemporary art",
+   "score": {
+    "lum": 148,
+    "color": 50,
+    "clue": 0.9,
+    "total": 82
+   }
+  },
+  "aic-14598": {
+   "key": "aic-14598",
+   "src": "aic",
+   "id": "14598",
+   "title": "The Beach at Sainte-Adresse",
+   "artist": "Claude Monet",
+   "date": "1867",
+   "origin": "France",
+   "w": 6793,
+   "h": 5021,
+   "topic": "해수변",
+   "also": [
+    "water"
+   ],
+   "page": "https://www.artic.edu/artworks/14598",
+   "image": "https://www.artic.edu/iiif/2/95be2572-b53d-8e7b-abc9-10eb48d4fa5d/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/95be2572-b53d-8e7b-abc9-10eb48d4fa5d/full/843,/0/default.jpg",
+   "credit": "Claude Monet, 「The Beach at Sainte-Adresse」(1867), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14598",
+   "words": "The Beach at Sainte-Adresse | landscapes | men | figures | clouds | sky | fisherman | weather/seasons | work | leisure | water | transportation | seas | boats | sailing | Century of Progress | world's fairs | Chicago World's Fairs | painting | Impressionism | oil painting | landscapes | oil paint (paint) | nineteenth century | 19th century | painting techniques | painting | painting | paint | paint | oil paintings (visual works) | oil on canvas | french | men | figures | clouds | sky | fisherman | painting (image making) | canvas | european painting | weather/seasons | work | leisure | water | transportation | seas | boats | sailing | Century of Progress | world's fairs | Chicago World's Fairs",
+   "score": {
+    "lum": 146,
+    "color": 17,
+    "clue": 0.6,
+    "total": 54
+   }
+  },
+  "aic-14620": {
+   "key": "aic-14620",
+   "src": "aic",
+   "id": "14620",
+   "title": "Cliff Walk at Pourville",
+   "artist": "Claude Monet",
+   "date": "1882",
+   "origin": "France",
+   "w": 6356,
+   "h": 5090,
+   "topic": "해수변",
+   "also": [
+    "water"
+   ],
+   "page": "https://www.artic.edu/artworks/14620",
+   "image": "https://www.artic.edu/iiif/2/b0effb1c-ff23-bbaa-f809-9fd94e31c1a0/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/b0effb1c-ff23-bbaa-f809-9fd94e31c1a0/full/843,/0/default.jpg",
+   "credit": "Claude Monet, 「Cliff Walk at Pourville」(1882), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14620",
+   "words": "Cliff Walk at Pourville | landscapes | sailing | boats | cliff | parasols | sky | summer | France | women | weather/seasons | leisure | water | Century of Progress | world's fairs | Chicago World's Fairs | painting | oil painting | Impressionism | landscapes | oil paint (paint) | nineteenth century | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | paint | oil paintings (visual works) | oil on canvas | french | sailing | boats | cliff | parasols | sky | summer | France | european painting | women | weather/seasons | leisure | water | Century of Progress | world's fairs | Chicago World's Fairs",
+   "score": {
+    "lum": 141,
+    "color": 39,
+    "clue": 0.75,
+    "total": 69
+   }
+  },
+  "aic-122130": {
+   "key": "aic-122130",
+   "src": "aic",
+   "id": "122130",
+   "title": "Les Andelys, Côte d'Aval",
+   "artist": "Paul Signac",
+   "date": "1886",
+   "origin": "France",
+   "w": 3000,
+   "h": 1960,
+   "topic": "해수변",
+   "also": [
+    "water"
+   ],
+   "page": "https://www.artic.edu/artworks/122130",
+   "image": "https://www.artic.edu/iiif/2/43fcfad0-8256-4923-9f9c-03ca90417907/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/43fcfad0-8256-4923-9f9c-03ca90417907/full/843,/0/default.jpg",
+   "credit": "Paul Signac, 「Les Andelys, Côte d'Aval」(1886), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/122130",
+   "words": "Les Andelys, Côte d'Aval | weather/seasons | boats | towns | farming | water | landscapes | oil on canvas | painting | Post-Impressionism | weather/seasons | oil paint (paint) | boats | towns | farming | paint | canvas | paint | painting | painting (image making) | painting techniques | 19th century | painting | european painting | water | landscapes",
+   "score": {
+    "lum": 176,
+    "color": 47,
+    "clue": 0.95,
+    "total": 87
+   }
+  },
+  "aic-109780": {
+   "key": "aic-109780",
+   "src": "aic",
+   "id": "109780",
+   "title": "Love of Winter",
+   "artist": "George Wesley Bellows",
+   "date": "1914",
+   "origin": "New York",
+   "w": 5767,
+   "h": 4577,
+   "topic": "인물",
+   "also": [
+    "land"
+   ],
+   "page": "https://www.artic.edu/artworks/109780",
+   "image": "https://www.artic.edu/iiif/2/18ab0c35-e35c-0216-9afd-f93357920db1/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/18ab0c35-e35c-0216-9afd-f93357920db1/full/843,/0/default.jpg",
+   "credit": "George Wesley Bellows, 「Love of Winter」(1914), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/109780",
+   "words": "Love of Winter | landscapes | children | families | weather/seasons | leisure | winter | Century of Progress | world's fairs | Chicago World's Fairs | fashion | people | portraits | oil on canvas | oil painting | landscapes | oil paint (paint) | Impressionism | painting (image making) | painting | modern and contemporary art | children | families | weather/seasons | leisure | winter | Century of Progress | world's fairs | Chicago World's Fairs | fashion | people | portraits | Modernism",
+   "score": {
+    "lum": 96,
+    "color": 62,
+    "clue": 0.9,
+    "total": 68
+   }
+  },
+  "aic-95654": {
+   "key": "aic-95654",
+   "src": "aic",
+   "id": "95654",
+   "title": "Near the Lake",
+   "artist": "Pierre-Auguste Renoir",
+   "date": "1879–80",
+   "origin": "France",
+   "w": 13618,
+   "h": 11401,
+   "topic": "인물",
+   "also": [
+    "people"
+   ],
+   "page": "https://www.artic.edu/artworks/95654",
+   "image": "https://www.artic.edu/iiif/2/26e1c560-acca-3148-46dc-c144ac22bd3e/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/26e1c560-acca-3148-46dc-c144ac22bd3e/full/843,/0/default.jpg",
+   "credit": "Pierre-Auguste Renoir, 「Near the Lake」(1879–80), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/95654",
+   "words": "Near the Lake | landscapes | water | vines | trees | sailing | road | paths | nature | lake | hat | girl | foliage | boats | children | leisure | weather/seasons | men | Century of Progress | world's fairs | Chicago World's Fairs | Impressionism | painting | oil painting | landscapes | oil paint (paint) | water | vines | trees | sailing | road | paths | nature | lake | hat | girl | foliage | boats | nineteenth century | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | paint | oil on canvas | oil paintings (visual works) | french | european painting | children | leisure | weather/seasons | men | Century of Progress | world's fairs | Chicago World's Fairs",
+   "score": {
+    "lum": 113,
+    "color": 50,
+    "clue": 1,
+    "total": 73
+   }
+  },
+  "aic-20684": {
+   "key": "aic-20684",
+   "src": "aic",
+   "id": "20684",
+   "title": "Paris Street; Rainy Day",
+   "artist": "Gustave Caillebotte",
+   "date": "1877",
+   "origin": "Paris",
+   "w": 9987,
+   "h": 7755,
+   "topic": "인물",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/20684",
+   "image": "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/843,/0/default.jpg",
+   "credit": "Gustave Caillebotte, 「Paris Street; Rainy Day」(1877), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/20684",
+   "words": "Paris Street; Rainy Day | urban life | hat | building | couples | figures | Paris | rain | street | umbrellas | cityscapes | weather/seasons | men | leisure | women | everyday life (genre) | water | oil on canvas | oil painting | urban life | oil paint (paint) | Impressionism | hat | french | oil paintings (visual works) | paint | paint | painting | painting | painting techniques | 19th century | building | couples | figures | Paris | rain | street | umbrellas | cityscapes | painting (image making) | canvas | painting | european painting | weather/seasons | men | leisure | women | everyday life (genre) | water",
+   "score": {
+    "lum": 122,
+    "color": 21,
+    "clue": 0.95,
+    "total": 60
+   }
+  },
+  "aic-4783": {
+   "key": "aic-4783",
+   "src": "aic",
+   "id": "4783",
+   "title": "Poppy Field (Giverny)",
+   "artist": "Claude Monet",
+   "date": "1890–91",
+   "origin": "France",
+   "w": 6770,
+   "h": 4397,
+   "topic": "풍경",
+   "also": [
+    "land"
+   ],
+   "page": "https://www.artic.edu/artworks/4783",
+   "image": "https://www.artic.edu/iiif/2/db94c894-a24c-c2e0-9db9-0506567a0152/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/db94c894-a24c-c2e0-9db9-0506567a0152/full/843,/0/default.jpg",
+   "credit": "Claude Monet, 「Poppy Field (Giverny)」(1890–91), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/4783",
+   "words": "Poppy Field (Giverny) | landscapes | trees | sky | red (color) | Poppies | mountains | mountain | green (color) | flowers | blue (color) | France | weather/seasons | oil on canvas | oil painting | Impressionism | landscapes | oil paint (paint) | trees | sky | red (color) | Poppies | mountains | mountain | green (color) | flowers | blue (color) | nineteenth century | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | paint | oil paintings (visual works) | french | France | painting | european painting | weather/seasons",
+   "score": {
+    "lum": 133,
+    "color": 61,
+    "clue": 0.55,
+    "total": 69
+   }
+  },
+  "aic-86998": {
+   "key": "aic-86998",
+   "src": "aic",
+   "id": "86998",
+   "title": "Sandvika, Norway",
+   "artist": "Claude Monet",
+   "date": "1895",
+   "origin": "France",
+   "w": 8923,
+   "h": 6981,
+   "topic": "풍경",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/86998",
+   "image": "https://www.artic.edu/iiif/2/07d8dd31-d44b-85aa-ab09-ca51ee86f631/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/07d8dd31-d44b-85aa-ab09-ca51ee86f631/full/843,/0/default.jpg",
+   "credit": "Claude Monet, 「Sandvika, Norway」(1895), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/86998",
+   "words": "Sandvika, Norway | landscapes | winter | white (color) | tree of life | towns | snow | red (color) | buildings | building | bridge | weather/seasons | oil on canvas | Impressionism | oil painting | landscapes | oil paint (paint) | winter | white (color) | tree of life | towns | snow | red (color) | buildings | building | bridge | nineteenth century | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | french | paint | oil paintings (visual works) | painting | european painting | weather/seasons",
+   "score": {
+    "lum": 180,
+    "color": 18,
+    "clue": 0.7,
+    "total": 64
+   }
+  },
+  "aic-14556": {
+   "key": "aic-14556",
+   "src": "aic",
+   "id": "14556",
+   "title": "Auvers, Panoramic View",
+   "artist": "Paul Cezanne",
+   "date": "1873–75",
+   "origin": "France",
+   "w": 12293,
+   "h": 9759,
+   "topic": "풍경",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/14556",
+   "image": "https://www.artic.edu/iiif/2/90bc0cec-0d4e-9af5-3912-52a082a428e5/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/90bc0cec-0d4e-9af5-3912-52a082a428e5/full/843,/0/default.jpg",
+   "credit": "Paul Cezanne, 「Auvers, Panoramic View」(1873–75), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/14556",
+   "words": "Auvers, Panoramic View | Century of Progress | building | buildings | countryside | France | hills | homes | house | houses | sky | towns | townscapes | trees | weather/seasons | landscapes | world's fairs | Chicago World's Fairs | painting | Impressionism | oil painting | oil paint (paint) | Century of Progress | painting (image making) | painting techniques | painting | canvas | paint | painting | 19th century | building | buildings | countryside | France | hills | homes | house | houses | sky | towns | townscapes | trees | french | oil on canvas | oil paintings (visual works) | paint | european painting | weather/seasons | landscapes | world's fairs | Chicago World's Fairs",
+   "score": {
+    "lum": 120,
+    "color": 29,
+    "clue": 0.7,
+    "total": 54
+   }
+  },
+  "cma-acc-1967.193.f": {
+   "key": "cma-acc-1967.193.f",
+   "src": "cma",
+   "id": "1967.193.f",
+   "title": "Desk Album: Flower and Bird Paintings (Rose)",
+   "artist": "Zhang Ruoai",
+   "date": "1700s",
+   "origin": "China, Qing dynasty (1644-1911)",
+   "w": 3400,
+   "h": 2461,
+   "topic": "식물",
+   "also": [],
+   "page": "https://clevelandart.org/art/1967.193.f",
+   "image": "https://openaccess-cdn.clevelandart.org/1967.193.f/1967.193.f_print.jpg",
+   "thumb": "https://openaccess-cdn.clevelandart.org/1967.193.f/1967.193.f_web.jpg",
+   "credit": "Zhang Ruoai (Chinese, 1713–1746), 「Desk Album: Flower and Bird Paintings (Rose)」(1700s), 클리블랜드 미술관 소장(1967.193.f) · CC0 · https://clevelandart.org/art/1967.193.f",
+   "words": "Desk Album: Flower and Bird Paintings (Rose) | ",
+   "score": {
+    "lum": 151,
+    "color": 40,
+    "clue": 0.7,
+    "total": 71
+   }
+  },
+  "aic-16633": {
+   "key": "aic-16633",
+   "src": "aic",
+   "id": "16633",
+   "title": "The Seine at Port-Marly, Piles of Sand",
+   "artist": "Alfred Sisley",
+   "date": "1875",
+   "origin": "France",
+   "w": 8733,
+   "h": 6237,
+   "topic": "해수변",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/16633",
+   "image": "https://www.artic.edu/iiif/2/c4425cb6-d8b5-6390-603d-7f802406d05d/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/c4425cb6-d8b5-6390-603d-7f802406d05d/full/843,/0/default.jpg",
+   "credit": "Alfred Sisley, 「The Seine at Port-Marly, Piles of Sand」(1875), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/16633",
+   "words": "The Seine at Port-Marly, Piles of Sand | landscape | boats | boatman | river | labor | building | buildings | trees | sky | road | paths | nature | France | clouds | weather/seasons | transportation | landscapes | water | Century of Progress | world's fairs | Chicago World's Fairs | landscape | oil painting | oil on canvas | Impressionism | oil paint (paint) | painting | boats | boatman | river | labor | building | buildings | trees | sky | road | paths | nature | France | clouds | nineteenth century | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | paint | oil paintings (visual works) | french | european painting | weather/seasons | transportation | landscapes | water | Century of Progress | world's fairs | Chicago World's Fairs",
+   "score": {
+    "lum": 172,
+    "color": 30,
+    "clue": 0.7,
+    "total": 70
+   }
+  },
+  "aic-81555": {
+   "key": "aic-81555",
+   "src": "aic",
+   "id": "81555",
+   "title": "Lunch at the Restaurant Fournaise (The Rowers' Lunch)",
+   "artist": "Pierre-Auguste Renoir",
+   "date": "1875",
+   "origin": "France",
+   "w": 16463,
+   "h": 13730,
+   "topic": "인물",
+   "also": [
+    "water"
+   ],
+   "page": "https://www.artic.edu/artworks/81555",
+   "image": "https://www.artic.edu/iiif/2/1a1b74fe-ff2a-8991-0581-5d420f0b840e/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/1a1b74fe-ff2a-8991-0581-5d420f0b840e/full/843,/0/default.jpg",
+   "credit": "Pierre-Auguste Renoir, 「Lunch at the Restaurant Fournaise (The Rowers' Lunch)」(1875), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/81555",
+   "words": "Lunch at the Restaurant Fournaise (The Rowers' Lunch) | leisure | wine | vines | river | food | foliage | dining | boats | boatman | weather/seasons | women | men | water | Century of Progress | world's fairs | Chicago World's Fairs | painting | oil painting | leisure | oil paint (paint) | Impressionism | wine | vines | river | food | foliage | dining | boats | boatman | nineteenth century | 19th century | painting techniques | painting (image making) | painting | painting | paint | canvas | paint | oil paintings (visual works) | oil on canvas | french | european painting | weather/seasons | women | men | water | Century of Progress | world's fairs | Chicago World's Fairs",
+   "score": {
+    "lum": 125,
+    "color": 41,
+    "clue": 0.95,
+    "total": 71
+   }
+  },
+  "cma-acc-1985.270": {
+   "key": "cma-acc-1985.270",
+   "src": "cma",
+   "id": "1985.270",
+   "title": "Spring Dance Scene",
+   "artist": "Hishikawa Moronobu",
+   "date": "mid- to late 1600s",
+   "origin": "Japan, Edo period (1615–1868)",
+   "w": 3400,
+   "h": 2019,
+   "topic": "인물",
+   "also": [],
+   "page": "https://clevelandart.org/art/1985.270",
+   "image": "https://openaccess-cdn.clevelandart.org/1985.270/1985.270_print.jpg",
+   "thumb": "https://openaccess-cdn.clevelandart.org/1985.270/1985.270_web.jpg",
+   "credit": "Hishikawa Moronobu (Japanese, c. 1618–1694), 「Spring Dance Scene」(mid- to late 1600s), 클리블랜드 미술관 소장(1985.270) · CC0 · https://clevelandart.org/art/1985.270",
+   "words": "Spring Dance Scene | ",
+   "score": {
+    "lum": 101,
+    "color": 34,
+    "clue": 0.5,
+    "total": 42
+   }
+  },
+  "aic-64818": {
+   "key": "aic-64818",
+   "src": "aic",
+   "id": "64818",
+   "title": "Stacks of Wheat (End of Summer)",
+   "artist": "Claude Monet",
+   "date": "1890–91",
+   "origin": "France",
+   "w": 6884,
+   "h": 4068,
+   "topic": "풍경",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/64818",
+   "image": "https://www.artic.edu/iiif/2/a38e2828-ec6f-ece1-a30f-70243449197b/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/a38e2828-ec6f-ece1-a30f-70243449197b/full/843,/0/default.jpg",
+   "credit": "Claude Monet, 「Stacks of Wheat (End of Summer)」(1890–91), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/64818",
+   "words": "Stacks of Wheat (End of Summer) | seasons | nature | farm | trees | bushes | hills | building | pink (color) | green (color) | weather/seasons | landscapes | rural life | summer | wheat | farm life | farming | oil on canvas | Impressionism | seasons | oil painting | oil paint (paint) | nineteenth century | 19th century | painting techniques | painting | painting | paint | canvas | paint | oil paintings (visual works) | french | nature | farm | trees | bushes | hills | building | pink (color) | green (color) | painting (image making) | painting | european painting | weather/seasons | landscapes | rural life | summer | wheat | farm life | farming",
+   "score": {
+    "lum": 135,
+    "color": 29,
+    "clue": 0.35,
+    "total": 47
+   }
+  },
+  "aic-45838": {
+   "key": "aic-45838",
+   "src": "aic",
+   "id": "45838",
+   "title": "Snow at Louveciennes",
+   "artist": "Camille Pissarro",
+   "date": "c. 1870",
+   "origin": "France",
+   "w": 9984,
+   "h": 6556,
+   "topic": "풍경",
+   "also": [],
+   "page": "https://www.artic.edu/artworks/45838",
+   "image": "https://www.artic.edu/iiif/2/d4e43d76-594b-ce65-c1a3-45c865624f70/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/d4e43d76-594b-ce65-c1a3-45c865624f70/full/843,/0/default.jpg",
+   "credit": "Camille Pissarro, 「Snow at Louveciennes」(c. 1870), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/45838",
+   "words": "Snow at Louveciennes | winter | snow | trees | nature | figure | man | wall | fences | building | house | houses | France | white (color) | gray (color) | weather/seasons | landscapes | oil on panel | oil painting | winter | Impressionism | oil paint (paint) | nineteenth century | 19th century | panel painting | painting techniques | painting (image making) | painting | wood (plant material) | plant material | panel (wood) | painting | paint | organic material | canvas | paint | oil paintings (visual works) | french | snow | trees | nature | figure | man | wall | fences | building | house | houses | France | white (color) | gray (color) | painting | european painting | weather/seasons | landscapes",
+   "score": {
+    "lum": 143,
+    "color": 12,
+    "clue": 0.95,
+    "total": 63
+   }
+  },
+  "aic-181702": {
+   "key": "aic-181702",
+   "src": "aic",
+   "id": "181702",
+   "title": "A View of Vianen with a Herdsman and Cattle by a River",
+   "artist": "Aelbert Cuyp",
+   "date": "c. 1643–c. 1645",
+   "origin": "Dordrecht",
+   "w": 3000,
+   "h": 2184,
+   "topic": "동물",
+   "also": [
+    "plant",
+    "water",
+    "land"
+   ],
+   "page": "https://www.artic.edu/artworks/181702",
+   "image": "https://www.artic.edu/iiif/2/571dac0d-3f2e-3463-814a-e56951bbe722/full/3000,/0/default.jpg",
+   "thumb": "https://www.artic.edu/iiif/2/571dac0d-3f2e-3463-814a-e56951bbe722/full/843,/0/default.jpg",
+   "credit": "Aelbert Cuyp, 「A View of Vianen with a Herdsman and Cattle by a River」(c. 1643–c. 1645), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/181702",
+   "words": "A View of Vianen with a Herdsman and Cattle by a River | landscape | animals | boatman | cows | man | river | sheep | sky | trees | water | oil paint (paint) | oil painting | 17th Century | landscape | painting | european painting | oil on board | paint | organic material | paint | painting | panel (wood) | painting | painting (image making) | painting techniques | panel painting | animals | boatman | cows | man | river | sheep | sky | trees | water",
+   "score": {
+    "lum": 107,
+    "color": 27,
+    "clue": 0.3,
+    "total": 34
+   }
+  }
+ }
+}

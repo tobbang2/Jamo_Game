@@ -14,7 +14,8 @@
     "validate": "tsx scripts/validate.ts",
     "audio:pack": "tsx scripts/pack-audio.ts",
     "voice-helper": "tsx scripts/build-voice-helper.ts",
-    "spotdiff": "tsx scripts/spotdiff.ts"
+    "spotdiff": "tsx scripts/spotdiff.ts",
+    "museum": "tsx scripts/museum.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

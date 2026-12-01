@@ -19,6 +19,7 @@
 ## 단계별 승인
 - 차수마다 설계 문서(`docs/design/`)를 쓰고, 사용자의 iPad 확인과 승인을 받은 뒤 다음 차수로 간다.
 - 0차(설계) 승인 2026-11-30. 1차(직소 수직 슬라이스)는 iPad에서 대강 확인(2026-12-01, `docs/design/01-slice1.md`). 차수는 2·3차로 줄임(2026-12-01). 2차(퍼즐 마무리) 승인·첫 stable 2026-12-01(`docs/design/02-slice2.md`), Sujin 녹음 105문장 + 멍이 Taemin 12 · 냥이 Aria 12 (2026-12-02). 현재: **3차 작업 중** — `docs/design/03-slice3.md`. 숨은 그림 찾기·틀린 그림 찾기 화면과 놀이 고르기는 만듦(숨은 그림 7장), 틀린 그림은 바꾼 그림을 기다림, 색칠은 선화가 오면.
+- **명화 확장**(2026-12-02 보호자 결정, `docs/design/04-masterpieces.md`): 메인은 명화 퍼즐, 모두 40장, 명화 갈래 안은 주제 5개(동물·식물·해수변·인물·풍경). 5단계 중 1단계(기준·후보 모으기) 끝, 고른 21장 `content/museum-picks.json`.
 
 ## 한글게임에서 가져온 원칙
 - 틀려도 부드럽게: 경고음·빨간 강조 없음. 틀린 자리에 놓은 조각은 살짝 흔들리며 쟁반으로 돌아간다.
@@ -73,6 +74,7 @@
 
 ## 명령
 - `npm run dev` / `npm run build`(JAMO_CHANNEL=stable|next, 없으면 dev) / `npm test` / `npm run lint`(경고 0) / `npm run validate`
+- 명화 후보 모으기: `npm run museum`(시카고·클리블랜드 공개 데이터 → `generated/museum/` 주제별 모아 보기 시트, 고르는 것은 눈으로)
 - 그림 묶음 프롬프트: `docs/art-batch-NN.md`(어떤 프롬프트로 어떤 그림이 나왔는지 기록)
 - 그림 넣기: (Gemini 로고가 있으면 먼저 `python3 scripts/gemini-unmark.py <원본> generated/<id>.png` → `.check.png` 확대 비교를 눈으로 확인) → `npm run images -- import <파일> <테마>/<id>` → theme.json에 항목 추가 → `npm run images`(변환·조각 단서 지도·content.json) → `generated/contact.png`를 직접 본다
 - 브라우저 시험: `npm run build && npx playwright test` (개발 환경은 `CHROME_PATH=/usr/bin/google-chrome`)
