@@ -4,11 +4,16 @@ import { solve, startPuzzle } from './helpers';
 
 test('비행기 모드에서도 열리고 퍼즐을 완성할 수 있다', async ({ page, context }) => {
   await page.goto('/');
-  await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration())?.active, null, { timeout: 30_000 });
+  // 'active'는 활성화 도중에도 잡히므로, 완전히 'activated'가 된 뒤에 새로 연다(새로 고침이 활성화와 겹치면 화면이 맡겨지지 않을 수 있음)
+  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated', null, { timeout: 30_000 });
   await expect(page.locator('.art-status')).toContainText('그림 준비 완료', { timeout: 30_000 });
   // 서비스 워커가 이 화면을 맡도록 한 번 새로 열기
-  await page.reload();
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  // 서비스 워커가 화면을 맡을 때까지(드물게 첫 새로 고침이 맡겨지지 않으면 한 번 더)
+  for (let i = 0; i < 3 && !(await page.evaluate(() => !!navigator.serviceWorker.controller)); i++) {
+    await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10_000 }).catch(() => {});
+  }
+  expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('.start-btn')).toBeVisible();
