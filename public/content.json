@@ -1,14 +1,253 @@
 {
-  "version": "e8cab890eb",
+  "version": "a7f80ca444",
   "themes": [
     {
       "id": "masterpieces",
       "name": "명화",
       "say": "명화",
       "order": 1,
-      "icon": "",
+      "icon": "van-gogh-bedroom",
       "season": null,
-      "pictures": []
+      "pictures": [
+        {
+          "id": "van-gogh-bedroom",
+          "source": "builtin",
+          "name": "고흐의 방",
+          "say": "고흐가 그린 침실",
+          "credit": "Vincent van Gogh, 「The Bedroom」(1889), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/28560 · 4:3으로 자름",
+          "art": "art/van-gogh-bedroom.22d81cf1.webp",
+          "thumb": "art/van-gogh-bedroom.t.bb68f838.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 48
+          }
+        },
+        {
+          "id": "seurat-grande-jatte",
+          "source": "builtin",
+          "name": "공원 나들이",
+          "say": "쇠라가 그린 공원 나들이",
+          "credit": "Georges Seurat, 「A Sunday on La Grande Jatte — 1884」(1884–86, border added 1888–89), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/27992 · 4:3으로 자름(오른쪽 조금 잘라 냄)",
+          "art": "art/seurat-grande-jatte.2c1a4bec.webp",
+          "thumb": "art/seurat-grande-jatte.t.2fb0245f.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "van-gogh-wheat-field",
+          "source": "builtin",
+          "name": "밀밭",
+          "say": "고흐가 그린 밀밭과 사이프러스 나무",
+          "credit": "Vincent van Gogh, 「Wheat Field with Cypresses」(1889), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436535 · 4:3으로 자름",
+          "art": "art/van-gogh-wheat-field.41e744d6.webp",
+          "thumb": "art/van-gogh-wheat-field.t.ca2870ab.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "bruegel-harvesters",
+          "source": "builtin",
+          "name": "추수",
+          "say": "브뤼헐이 그린 추수하는 사람들",
+          "credit": "Pieter Bruegel the Elder, 「The Harvesters」(1565), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435809 · 4:3으로 자름",
+          "art": "art/bruegel-harvesters.fc911635.webp",
+          "thumb": "art/bruegel-harvesters.t.4a1459f7.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 63
+          }
+        },
+        {
+          "id": "van-gogh-oleanders",
+          "source": "builtin",
+          "name": "꽃병",
+          "say": "고흐가 그린 협죽도 꽃병",
+          "credit": "Vincent van Gogh, 「Oleanders」(1888), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436530 · 4:3으로 자름(아래 조금 잘라 냄)",
+          "art": "art/van-gogh-oleanders.731f089b.webp",
+          "thumb": "art/van-gogh-oleanders.t.c3b4689e.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "van-gogh-irises",
+          "source": "builtin",
+          "name": "붓꽃",
+          "say": "고흐가 그린 붓꽃",
+          "credit": "Vincent van Gogh, 「Irises」(1890), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436528 · 4:3으로 자름",
+          "art": "art/van-gogh-irises.6ad6b6f8.webp",
+          "thumb": "art/van-gogh-irises.t.850928bf.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "monet-bordighera",
+          "source": "builtin",
+          "name": "바닷가 숲",
+          "say": "모네가 그린 보르디게라",
+          "credit": "Claude Monet, 「Bordighera」(1884), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/81537 · 4:3으로 자름",
+          "art": "art/monet-bordighera.5f11af0c.webp",
+          "thumb": "art/monet-bordighera.t.580f31e8.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 35
+          }
+        },
+        {
+          "id": "van-gogh-fishing-spring",
+          "source": "builtin",
+          "name": "봄날의 낚시",
+          "say": "고흐가 그린 봄날의 낚시",
+          "credit": "Vincent van Gogh, 「Fishing in Spring, the Pont de Clichy (Asnières)」(1887), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/109314 · 4:3으로 자름",
+          "art": "art/van-gogh-fishing-spring.43355b49.webp",
+          "thumb": "art/van-gogh-fishing-spring.t.91b8dae6.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "cezanne-basket-apples",
+          "source": "builtin",
+          "name": "사과 바구니",
+          "say": "세잔이 그린 사과 바구니",
+          "credit": "Paul Cezanne, 「The Basket of Apples」(c. 1893), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/111436 · 4:3으로 자름",
+          "art": "art/cezanne-basket-apples.4b94c5cf.webp",
+          "thumb": "art/cezanne-basket-apples.t.d129d53b.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 35
+          }
+        },
+        {
+          "id": "cezanne-apples-primroses",
+          "source": "builtin",
+          "name": "사과와 꽃",
+          "say": "세잔이 그린 사과와 앵초 화분",
+          "credit": "Paul Cézanne, 「Still Life with Apples and a Pot of Primroses」(ca. 1890), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435882 · 4:3으로 자름",
+          "art": "art/cezanne-apples-primroses.1c2f283d.webp",
+          "thumb": "art/cezanne-apples-primroses.t.310a24e8.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "manet-monet-family",
+          "source": "builtin",
+          "name": "정원의 가족",
+          "say": "마네가 그린 정원의 모네 가족",
+          "credit": "Edouard Manet, 「The Monet Family in Their Garden at Argenteuil」(1874), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436965 · 4:3으로 자름",
+          "art": "art/manet-monet-family.99490d54.webp",
+          "thumb": "art/manet-monet-family.t.a34a5bec.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "homer-croquet",
+          "source": "builtin",
+          "name": "크로케 놀이",
+          "say": "호머가 그린 크로케 놀이",
+          "credit": "Winslow Homer, 「Croquet Scene」(1866), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/44018 · 4:3으로 자름",
+          "art": "art/homer-croquet.219c9da8.webp",
+          "thumb": "art/homer-croquet.t.1516c029.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "van-gogh-sunflowers",
+          "source": "builtin",
+          "name": "해바라기",
+          "say": "고흐가 그린 해바라기",
+          "credit": "Vincent van Gogh, 「Sunflowers」(1887), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436524 · 4:3으로 자름",
+          "art": "art/van-gogh-sunflowers.33a1199a.webp",
+          "thumb": "art/van-gogh-sunflowers.t.c6ac159c.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          }
+        },
+        {
+          "id": "kandinsky-two-poplars",
+          "source": "builtin",
+          "name": "알록달록 풍경",
+          "say": "칸딘스키가 그린 포플러 두 그루가 있는 풍경",
+          "credit": "Vasily Kandinsky, 「Landscape with Two Poplars」(1912), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/8980 · 4:3으로 자름",
+          "art": "art/kandinsky-two-poplars.0d877e47.webp",
+          "thumb": "art/kandinsky-two-poplars.t.0f23c02f.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 80
+          }
+        },
+        {
+          "id": "monet-water-lily-pond",
+          "source": "builtin",
+          "name": "연못과 다리",
+          "say": "모네가 그린 수련 연못",
+          "credit": "Claude Monet, 「Water Lily Pond」(1900), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/87088 · 4:3으로 자름",
+          "art": "art/monet-water-lily-pond.c6e8dc90.webp",
+          "thumb": "art/monet-water-lily-pond.t.bf46d625.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "guo-ziyi-banquet",
+          "source": "builtin",
+          "name": "잔치",
+          "say": "곽분양행락도, 잔치하는 모습",
+          "credit": "작가 미상(조선), 「곽분양행락도」(The Banquet of Guo Ziyi, late 19th century) 8폭 병풍 중 왼쪽 가운데 부분, 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/852446 · 4:3으로 자름(원본 해상도가 작아 확대)",
+          "art": "art/guo-ziyi-banquet.abd52a00.webp",
+          "thumb": "art/guo-ziyi-banquet.t.3d903b8b.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "guo-ziyi-palace",
+          "source": "builtin",
+          "name": "아이들 놀이",
+          "say": "곽분양행락도, 아이들이 노는 모습",
+          "credit": "작가 미상(조선), 「곽분양행락도」(The Banquet of Guo Ziyi, late 19th century) 8폭 병풍 중 오른쪽 부분, 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/852446 · 4:3으로 자름(원본 해상도가 작아 확대)",
+          "art": "art/guo-ziyi-palace.dbb3e6c3.webp",
+          "thumb": "art/guo-ziyi-palace.t.2e882c8a.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        }
+      ]
     },
     {
       "id": "animals",
@@ -45,6 +284,142 @@
     }
   ],
   "files": [
+    {
+      "path": "art/van-gogh-bedroom.22d81cf1.webp",
+      "bytes": 636710
+    },
+    {
+      "path": "art/van-gogh-bedroom.t.bb68f838.webp",
+      "bytes": 28708
+    },
+    {
+      "path": "art/seurat-grande-jatte.2c1a4bec.webp",
+      "bytes": 662282
+    },
+    {
+      "path": "art/seurat-grande-jatte.t.2fb0245f.webp",
+      "bytes": 22946
+    },
+    {
+      "path": "art/van-gogh-wheat-field.41e744d6.webp",
+      "bytes": 1233366
+    },
+    {
+      "path": "art/van-gogh-wheat-field.t.ca2870ab.webp",
+      "bytes": 45764
+    },
+    {
+      "path": "art/bruegel-harvesters.fc911635.webp",
+      "bytes": 705032
+    },
+    {
+      "path": "art/bruegel-harvesters.t.4a1459f7.webp",
+      "bytes": 34968
+    },
+    {
+      "path": "art/van-gogh-oleanders.731f089b.webp",
+      "bytes": 755742
+    },
+    {
+      "path": "art/van-gogh-oleanders.t.c3b4689e.webp",
+      "bytes": 33976
+    },
+    {
+      "path": "art/van-gogh-irises.6ad6b6f8.webp",
+      "bytes": 1016132
+    },
+    {
+      "path": "art/van-gogh-irises.t.850928bf.webp",
+      "bytes": 35770
+    },
+    {
+      "path": "art/monet-bordighera.5f11af0c.webp",
+      "bytes": 829524
+    },
+    {
+      "path": "art/monet-bordighera.t.580f31e8.webp",
+      "bytes": 48792
+    },
+    {
+      "path": "art/van-gogh-fishing-spring.43355b49.webp",
+      "bytes": 784426
+    },
+    {
+      "path": "art/van-gogh-fishing-spring.t.91b8dae6.webp",
+      "bytes": 37726
+    },
+    {
+      "path": "art/cezanne-basket-apples.4b94c5cf.webp",
+      "bytes": 347152
+    },
+    {
+      "path": "art/cezanne-basket-apples.t.d129d53b.webp",
+      "bytes": 19134
+    },
+    {
+      "path": "art/cezanne-apples-primroses.1c2f283d.webp",
+      "bytes": 409626
+    },
+    {
+      "path": "art/cezanne-apples-primroses.t.310a24e8.webp",
+      "bytes": 20504
+    },
+    {
+      "path": "art/manet-monet-family.99490d54.webp",
+      "bytes": 738274
+    },
+    {
+      "path": "art/manet-monet-family.t.a34a5bec.webp",
+      "bytes": 24834
+    },
+    {
+      "path": "art/homer-croquet.219c9da8.webp",
+      "bytes": 341528
+    },
+    {
+      "path": "art/homer-croquet.t.1516c029.webp",
+      "bytes": 15296
+    },
+    {
+      "path": "art/van-gogh-sunflowers.33a1199a.webp",
+      "bytes": 883238
+    },
+    {
+      "path": "art/van-gogh-sunflowers.t.c6ac159c.webp",
+      "bytes": 40068
+    },
+    {
+      "path": "art/kandinsky-two-poplars.0d877e47.webp",
+      "bytes": 779654
+    },
+    {
+      "path": "art/kandinsky-two-poplars.t.0f23c02f.webp",
+      "bytes": 27686
+    },
+    {
+      "path": "art/monet-water-lily-pond.c6e8dc90.webp",
+      "bytes": 677804
+    },
+    {
+      "path": "art/monet-water-lily-pond.t.bf46d625.webp",
+      "bytes": 37184
+    },
+    {
+      "path": "art/guo-ziyi-banquet.abd52a00.webp",
+      "bytes": 769624
+    },
+    {
+      "path": "art/guo-ziyi-banquet.t.3d903b8b.webp",
+      "bytes": 36284
+    },
+    {
+      "path": "art/guo-ziyi-palace.dbb3e6c3.webp",
+      "bytes": 760660
+    },
+    {
+      "path": "art/guo-ziyi-palace.t.2e882c8a.webp",
+      "bytes": 34862
+    },
     {
       "path": "art/hedgehog-garden.558414ea.webp",
       "bytes": 395988

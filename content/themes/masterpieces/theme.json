@@ -3,6 +3,195 @@
   "name": "명화",
   "say": "명화",
   "order": 1,
-  "pictures": [],
+  "icon": "van-gogh-bedroom",
+  "pictures": [
+    {
+      "id": "van-gogh-bedroom",
+      "name": "고흐의 방",
+      "say": "고흐가 그린 침실",
+      "file": "van-gogh-bedroom.jpg",
+      "credit": "Vincent van Gogh, 「The Bedroom」(1889), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/28560 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 48
+      }
+    },
+    {
+      "id": "seurat-grande-jatte",
+      "name": "공원 나들이",
+      "say": "쇠라가 그린 공원 나들이",
+      "file": "seurat-grande-jatte.jpg",
+      "credit": "Georges Seurat, 「A Sunday on La Grande Jatte — 1884」(1884–86, border added 1888–89), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/27992 · 4:3으로 자름(오른쪽 조금 잘라 냄)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "van-gogh-wheat-field",
+      "name": "밀밭",
+      "say": "고흐가 그린 밀밭과 사이프러스 나무",
+      "file": "van-gogh-wheat-field.jpg",
+      "credit": "Vincent van Gogh, 「Wheat Field with Cypresses」(1889), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436535 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "bruegel-harvesters",
+      "name": "추수",
+      "say": "브뤼헐이 그린 추수하는 사람들",
+      "file": "bruegel-harvesters.jpg",
+      "credit": "Pieter Bruegel the Elder, 「The Harvesters」(1565), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435809 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 63
+      }
+    },
+    {
+      "id": "van-gogh-oleanders",
+      "name": "꽃병",
+      "say": "고흐가 그린 협죽도 꽃병",
+      "file": "van-gogh-oleanders.jpg",
+      "credit": "Vincent van Gogh, 「Oleanders」(1888), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436530 · 4:3으로 자름(아래 조금 잘라 냄)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "van-gogh-irises",
+      "name": "붓꽃",
+      "say": "고흐가 그린 붓꽃",
+      "file": "van-gogh-irises.jpg",
+      "credit": "Vincent van Gogh, 「Irises」(1890), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436528 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "monet-bordighera",
+      "name": "바닷가 숲",
+      "say": "모네가 그린 보르디게라",
+      "file": "monet-bordighera.jpg",
+      "credit": "Claude Monet, 「Bordighera」(1884), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/81537 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 35
+      }
+    },
+    {
+      "id": "van-gogh-fishing-spring",
+      "name": "봄날의 낚시",
+      "say": "고흐가 그린 봄날의 낚시",
+      "file": "van-gogh-fishing-spring.jpg",
+      "credit": "Vincent van Gogh, 「Fishing in Spring, the Pont de Clichy (Asnières)」(1887), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/109314 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "cezanne-basket-apples",
+      "name": "사과 바구니",
+      "say": "세잔이 그린 사과 바구니",
+      "file": "cezanne-basket-apples.jpg",
+      "credit": "Paul Cezanne, 「The Basket of Apples」(c. 1893), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/111436 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 35
+      }
+    },
+    {
+      "id": "cezanne-apples-primroses",
+      "name": "사과와 꽃",
+      "say": "세잔이 그린 사과와 앵초 화분",
+      "file": "cezanne-apples-primroses.jpg",
+      "credit": "Paul Cézanne, 「Still Life with Apples and a Pot of Primroses」(ca. 1890), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/435882 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "manet-monet-family",
+      "name": "정원의 가족",
+      "say": "마네가 그린 정원의 모네 가족",
+      "file": "manet-monet-family.jpg",
+      "credit": "Edouard Manet, 「The Monet Family in Their Garden at Argenteuil」(1874), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436965 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "homer-croquet",
+      "name": "크로케 놀이",
+      "say": "호머가 그린 크로케 놀이",
+      "file": "homer-croquet.jpg",
+      "credit": "Winslow Homer, 「Croquet Scene」(1866), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/44018 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "van-gogh-sunflowers",
+      "name": "해바라기",
+      "say": "고흐가 그린 해바라기",
+      "file": "van-gogh-sunflowers.jpg",
+      "credit": "Vincent van Gogh, 「Sunflowers」(1887), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/436524 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 24
+      }
+    },
+    {
+      "id": "kandinsky-two-poplars",
+      "name": "알록달록 풍경",
+      "say": "칸딘스키가 그린 포플러 두 그루가 있는 풍경",
+      "file": "kandinsky-two-poplars.jpg",
+      "credit": "Vasily Kandinsky, 「Landscape with Two Poplars」(1912), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/8980 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 80
+      }
+    },
+    {
+      "id": "monet-water-lily-pond",
+      "name": "연못과 다리",
+      "say": "모네가 그린 수련 연못",
+      "file": "monet-water-lily-pond.jpg",
+      "credit": "Claude Monet, 「Water Lily Pond」(1900), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/87088 · 4:3으로 자름",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 12
+      }
+    },
+    {
+      "id": "guo-ziyi-banquet",
+      "name": "잔치",
+      "say": "곽분양행락도, 잔치하는 모습",
+      "file": "guo-ziyi-banquet.jpg",
+      "credit": "작가 미상(조선), 「곽분양행락도」(The Banquet of Guo Ziyi, late 19th century) 8폭 병풍 중 왼쪽 가운데 부분, 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/852446 · 4:3으로 자름(원본 해상도가 작아 확대)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    },
+    {
+      "id": "guo-ziyi-palace",
+      "name": "아이들 놀이",
+      "say": "곽분양행락도, 아이들이 노는 모습",
+      "file": "guo-ziyi-palace.jpg",
+      "credit": "작가 미상(조선), 「곽분양행락도」(The Banquet of Guo Ziyi, late 19th century) 8폭 병풍 중 오른쪽 부분, 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/852446 · 4:3으로 자름(원본 해상도가 작아 확대)",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 20
+      }
+    }
+  ],
   "season": null
 }

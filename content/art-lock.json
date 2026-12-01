@@ -58,5 +58,515 @@
       "80": 0.138,
       "108": 0.148
     }
+  },
+  "van-gogh-bedroom": {
+    "src": "8a45122c6f81af19650238f49ab56fc2df40824acbc78bdf5560124899898e7e",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "van-gogh-bedroom.22d81cf1.webp",
+    "thumb": "van-gogh-bedroom.t.bb68f838.webp",
+    "srcW": 2971,
+    "srcH": 2228,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.05,
+      "24": 0.042,
+      "35": 0.029,
+      "48": 0.063,
+      "63": 0.079,
+      "80": 0.125,
+      "108": 0.111
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.167,
+      "20": 0.25,
+      "24": 0.292,
+      "35": 0.314,
+      "48": 0.292,
+      "63": 0.349,
+      "80": 0.525,
+      "108": 0.593
+    }
+  },
+  "seurat-grande-jatte": {
+    "src": "21199cfcc46d9f6702134d6273b66b116cb3aecd41e1ee2827485e493264fe50",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "seurat-grande-jatte.2c1a4bec.webp",
+    "thumb": "seurat-grande-jatte.t.2fb0245f.webp",
+    "srcW": 2645,
+    "srcH": 1984,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0.042,
+      "63": 0.079,
+      "80": 0.125,
+      "108": 0.139
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.333,
+      "20": 0.55,
+      "24": 0.542,
+      "35": 0.6,
+      "48": 0.792,
+      "63": 0.683,
+      "80": 0.838,
+      "108": 0.75
+    }
+  },
+  "van-gogh-wheat-field": {
+    "src": "4385ffb25f6c6797414f9f27ac70925ebbb62ce15f4dbbddb6f884a9acef6ab0",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "van-gogh-wheat-field.41e744d6.webp",
+    "thumb": "van-gogh-wheat-field.t.ca2870ab.webp",
+    "srcW": 3072,
+    "srcH": 2304,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0,
+      "108": 0
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.25,
+      "24": 0.375,
+      "35": 0.4,
+      "48": 0.458,
+      "63": 0.587,
+      "80": 0.7,
+      "108": 0.759
+    }
+  },
+  "bruegel-harvesters": {
+    "src": "9ce09ee8cb299bd69d619f411c5cf78af4db200c3a31d888f80b53061e1add29",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "bruegel-harvesters.fc911635.webp",
+    "thumb": "bruegel-harvesters.t.4a1459f7.webp",
+    "srcW": 3072,
+    "srcH": 2304,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.05,
+      "24": 0.083,
+      "35": 0.057,
+      "48": 0.042,
+      "63": 0.095,
+      "80": 0.1,
+      "108": 0.093
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.125,
+      "35": 0.057,
+      "48": 0.208,
+      "63": 0.206,
+      "80": 0.338,
+      "108": 0.343
+    }
+  },
+  "van-gogh-oleanders": {
+    "src": "503b4b4f63679b870b035cc4d113d9068ca5e89af6b1be15d8ba7236a8584e56",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "van-gogh-oleanders.731f089b.webp",
+    "thumb": "van-gogh-oleanders.t.c3b4689e.webp",
+    "srcW": 3072,
+    "srcH": 2304,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.05,
+      "24": 0.042,
+      "35": 0.114,
+      "48": 0.125,
+      "63": 0.159,
+      "80": 0.175,
+      "108": 0.204
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.333,
+      "20": 0.25,
+      "24": 0.25,
+      "35": 0.343,
+      "48": 0.375,
+      "63": 0.349,
+      "80": 0.463,
+      "108": 0.509
+    }
+  },
+  "van-gogh-irises": {
+    "src": "d5596218671f2724b1fbfcccd651db7876d7802d95f8dce1293b2d2b461d1ebf",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "van-gogh-irises.6ad6b6f8.webp",
+    "thumb": "van-gogh-irises.t.850928bf.webp",
+    "srcW": 3072,
+    "srcH": 2304,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.143,
+      "48": 0.167,
+      "63": 0.159,
+      "80": 0.175,
+      "108": 0.231
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.25,
+      "20": 0.1,
+      "24": 0.208,
+      "35": 0.343,
+      "48": 0.438,
+      "63": 0.381,
+      "80": 0.438,
+      "108": 0.528
+    }
+  },
+  "monet-bordighera": {
+    "src": "b729d8402963cb0db71546d7d8e97d3268c0de7268214db45505fb18c4aff8bc",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monet-bordighera.5f11af0c.webp",
+    "thumb": "monet-bordighera.t.580f31e8.webp",
+    "srcW": 2971,
+    "srcH": 2228,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0,
+      "108": 0.019
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.25,
+      "35": 0.257,
+      "48": 0.396,
+      "63": 0.508,
+      "80": 0.5,
+      "108": 0.556
+    }
+  },
+  "van-gogh-fishing-spring": {
+    "src": "3892d6dc6fdc22992c731e426aea2de99e6212fe236b35dedcfa4d6bc9771e58",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "van-gogh-fishing-spring.43355b49.webp",
+    "thumb": "van-gogh-fishing-spring.t.91b8dae6.webp",
+    "srcW": 2969,
+    "srcH": 2227,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0,
+      "108": 0.009
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0,
+      "20": 0.25,
+      "24": 0.5,
+      "35": 0.371,
+      "48": 0.604,
+      "63": 0.698,
+      "80": 0.675,
+      "108": 0.778
+    }
+  },
+  "cezanne-basket-apples": {
+    "src": "67fbd5450df3258674800af5ed42b2dbe0a3fc82a696ad16672900e269c3b09d",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "cezanne-basket-apples.4b94c5cf.webp",
+    "thumb": "cezanne-basket-apples.t.d129d53b.webp",
+    "srcW": 2971,
+    "srcH": 2228,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.083,
+      "35": 0.086,
+      "48": 0.104,
+      "63": 0.127,
+      "80": 0.138,
+      "108": 0.176
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0,
+      "35": 0.257,
+      "48": 0.208,
+      "63": 0.397,
+      "80": 0.512,
+      "108": 0.463
+    }
+  },
+  "cezanne-apples-primroses": {
+    "src": "e71df80a03f4e0882eb008bdf87424b7b1021b1088a980d5d4a103085bd426a3",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "cezanne-apples-primroses.1c2f283d.webp",
+    "thumb": "cezanne-apples-primroses.t.310a24e8.webp",
+    "srcW": 3072,
+    "srcH": 2304,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.125,
+      "35": 0.143,
+      "48": 0.146,
+      "63": 0.19,
+      "80": 0.175,
+      "108": 0.241
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.125,
+      "35": 0.257,
+      "48": 0.292,
+      "63": 0.381,
+      "80": 0.438,
+      "108": 0.5
+    }
+  },
+  "manet-monet-family": {
+    "src": "48d15f69a754ac561933c5e66ef07315c8303a414a92163f8770e578f9bb7568",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "manet-monet-family.99490d54.webp",
+    "thumb": "manet-monet-family.t.a34a5bec.webp",
+    "srcW": 3068,
+    "srcH": 2301,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.057,
+      "48": 0.021,
+      "63": 0.079,
+      "80": 0.087,
+      "108": 0.102
+    },
+    "alike": {
+      "6": 0.5,
+      "12": 0.5,
+      "20": 0.6,
+      "24": 0.708,
+      "35": 0.657,
+      "48": 0.667,
+      "63": 0.746,
+      "80": 0.713,
+      "108": 0.685
+    }
+  },
+  "homer-croquet": {
+    "src": "25af12a7b1c56d36ea5f5f3aee4ac2bfcecc778e888e27d92980f3dd6bee6b3a",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "homer-croquet.219c9da8.webp",
+    "thumb": "homer-croquet.t.1516c029.webp",
+    "srcW": 2411,
+    "srcH": 1808,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.2,
+      "24": 0.208,
+      "35": 0.343,
+      "48": 0.354,
+      "63": 0.413,
+      "80": 0.463,
+      "108": 0.454
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.333,
+      "20": 0.6,
+      "24": 0.625,
+      "35": 0.6,
+      "48": 0.625,
+      "63": 0.683,
+      "80": 0.675,
+      "108": 0.657
+    }
+  },
+  "van-gogh-sunflowers": {
+    "src": "7b3e6561a3dba93ac1cf5873e6838006ee1fa19b73beb5fc9a2fe9447a4fc6c0",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "van-gogh-sunflowers.33a1199a.webp",
+    "thumb": "van-gogh-sunflowers.t.c6ac159c.webp",
+    "srcW": 3072,
+    "srcH": 2304,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0.025,
+      "108": 0.056
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.083,
+      "35": 0.286,
+      "48": 0.458,
+      "63": 0.302,
+      "80": 0.475,
+      "108": 0.602
+    }
+  },
+  "kandinsky-two-poplars": {
+    "src": "857e91edce8385371b27586e50ef1e3d7314d3f2856e81564d0ff6e0f5a69585",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "kandinsky-two-poplars.0d877e47.webp",
+    "thumb": "kandinsky-two-poplars.t.0f23c02f.webp",
+    "srcW": 2971,
+    "srcH": 2228,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0.013,
+      "108": 0.009
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.083,
+      "35": 0.086,
+      "48": 0.083,
+      "63": 0.143,
+      "80": 0.125,
+      "108": 0.259
+    }
+  },
+  "monet-water-lily-pond": {
+    "src": "dd268b75cc73423df0b83280734889a642ce2f0f3ff5f65be9d750c00f954bf7",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monet-water-lily-pond.c6e8dc90.webp",
+    "thumb": "monet-water-lily-pond.t.bf46d625.webp",
+    "srcW": 2967,
+    "srcH": 2225,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.029,
+      "48": 0.042,
+      "63": 0.032,
+      "80": 0.05,
+      "108": 0.065
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0.583,
+      "20": 0.75,
+      "24": 0.667,
+      "35": 0.8,
+      "48": 0.833,
+      "63": 0.762,
+      "80": 0.838,
+      "108": 0.87
+    }
+  },
+  "guo-ziyi-banquet": {
+    "src": "2a923bb503f46d8e4f5727ea496677824f6433a642bdd4a7b9d4a647cb6fc640",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "guo-ziyi-banquet.abd52a00.webp",
+    "thumb": "guo-ziyi-banquet.t.3d903b8b.webp",
+    "srcW": 1552,
+    "srcH": 1164,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0.021,
+      "63": 0.048,
+      "80": 0.037,
+      "108": 0.046
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0.25,
+      "20": 0.55,
+      "24": 0.542,
+      "35": 0.8,
+      "48": 0.813,
+      "63": 0.81,
+      "80": 0.863,
+      "108": 0.926
+    }
+  },
+  "guo-ziyi-palace": {
+    "src": "a485eb9bdc5ce4df60ac694ed0809734fde283fa539def708570521abacca15f",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "guo-ziyi-palace.dbb3e6c3.webp",
+    "thumb": "guo-ziyi-palace.t.2e882c8a.webp",
+    "srcW": 1552,
+    "srcH": 1164,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.029,
+      "48": 0.063,
+      "63": 0.063,
+      "80": 0.087,
+      "108": 0.093
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.917,
+      "20": 0.65,
+      "24": 0.667,
+      "35": 0.714,
+      "48": 0.813,
+      "63": 0.81,
+      "80": 0.863,
+      "108": 0.907
+    }
   }
 }

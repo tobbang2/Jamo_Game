@@ -14,7 +14,9 @@ test('6조각을 끝까지 맞추면 완성 화면이 나오고 기록이 남는
   const prefix = await prefixOf(page);
   await expect.poll(async () => {
     const save = await readKv(page, `${prefix}play`, 'save') as { pictures?: Record<string, { jigsaw?: { done: number; best: number } }> } | undefined;
-    return save?.pictures?.['hedgehog-garden']?.jigsaw;
+    // 첫 테마의 첫 그림을 했다(그림 목록이 바뀌어도 시험이 깨지지 않게 id는 묻지 않는다)
+    const done = Object.values(save?.pictures ?? {}).map(p => p.jigsaw).filter(j => j && j.done > 0);
+    return done.length === 1 ? done[0] : undefined;
   }).toMatchObject({ done: 1, best: 6 });
 });
 
