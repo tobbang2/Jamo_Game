@@ -1,5 +1,5 @@
 {
-  "version": "92b1e9aa98",
+  "version": "d21c9933ec",
   "themes": [
     {
       "id": "masterpieces",
@@ -31,6 +31,20 @@
           "jigsaw": {
             "maxPieces": 48
           }
+        },
+        {
+          "id": "hedgehog-garden",
+          "source": "builtin",
+          "name": "고슴도치",
+          "say": "정원에 물 주는 고슴도치",
+          "credit": "Gemini 생성(2026-12-01), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+          "art": "art/hedgehog-garden.558414ea.webp",
+          "thumb": "art/hedgehog-garden.t.586f43fa.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 80
+          }
         }
       ]
     },
@@ -52,6 +66,14 @@
     {
       "path": "art/bunny-garden.t.92c2ed80.webp",
       "bytes": 32706
+    },
+    {
+      "path": "art/hedgehog-garden.558414ea.webp",
+      "bytes": 395988
+    },
+    {
+      "path": "art/hedgehog-garden.t.586f43fa.webp",
+      "bytes": 38000
     }
   ]
 }

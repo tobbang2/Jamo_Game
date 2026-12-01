@@ -15,6 +15,17 @@
       "jigsaw": {
         "maxPieces": 48
       }
+    },
+    {
+      "id": "hedgehog-garden",
+      "name": "고슴도치",
+      "say": "정원에 물 주는 고슴도치",
+      "file": "hedgehog-garden.jpg",
+      "credit": "Gemini 생성(2026-12-01), 반짝이 로고는 scripts/gemini-unmark.py로 뺌",
+      "addedAt": "2026-12-01",
+      "jigsaw": {
+        "maxPieces": 80
+      }
     }
   ],
   "season": null
