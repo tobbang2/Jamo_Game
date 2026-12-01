@@ -1,5 +1,6 @@
 // 3차 찾기 놀이: 놀이 고르기 → 숨은 그림 찾기(엉뚱한 곳·다 찾기·기록)
 import { expect, test } from '@playwright/test';
+import { prefixOf, readKv } from './helpers';
 
 test('재료가 있는 그림은 놀이 고르기가 뜨고, 숨은 그림을 다 찾으면 끝나고 기록이 남는다', async ({ page }) => {
   await page.goto('/');
@@ -32,12 +33,12 @@ test('재료가 있는 그림은 놀이 고르기가 뜨고, 숨은 그림을 �
     await expect(page.locator('.fd-target').nth(i)).toHaveClass(/got/);
   }
   await expect(page.locator('.fd-done-actions')).toBeVisible();
-  await expect.poll(async () => page.evaluate(async (id) => {
-    const db = await new Promise<IDBDatabase>((res, rej) => { const r = indexedDB.open('jamo-dev-play'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-    const v = await new Promise<{ pictures?: Record<string, { seek?: { done: number } }> } | undefined>(res => { const q = db.transaction('kv').objectStore('kv').get('save'); q.onsuccess = () => res(q.result); });
-    db.close();
-    return v?.pictures?.[id]?.seek?.done ?? 0;
-  }, pic.id), { timeout: 5000 }).toBe(1);
+  // 기록(갈래마다 저장 이름이 다르다: dev/next/stable)
+  const prefix = await prefixOf(page);
+  await expect.poll(async () => {
+    const save = await readKv(page, `${prefix}play`, 'save') as { pictures?: Record<string, { seek?: { done: number } }> } | undefined;
+    return save?.pictures?.[pic.id]?.seek?.done ?? 0;
+  }, { timeout: 5000 }).toBe(1);
   // 다시 하기 → 새 판(아무것도 안 찾은 상태)
   await page.locator('.fd-act').first().click({ force: true });
   await expect(page.locator('.fd-target.got')).toHaveCount(0);
