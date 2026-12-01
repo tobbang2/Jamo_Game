@@ -1,5 +1,5 @@
 {
-  "version": "484103eb73",
+  "version": "e02ff62707",
   "themes": [
     {
       "id": "masterpieces",
@@ -241,6 +241,34 @@
           "credit": "작가 미상(조선), 「곽분양행락도」(The Banquet of Guo Ziyi, late 19th century) 8폭 병풍 중 오른쪽 부분, 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/852446 · 4:3으로 자름(원본 해상도가 작아 확대)",
           "art": "art/guo-ziyi-palace.dbb3e6c3.webp",
           "thumb": "art/guo-ziyi-palace.t.2e882c8a.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          }
+        },
+        {
+          "id": "chaekgeori-screen",
+          "source": "builtin",
+          "name": "책거리",
+          "say": "책거리 병풍, 책장 그림",
+          "credit": "Yi Taek-gyun (Korean, 1808–after 1883), 「Books and Scholars’ Accoutrements」(late 1800s) 10폭 병풍 중 가운데 책장 부분, 클리블랜드 미술관 소장(2011.37) · CC0 · https://clevelandart.org/art/2011.37 · 4:3으로 자름",
+          "art": "art/chaekgeori-screen.9859ed22.webp",
+          "thumb": "art/chaekgeori-screen.t.bd3648f3.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          }
+        },
+        {
+          "id": "monkeys-landscape",
+          "source": "builtin",
+          "name": "원숭이들",
+          "say": "원숭이들이 노는 그림",
+          "credit": "작가 미상, 「Gibbons in a Landscape」(early 1900s) 병풍 중 가운데 부분, 클리블랜드 미술관 소장(1996.256) · CC0 · https://clevelandart.org/art/1996.256 · 4:3으로 자름",
+          "art": "art/monkeys-landscape.07cdd4e1.webp",
+          "thumb": "art/monkeys-landscape.t.2c4ba3ff.webp",
           "w": 2048,
           "h": 1536,
           "jigsaw": {
@@ -580,6 +608,22 @@
     {
       "path": "art/guo-ziyi-palace.t.2e882c8a.webp",
       "bytes": 34862
+    },
+    {
+      "path": "art/chaekgeori-screen.9859ed22.webp",
+      "bytes": 317602
+    },
+    {
+      "path": "art/chaekgeori-screen.t.bd3648f3.webp",
+      "bytes": 20160
+    },
+    {
+      "path": "art/monkeys-landscape.07cdd4e1.webp",
+      "bytes": 308164
+    },
+    {
+      "path": "art/monkeys-landscape.t.2c4ba3ff.webp",
+      "bytes": 20966
     },
     {
       "path": "art/hedgehog-garden.558414ea.webp",
