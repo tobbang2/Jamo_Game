@@ -1,7 +1,7 @@
 // 앱이 말하는 모든 문장. 화면 코드는 문장을 직접 쓰지 않고 여기서 가져온다(녹음 목록의 원천).
 // 대사 원칙(한글게임에서): 짧고 따뜻하게, 한 번에 한 가지. 안내는 첫 판에만, 칭찬 문장은 자동으로 읽지 않는다.
 // 그림·테마 이름은 content.json에서 온다(allLines가 함께 모은다).
-import type { ContentManifest } from '../content/types';
+import type { ContentManifest } from '../content/types.ts';
 
 export const NAME = '연아';
 export const DOG = '멍이';
@@ -20,13 +20,25 @@ export const L = {
   again: '다시 하기',
   more: '조각 더 많이',
   pictures: '다른 그림',
+  /** 스티커북 화면 제목(누르면 읽어 줌) */
+  stickers: '스티커북',
   /** 가로로 돌려 달라는 말(화면이 세로일 때 한 번) */
   rotate: '아이패드를 옆으로 눕혀 줄래?',
 };
 
-/** 녹음 목록: 고정 대사 + 테마·그림 이름과 말 */
-export function allLines(content?: ContentManifest): string[] {
-  const fixed = Object.values(L).filter((v): v is string => typeof v === 'string');
-  const dyn = content ? content.themes.flatMap(t => [t.name, t.say, ...t.pictures.flatMap(p => [p.name, p.say])]) : [];
-  return [...new Set([...fixed, ...dyn].map(norm))];
+/** 녹음 묶음 종류: 대사(앱 고정 문장) · 이름(테마·그림 이름과 말 — 그림을 더할 때마다 늘어난다) */
+export type Kind = '대사' | '이름';
+export interface Line { kind: Kind; text: string }
+
+/** 녹음 목록(종류 포함): 고정 대사 + 테마·그림 이름과 말. 같은 문장은 한 번만(먼저 나온 종류) */
+export function allLineItems(content?: ContentManifest): Line[] {
+  const out: Line[] = [];
+  const seen = new Set<string>();
+  const add = (kind: Kind, t: string) => { const n = norm(t); if (n && !seen.has(n)) { seen.add(n); out.push({ kind, text: n }); } };
+  for (const v of Object.values(L)) if (typeof v === 'string') add('대사', v);
+  if (content) for (const t of content.themes) { add('이름', t.name); add('이름', t.say); for (const p of t.pictures) { add('이름', p.name); add('이름', p.say); } }
+  return out;
 }
+
+/** 녹음 목록(문장만) */
+export const allLines = (content?: ContentManifest): string[] => allLineItems(content).map(l => l.text);

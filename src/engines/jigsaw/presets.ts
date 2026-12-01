@@ -1,4 +1,6 @@
 // 직소 규칙 묶음(00-plan 7.2)과 성장 단계 프리셋(7.7). 새 기능은 엔진이 지원하고 여기서 켠다.
+import type { AdaptiveOpts } from '../adaptive';
+import { maxStepFor } from './grid';
 export type CutStyle = 'square' | 'soft' | 'classic' | 'irregular';
 
 export interface JigsawRules {
@@ -56,3 +58,18 @@ export function rulesFor(pieces: number): JigsawRules {
   const lower = [...STAGES].reverse().find(s => Math.min(...s.pieces) <= pieces);
   return (lower ?? STAGES[0]).rules;
 }
+
+/* ---------- 자동 조절(2차) ---------- */
+
+/**
+ * 직소 "순조로움" 기준(00-plan 7.7): 오답 ≤ 조각 수 × 0.1, 힌트 ≤ ①, 시간 ≤ 20초 + 조각당 8초.
+ * 3판 연속 순조로우면 추천 조각 수를 한 칸 올리고, 최근 3판 중 2판을 어려워하면 내린다(adaptive.ts RULES).
+ * 아이가 추천보다 쉬운 조각 수를 고른 판은 그 단계 기록이라 추천을 움직이지 않는다.
+ */
+export const JIGSAW_SMOOTH = { baseMs: 20_000, perPieceMs: 8_000, wrongRate: 0.1 };
+
+export const jigsawAdaptive = (): AdaptiveOpts => ({
+  maxStep: maxStepFor(Infinity),
+  smoothTime: r => JIGSAW_SMOOTH.baseMs + JIGSAW_SMOOTH.perPieceMs * r.size,
+  smoothWrong: r => Math.floor(r.size * JIGSAW_SMOOTH.wrongRate),
+});

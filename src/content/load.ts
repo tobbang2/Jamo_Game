@@ -29,4 +29,11 @@ export async function loadContent(): Promise<Content> {
 
 /** 그림이 있는 테마만(빈 테마는 홈에 보이지 않는다) */
 export const playableThemes = (c: Content) => c.themes.filter(t => t.pictures.length > 0);
-export const themeIcon = (c: Content, t: Theme) => c.byId.get(t.icon) ?? t.pictures[0];
+export const themeIcon = (t: Theme) => t.pictures.find(p => p.id === t.icon) ?? t.pictures[0];
+
+/** 보호자가 숨긴 그림을 뺀 콘텐츠(아이 화면용). 기록·byId는 그대로 두어 스티커북·보호자 화면이 이름을 찾을 수 있게 한다 */
+export function withoutHidden(c: Content, hidden: readonly string[]): Content {
+  if (!hidden.length) return c;
+  const h = new Set(hidden);
+  return { ...c, themes: c.themes.map(t => ({ ...t, pictures: t.pictures.filter(p => !h.has(p.id)) })) };
+}

@@ -27,3 +27,12 @@
 | `src/storage/store.ts` | 같은 경로(구조만) | **읽기 오류 = 저장 잠금, 모르는 schema = 원본 보관**(00-plan 10.1), 저장 통로를 밖에서 받아 시험 가능 | **예** — 한글게임도 같은 위험 |
 | `.github/workflows/deploy.yml` | 같은 경로 | 두 갈래(stable/next), lint·브라우저 시험 추가 | lint·브라우저 시험은 선택 |
 | `tsconfig*.json` | 같은 경로 | `strict: true`(한글게임은 꺼져 있음) | 선택 |
+
+### 2차에서 더 가져온 것(한글게임 `64e0d9f`, 2026-12-01)
+| 이 저장소 | 원본 | 바꾼 점 | 한글게임에 되돌릴 것 |
+|---|---|---|---|
+| `tools/voice-helper.template.html` | 같은 경로 | 앱 이름, 묶음 종류(대사·이름), 저장 이름 `jamo-` 접두어(IndexedDB `jamo-voice-eleven`, localStorage `jamo-eleven-voice`), 압축 이름 `jamo-audio-eleven-*.zip` | |
+| `scripts/build-voice-helper.ts` | 같은 경로 | 문장 목록 = lines.ts 대사 + content.json 이름, 시험 녹음은 종류마다 고르게 20개 | |
+| `scripts/import_audio.py` | 같은 경로 | 압축 이름만 | |
+| `scripts/pack-audio.ts` | 같은 경로 | 묶음 2개(guide·names), content.json에서 종류를 읽음 | |
+| `src/audio/direction.ts` | 같은 경로(설정만) | ELEVEN 설정 그대로, 태그는 인사에만 [playfully] | |

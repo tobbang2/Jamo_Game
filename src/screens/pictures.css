@@ -15,6 +15,9 @@
 .pic-grid.n4 { grid-template-columns: repeat(2, minmax(0, clamp(260px, 32vw, 420px))); }
 .pic-card { position: relative; padding: 10px; border-radius: 30px; background: var(--paper); }
 .pic-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; border: 4px solid var(--ink); }
+.pic-resume { position: absolute; left: -14px; top: -16px; width: 76px; height: 76px; border-radius: 50%; border: 4px solid var(--ink);
+  background: conic-gradient(var(--mint, #8fd6b4) var(--p), var(--paper) 0); display: grid; place-items: center; rotate: -8deg; }
+.pic-resume svg { width: 44px; height: 44px; }
 .pic-badge { position: absolute; right: -10px; top: -14px; padding: 6px 8px 4px; border-radius: 14px; background: var(--sun); border: 4px solid var(--ink); rotate: 8deg; line-height: 0; }
 
 /* 조각 수 고르기: 같은 그림에 격자를 그려 셋을 나란히 */

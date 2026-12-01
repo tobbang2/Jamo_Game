@@ -11,6 +11,7 @@ import { gridFor } from '../../engines/jigsaw/grid';
 import { cutPuzzle, knobExtent, puzzleSeed, type Puzzle } from '../../engines/jigsaw/cut';
 import { createBoard, dropOnBoard, hintGroup, homeOf, isComplete, pick, placedCount, returnToTray, rotate, visibleTray, type BoardState, type Group } from '../../engines/jigsaw/board';
 import type { JigsawRules } from '../../engines/jigsaw/presets';
+import type { JigsawSnapshot } from '../../engines/jigsaw/resume';
 import { drawBoard, drawFull, hit, release, renderPieces, shadowOf, type Rendered } from './render';
 import { inside, layout, type Layout } from './layout';
 
@@ -23,6 +24,8 @@ export interface JigsawEvents {
   /** 첫 조각이 들어갔을 때 등 마스코트 반응 */
   onCheer(kind: 'first'): void;
   onComplete(r: JigsawResult): void;
+  /** 판 위에 놓을 때마다(이어서 하기 저장용). 다 맞추면 부르지 않는다 */
+  onProgress?(s: JigsawSnapshot): void;
 }
 
 export interface JigsawEls { stage: HTMLElement; layer: HTMLElement; board: HTMLCanvasElement; glow: HTMLElement }
@@ -59,10 +62,13 @@ export class JigsawController {
   private readonly rules: JigsawRules;
   private readonly side: 'right' | 'left';
   private readonly ev: JigsawEvents;
+  private readonly resume: JigsawSnapshot | null;
 
-  constructor(el: JigsawEls, pic: Picture, pieces: number, rules: JigsawRules, side: 'right' | 'left', ev: JigsawEvents) {
+  constructor(el: JigsawEls, pic: Picture, pieces: number, rules: JigsawRules, side: 'right' | 'left', ev: JigsawEvents, resume: JigsawSnapshot | null = null) {
     this.el = el; this.pic = pic; this.pieces = pieces; this.rules = rules; this.side = side; this.ev = ev;
     this.seed = puzzleSeed(pic.id, pieces, rules.cutStyle);
+    // 이어서 하기: 같은 그림·조각 수·자르기 모양일 때만(App이 validSnapshot으로 확인해서 넘긴다)
+    this.resume = resume && resume.picId === pic.id && resume.pieces === pieces && resume.cutStyle === rules.cutStyle ? resume : null;
   }
 
   /* ---------- 준비 ---------- */
@@ -71,6 +77,7 @@ export class JigsawController {
     await this.build(false);
     if (this.disposed) return;
     this.t0 = this.idleAt = performance.now();
+    if (this.resume) { this.t0 -= this.resume.elapsedMs; this.eyes = this.resume.eyes; this.hintLevel = this.resume.hintLevel; }
     if (this.rules.hintAfterSec) this.hintTimer = setInterval(() => this.hintTick(), 1000);
     window.addEventListener('resize', this.onResize);
   }
@@ -98,7 +105,7 @@ export class JigsawController {
     this.img ??= await loadBitmap(this.pic.art);
     if (this.disposed) return;
     this.pz ??= cutPuzzle(grid.cols, grid.rows, this.rules.cutStyle, this.seed);
-    if (!keepBoard || !this.board) this.board = createBoard(this.pz, this.rules, this.seed);
+    if (!keepBoard || !this.board) this.board = this.resume ? structuredClone(this.resume.board) : createBoard(this.pz, this.rules, this.seed);
     const shown = this.rules.trayShow === 'all' ? this.pieces : Math.min(this.rules.trayShow, this.pieces);
     const { stage } = this.el;
     this.lay = layout(stage.clientWidth, stage.clientHeight, this.side, grid.cols, grid.rows, knobExtent(this.rules.cutStyle), shown);
@@ -323,6 +330,7 @@ export class JigsawController {
     }
     const r = dropOnBoard(b, d.gid, (a.x - L.board.x) / L.board.w, (a.y - L.board.y) / L.board.h, this.rules);
     this.board = r.state;
+    if (!isComplete(r.state)) { const snap = this.snapshot(); if (snap) this.ev.onProgress?.(snap); }
     if (r.outcome === 'placed') {
       Sfx.snap();
       this.positionAll(true);
@@ -352,6 +360,18 @@ export class JigsawController {
       if (this.img && this.lay) drawFull(this.el.board, this.img, this.lay.board.w, this.lay.board.h);
       this.ev.onComplete(r);
     }, 260);
+  }
+
+  /** 이어서 하기용 지금 판. 아직 하나도 안 놓았거나 다 맞췄으면 null */
+  snapshot(): JigsawSnapshot | null {
+    const b = this.board;
+    if (!b || this.done) return null;
+    const n = placedCount(b);
+    if (n === 0 || isComplete(b)) return null;
+    return {
+      v: 1, picId: this.pic.id, pieces: this.pieces, cutStyle: this.rules.cutStyle, board: structuredClone(b),
+      elapsedMs: Math.round(performance.now() - this.t0), eyes: this.eyes, hintLevel: this.hintLevel, at: Date.now(),
+    };
   }
 
   /* ---------- 시험 도우미(앱 동작과 무관) ---------- */

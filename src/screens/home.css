@@ -20,3 +20,8 @@
 .home-pets { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 6px); right: calc(env(safe-area-inset-right) + 18px); display: flex; align-items: flex-end; pointer-events: none; }
 .home-dog { width: clamp(110px, 13vw, 170px); }
 .home-cat { width: clamp(96px, 11vw, 148px); margin-left: -12px; }
+
+/* 스티커북 단추: 홈 위 막대 오른쪽(보호자 단추는 왼쪽) */
+.home-bar { display: flex; align-items: flex-start; justify-content: space-between; right: calc(env(safe-area-inset-right) + 18px); }
+.sticker-btn { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 28px; background: var(--sun); }
+.sticker-btn svg { width: 62px; height: 62px; }

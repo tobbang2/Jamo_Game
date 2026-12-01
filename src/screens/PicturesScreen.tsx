@@ -1,6 +1,7 @@
 // 그림 고르기 + 조각 수 고르기(00-plan 7.7).
 // - 그림을 누르면 이름을 읽어 준다.
 // - 그림이 6장을 넘으면 6장씩 쪽으로 나누고 양옆 큰 화살표로 넘긴다(끌어 올리기는 누르는 순간 고르는 tapProps와 부딪혀서 쓰지 않음).
+// - 하다 만 판이 있는 그림은 왼쪽 위에 조각 고리(맞춘 만큼 채워짐)를 달고, 누르면 고르기 없이 그 판을 잇는다(2차 이어서 하기).
 // - 보호자 설정 '아이가 고르기'면 선택지 3개(한 칸 쉬운 것 · 추천 · 한 칸 어려운 것)를 그림 위 격자로 보여 준다. '자동'이면 바로 시작.
 import { useState } from 'react';
 import { Voice } from '../audio/voice';
@@ -11,13 +12,15 @@ import type { Picture, Theme } from '../content/types';
 import type { SaveData } from '../storage/store';
 import { choicesAround, gridFor } from '../engines/jigsaw/grid';
 import { MiniGrid } from '../ui/MiniGrid';
+import { placedCount } from '../engines/jigsaw/board';
+import type { JigsawSnapshot } from '../engines/jigsaw/resume';
 import './pictures.css';
 
 /** 한 쪽에 보이는 그림 수(3×2, iPad 가로에서 끌어 올리지 않고 다 보이는 크기) */
 export const PAGE_SIZE = 6;
 
-export function PicturesScreen({ theme, data, step, onPlay, onHome }:
-  { theme: Theme; data: SaveData; step: number; onPlay: (pic: Picture, pieces: number) => void; onHome: () => void }) {
+export function PicturesScreen({ theme, data, step, resumes, onPlay, onHome }:
+  { theme: Theme; data: SaveData; step: number; resumes: Record<string, JigsawSnapshot>; onPlay: (pic: Picture, pieces: number, resume?: JigsawSnapshot | null) => void; onHome: () => void }) {
   const [choosing, setChoosing] = useState<Picture | null>(null);
   const [page, setPage] = useState(0);
   const pages = Math.max(1, Math.ceil(theme.pictures.length / PAGE_SIZE));
@@ -25,6 +28,8 @@ export function PicturesScreen({ theme, data, step, onPlay, onHome }:
   const turn = (d: number) => { Sfx.pop(); setPage(p => (p + d + pages) % pages); };
   const tapPicture = (pic: Picture) => {
     void Voice.say(pic.name);
+    const r = resumes[pic.id];
+    if (r) { Sfx.pop(); onPlay(pic, r.pieces, r); return; }
     const { recommended } = choicesAround(step, pic.jigsaw.maxPieces);
     if (data.settings.pieceChoice === 'auto') onPlay(pic, recommended);
     else { Sfx.pop(); setChoosing(pic); }
@@ -46,10 +51,12 @@ export function PicturesScreen({ theme, data, step, onPlay, onHome }:
       <div className={`pic-grid n${Math.min(theme.pictures.length, PAGE_SIZE)}`} key={page}>
         {shown.map(pic => {
           const best = data.pictures[pic.id]?.jigsaw?.best;
+          const r = resumes[pic.id];
           return (
             <button key={pic.id} type="button" className="toy pic-card" aria-label={pic.name} {...tapProps(() => tapPicture(pic))}>
               <img src={artUrl(pic.thumb)} alt="" draggable={false} />
               {best ? <span className="pic-badge" aria-label={`${best}조각 완성`}><MiniGrid pieces={best} size={40} /></span> : null}
+              {r && <span className="pic-resume" style={{ '--p': `${Math.round((placedCount(r.board) / r.pieces) * 100)}%` } as React.CSSProperties} aria-label="하던 퍼즐 이어서"><PieceIcon /></span>}
             </button>
           );
         })}
@@ -59,6 +66,15 @@ export function PicturesScreen({ theme, data, step, onPlay, onHome }:
       {pages > 1 && <div className="pic-dots" aria-hidden="true">{[...Array(pages)].map((_, i) => <span key={i} className={i === page ? 'on' : ''} />)}</div>}
       {choosing && <PieceChooser pic={choosing} step={step} onPick={n => { setChoosing(null); onPlay(choosing, n); }} onClose={() => setChoosing(null)} />}
     </section>
+  );
+}
+
+/** 퍼즐 조각 모양(이어서 하기 표시) */
+function PieceIcon() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M12 16 H20 A5 5 0 1 1 28 16 H36 V24 A5 5 0 1 0 36 32 V38 H12 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="4" strokeLinejoin="round" />
+    </svg>
   );
 }
 

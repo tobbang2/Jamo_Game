@@ -1,9 +1,11 @@
 // 직소 엔진 시험: 격자, 자르기 결정성·맞물림, 놓기 판정, 회전, 조각끼리 붙기, 쟁반 표시
+import { isSmooth, newAdaptive, updateAdaptive, type RoundResult } from '../adaptive';
 import { describe, expect, it } from 'vitest';
 import { GRIDS, choicesAround, gridFor, maxStepFor } from './grid';
 import { cutPuzzle, pieceEdges, piecePath, puzzleSeed, knobExtent, toSvgPath } from './cut';
 import { createBoard, dropOnBoard, homeOf, isComplete, pick, piecePos, placedCount, returnToTray, rotate, visibleTray, hintGroup } from './board';
-import { DEFAULT_RULES, STAGES, rulesFor, type JigsawRules } from './presets';
+import { DEFAULT_RULES, STAGES, jigsawAdaptive, rulesFor, type JigsawRules } from './presets';
+import { progressKey, validSnapshot, type JigsawSnapshot } from './resume';
 
 const rules = (o: Partial<JigsawRules> = {}): JigsawRules => ({ ...DEFAULT_RULES, ...o });
 const make = (pieces = 12, r: JigsawRules = rules(), id = 'bunny') => {
@@ -210,5 +212,67 @@ describe('쟁반', () => {
   });
   it('같은 씨앗이면 쟁반 순서도 같다(이어서 하기 전제)', () => {
     expect(make().s.tray).toEqual(make().s.tray);
+  });
+});
+
+describe('직소 자동 조절', () => {
+  const round = (size: number, step: number, over: Partial<RoundResult> = {}): RoundResult =>
+    ({ mode: 'jigsaw', items: ['a'], size, step, timeMs: 30_000, wrongDrops: 0, hintLevel: 0, listens: 0, firstPickCorrect: true, at: Date.now(), ...over });
+
+  it('추천 단계에서 3판 순조로우면 한 칸 올린다', () => {
+    let s = newAdaptive(1);
+    for (let i = 0; i < 3; i++) s = updateAdaptive(s, round(12, 1), jigsawAdaptive());
+    expect(s.step).toBe(2);
+  });
+
+  it('아이 나이 상한(35조각) 위로는 올리지 않는다', () => {
+    let s = newAdaptive(4);
+    for (let i = 0; i < 5; i++) s = updateAdaptive(s, round(35, 4, { timeMs: 60_000 }), jigsawAdaptive());
+    expect(s.step).toBe(4);
+  });
+
+  it('조각 수만큼 시간·오답을 봐준다: 12조각 1분 50초·오답 1이면 순조로움, 2분 지나면 아님', () => {
+    const o = jigsawAdaptive();
+    expect(isSmooth(round(12, 1, { timeMs: 110_000, wrongDrops: 1 }), o)).toBe(true);
+    expect(isSmooth(round(12, 1, { timeMs: 125_000 }), o)).toBe(false);
+  });
+
+  it('쉬운 조각 수를 고른 판은 추천을 움직이지 않는다', () => {
+    let s = newAdaptive(2);
+    for (let i = 0; i < 4; i++) s = updateAdaptive(s, round(6, 0), jigsawAdaptive());
+    expect(s.step).toBe(2);
+  });
+});
+
+describe('이어서 하기', () => {
+  const pz = cutPuzzle(4, 3, 'classic', 7);
+  const fresh = createBoard(pz, DEFAULT_RULES, 7);
+  const oneIn = dropOnBoard(fresh, 0, homeOf(fresh, 0).x, homeOf(fresh, 0).y, DEFAULT_RULES).state;
+  const snap = (over: Partial<JigsawSnapshot> = {}): JigsawSnapshot =>
+    ({ v: 1, picId: 'p', pieces: 12, cutStyle: 'classic', board: oneIn, elapsedMs: 5000, eyes: 0, hintLevel: 0, at: 1, ...over });
+  const ok = () => true;
+
+  it('JSON으로 저장했다 읽어도 같은 판으로 되살아난다', () => {
+    const back = validSnapshot(JSON.parse(JSON.stringify(snap())), 'p', 'classic', ok);
+    expect(back).not.toBeNull();
+    expect(placedCount(back!.board)).toBe(1);
+    expect(progressKey('p')).toBe('jigsaw:p');
+  });
+
+  it('그림·자르기 모양·허락된 조각 수가 다르면 버린다', () => {
+    expect(validSnapshot(snap(), 'q', 'classic', ok)).toBeNull();
+    expect(validSnapshot(snap(), 'p', 'soft', ok)).toBeNull();
+    expect(validSnapshot(snap(), 'p', 'classic', n => n <= 6)).toBeNull();
+  });
+
+  it('조각이 빠지거나 겹친 판, 하나도 안 놓은 판, 다 맞춘 판은 버린다', () => {
+    const broken = { ...oneIn, groups: oneIn.groups.map((g, i) => (i === 1 ? { ...g, pieces: [0] } : g)) };
+    expect(validSnapshot(snap({ board: broken }), 'p', 'classic', ok)).toBeNull();
+    expect(validSnapshot(snap({ board: fresh }), 'p', 'classic', ok)).toBeNull();
+    let all = fresh;
+    for (const g of fresh.groups) { const h = homeOf(all, g.pieces[0]); all = dropOnBoard(all, g.id, h.x, h.y, DEFAULT_RULES).state; }
+    expect(isComplete(all)).toBe(true);
+    expect(validSnapshot(snap({ board: all }), 'p', 'classic', ok)).toBeNull();
+    expect(validSnapshot('garbage', 'p', 'classic', ok)).toBeNull();
   });
 });

@@ -50,6 +50,21 @@ describe('불러오기', () => {
     expect(d?.modes.jigsaw.step).toBe(defaultData().modes.jigsaw.step);
     expect(d?.pictures).toEqual({});
   });
+
+  it('schema 1 → 2: 기록은 그대로, 숨긴 그림 목록이 생긴다', () => {
+    const v1 = { schema: 1, settings: { voice: true }, modes: { jigsaw: { step: 3, sinceChange: 1, history: [], changes: [] } }, pictures: { a: { jigsaw: { done: 2, best: 12, lastAt: 5 } } }, usage: { '2026-12-01': 60000 } };
+    const d = migrate(v1)!;
+    expect(d.schema).toBe(2);
+    expect(d.settings.hiddenPictures).toEqual([]);
+    expect(d.modes.jigsaw.step).toBe(3);
+    expect(d.pictures.a.jigsaw?.done).toBe(2);
+    expect(d.usage['2026-12-01']).toBe(60000);
+  });
+
+  it('숨긴 그림 목록이 깨져 있으면 문자열만 남긴다', () => {
+    expect(migrate({ schema: 2, settings: { hiddenPictures: 'x' } })!.settings.hiddenPictures).toEqual([]);
+    expect(migrate({ schema: 2, settings: { hiddenPictures: ['a', 3, null, 'b'] } })!.settings.hiddenPictures).toEqual(['a', 'b']);
+  });
 });
 
 describe('저장 잠금', () => {

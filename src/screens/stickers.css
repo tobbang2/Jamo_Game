@@ -1,0 +1,10 @@
+/* 스티커북: 6열 × 4줄(24장)이 1366×1024 가로 화면에 끌어 올리지 않고 다 보이는 크기 */
+.stickers { display: flex; flex-direction: column; }
+.st-count { margin-left: auto; width: clamp(160px, 18vw, 260px); height: 30px; border-radius: 16px; border: 4px solid var(--ink); background: var(--paper); overflow: hidden; }
+.st-count-fill { display: block; height: 100%; background: var(--sun); transition: width .4s; }
+.st-grid { display: grid; grid-template-columns: repeat(6, clamp(100px, 11vw, 150px)); gap: clamp(10px, 1.4vw, 18px); align-content: center; animation: fade-in .2s; }
+.st-item { position: relative; padding: 6px; border: 0; border-radius: 16px; background: transparent; rotate: var(--tilt); }
+.st-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; filter: grayscale(1); opacity: .45; }
+.st-item.got { background: var(--paper); box-shadow: 0 5px 0 var(--ink); border: 4px solid var(--ink); }
+.st-item.got img { filter: none; opacity: 1; }
+.st-best { position: absolute; right: -8px; bottom: -10px; padding: 4px 5px 2px; border-radius: 10px; background: var(--sun); border: 3px solid var(--ink); line-height: 0; }

@@ -70,3 +70,13 @@ a.p-btn { display: inline-flex; align-items: center; color: var(--ink); text-dec
 .p-chips span { background: #E6F7F4; border-radius: 999px; padding: 4px 10px; font-size: 14px; }
 .p-chips b { margin-left: 6px; color: #1F7A6E; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .p-minis, .p-tiles { grid-template-columns: 1fr; } }
+
+/* 그림 숨기기 */
+.p-hide h4 { margin: 10px 0 6px; }
+.p-hide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.p-hide-item { position: relative; display: grid; gap: 4px; justify-items: center; font-size: 14px; text-align: center; cursor: pointer; }
+.p-hide-item input { position: absolute; left: 6px; top: 6px; z-index: 1; width: 24px; height: 24px; margin: 0; }
+.p-hide-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 2px solid var(--ink); pointer-events: none; }
+.p-hide-item.off img { filter: grayscale(1); opacity: .4; }
+.p-confirm { margin-top: 8px; padding: 10px 12px; border: 2px dashed var(--ink); border-radius: 12px; }
+.p-confirm p { margin: 4px 0; }

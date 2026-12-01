@@ -59,6 +59,13 @@ export const kvSet = async (k: string, v: unknown) => { await run('kv', 'readwri
 export const kvKeys = () => run('kv', 'readonly', s => s.getAllKeys() as IDBRequest<IDBValidKey[]>);
 export const progGet = <T>(k: string) => run('progress', 'readonly', s => s.get(k) as IDBRequest<T | undefined>);
 export const progSet = async (k: string, v: unknown) => { await run('progress', 'readwrite', s => s.put(v, k)); };
+/** 이어서 하기 저장 전부: [키, 값] */
+export async function progEntries(): Promise<[string, unknown][]> {
+  const keys = await run('progress', 'readonly', s => s.getAllKeys());
+  const vals = await run('progress', 'readonly', s => s.getAll());
+  return keys.map((k, i) => [String(k), vals[i]]);
+}
+export const progClear = async () => { await run('progress', 'readwrite', s => s.clear()); };
 export const progDel = async (k: string) => { await run('progress', 'readwrite', s => s.delete(k)); };
 
 /** 브라우저가 공간이 부족할 때 지우지 않도록 요청(홈 화면 앱에서 효과적) */

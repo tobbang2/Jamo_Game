@@ -11,6 +11,7 @@ import { runConfetti } from '../../ui/confetti';
 import { artUrl } from '../../content/art';
 import type { Picture } from '../../content/types';
 import type { JigsawRules } from '../../engines/jigsaw/presets';
+import type { JigsawSnapshot } from '../../engines/jigsaw/resume';
 import { JigsawController, type JigsawResult } from './controller';
 import type { Layout } from './layout';
 import './jigsaw.css';
@@ -22,6 +23,10 @@ interface Props {
   /** 완성 화면의 "조각 더 많이"(없으면 버튼 없음) */
   morePieces: number | null;
   onFinish: (r: JigsawResult) => void;
+  /** 이어서 하기: 되살릴 판(없으면 새 판) */
+  resume?: JigsawSnapshot | null;
+  /** 판 위에 놓을 때마다·화면을 떠날 때 지금 판(하나도 안 놓았으면 null = 지움) */
+  onProgress?: (s: JigsawSnapshot | null) => void;
   onHome: () => void; onPictures: () => void; onPlay: (pieces: number) => void;
 }
 
@@ -33,6 +38,8 @@ export function JigsawScreen(p: Props) {
   const confettiRef = useRef<HTMLCanvasElement>(null);
   const ctrl = useRef<JigsawController | null>(null);
   const finishRef = useRef(p.onFinish);
+  const progressRef = useRef(p.onProgress);
+  const resumeRef = useRef(p.resume ?? null);
   const voice = useScopedVoice();
   const dog = useDogMood();
   const [phase, setPhase] = useState<'loading' | 'playing' | 'done' | 'error'>('loading');
@@ -41,7 +48,7 @@ export function JigsawScreen(p: Props) {
   const [peek, setPeek] = useState(false);
   const [showButtons, setShowButtons] = useState(false);
   const [lay, setLay] = useState<Layout | null>(null);
-  useEffect(() => { finishRef.current = p.onFinish; });
+  useEffect(() => { finishRef.current = p.onFinish; progressRef.current = p.onProgress; });
 
   // 화면이 열릴 때 한 번: 조종기를 만들고 시작. 다시 하기·조각 수 바꾸기는 App이 화면을 새로 연다(key)
   const { pic, pieces, rules, traySide, intro } = p;
@@ -58,6 +65,7 @@ export function JigsawScreen(p: Props) {
         onPlaced: setPlaced,
         onDragging: setDragging,
         onCheer: () => flash('happy', 1200),
+        onProgress: snap => progressRef.current?.(snap),
         onComplete: r => {
           setPhase('done');
           Sfx.fanfare();
@@ -65,9 +73,11 @@ export function JigsawScreen(p: Props) {
           if (confetti) stopConfetti = runConfetti(confetti, 2400);
           void voice.say(pic.name, { after: true });
           finishRef.current(r);
+          progressRef.current?.(null);
           timers.push(setTimeout(() => { stopConfetti(); setShowButtons(true); }, 1600));
         },
       },
+      resumeRef.current,
     );
     ctrl.current = c;
     (window as unknown as { __jamo?: unknown }).__jamo = c.debug();
@@ -75,7 +85,13 @@ export function JigsawScreen(p: Props) {
       setPhase(ph => (ph === 'loading' ? 'playing' : ph));
       if (intro) void voice.say(L.jigsawIntro, { after: true });
     }).catch(() => setPhase('error'));
+    // 앱을 뒤로 보내면(홈 버튼·잠금) 지금 판을 저장해 둔다
+    const onHide = () => { if (document.hidden) { const snap = c.snapshot(); if (snap) progressRef.current?.(snap); } };
+    document.addEventListener('visibilitychange', onHide);
     return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      const snap = c.snapshot();
+      if (snap) progressRef.current?.(snap);
       c.dispose();
       stopConfetti();
       timers.forEach(clearTimeout);

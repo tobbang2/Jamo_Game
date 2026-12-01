@@ -6,3 +6,5 @@ node_modules
 /test-results
 /playwright-report
 /generated
+/tools/voice-helper.html
+/tools/voice-helper-missing.html

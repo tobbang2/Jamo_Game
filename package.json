@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsx scripts/pack-audio.ts && tsc -b && vite build",
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
     "test": "vitest run",
     "e2e": "playwright test",
     "images": "tsx scripts/images.ts",
-    "validate": "tsx scripts/validate.ts"
+    "validate": "tsx scripts/validate.ts",
+    "audio:pack": "tsx scripts/pack-audio.ts",
+    "voice-helper": "tsx scripts/build-voice-helper.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

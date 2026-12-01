@@ -21,15 +21,17 @@ export interface Settings {
   diag: boolean;
   /** 놀이 시간 알림(분, 0 = 끔) */
   playReminder: number;
+  /** 보호자가 숨긴 그림 id(아이 화면·스티커북에 안 나옴, 기록은 그대로) — schema 2 */
+  hiddenPictures: string[];
 }
 
 export interface JigsawRecord { done: number; best: number; lastAt: number; bestMs?: number }
 export interface PictureRecord { jigsaw?: JigsawRecord }
 
 export interface SaveData {
-  schema: 1;
+  schema: 2;
   settings: Settings;
-  /** 모드별 난이도 상태(자동 조절은 2차부터 쓰지만 기록은 1차부터 남긴다) */
+  /** 모드별 난이도 상태(2차부터 자동 조절) */
   modes: Record<ModeId, AdaptiveState>;
   /** 그림 id → 모드별 기록. 그림 id는 영구 키(바꾸지 않음) */
   pictures: Record<string, PictureRecord>;
@@ -37,17 +39,18 @@ export interface SaveData {
   usage: Record<string, number>;
 }
 
-export const SCHEMA = 1;
+// schema 1 → 2(2차): settings.hiddenPictures 추가
+export const SCHEMA = 2;
 /** 직소 자동 조절의 시작 단계(조각 수 목록의 칸 번호: 0=6, 1=12, …) */
 export const JIGSAW_START_STEP = 1;
 
 export const defaultSettings = (): Settings => ({
   voice: true, voiceRate: 0.9, sfx: true, useAudioFiles: true,
-  pieceChoice: 'choose', traySide: 'right', diag: false, playReminder: 0,
+  pieceChoice: 'choose', traySide: 'right', diag: false, playReminder: 0, hiddenPictures: [],
 });
 
 export const defaultData = (): SaveData => ({
-  schema: 1,
+  schema: 2,
   settings: defaultSettings(),
   modes: { jigsaw: newAdaptive(JIGSAW_START_STEP) },
   pictures: {},
@@ -60,12 +63,16 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 export function migrate(raw: unknown): SaveData | null {
   if (!isObj(raw) || typeof raw.schema !== 'number') return null;
   if (raw.schema > SCHEMA || raw.schema < 1) return null;
-  // schema 1: 빠진 칸은 기본값으로 채운다(설정 항목이 늘어도 예전 저장이 깨지지 않게)
+  // 빠진 칸은 기본값으로 채운다(설정 항목이 늘어도 예전 저장이 깨지지 않게).
+  // schema 1 → 2: hiddenPictures가 없으므로 기본값([])이 들어간다. 잘못된 값(배열 아님)도 기본값으로.
   const def = defaultData();
   const v = raw as Partial<SaveData>;
+  const settings = { ...def.settings, ...(isObj(v.settings) ? v.settings : {}) } as Settings;
+  if (!Array.isArray(settings.hiddenPictures)) settings.hiddenPictures = [];
+  settings.hiddenPictures = settings.hiddenPictures.filter((x): x is string => typeof x === 'string');
   return {
-    schema: 1,
-    settings: { ...def.settings, ...(isObj(v.settings) ? v.settings : {}) },
+    schema: 2,
+    settings,
     modes: { jigsaw: { ...def.modes.jigsaw, ...(isObj(v.modes) && isObj(v.modes.jigsaw) ? v.modes.jigsaw : {}) } },
     pictures: isObj(v.pictures) ? { ...v.pictures } as SaveData['pictures'] : {},
     usage: isObj(v.usage) ? { ...v.usage } as SaveData['usage'] : {},
