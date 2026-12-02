@@ -19,7 +19,7 @@ export function Dog({ mood = 'idle', talkWithVoice = true, className = '', onTap
   const html = useMemo(() => { const p = `d${++seq}-`; return raw.replace(/id="/g, `id="${p}`).replace(/url\(#/g, `url(#${p}`); }, [raw]);
   const [talking, setTalking] = useState(false);
   // 입은 말하는 쪽만: 냥이 목소리면 냥이, 그 밖(안내·멍이 목소리)은 멍이
-  useEffect(() => (talkWithVoice ? Voice.onSpeaking(on => setTalking(on && (Voice.speaker === 'cat') === (kind === 'cat'))) : undefined), [talkWithVoice, kind]);
+  useEffect(() => (talkWithVoice ? Voice.onSpeaking(on => setTalking(on && (kind === 'cat' ? Voice.speaker === 'cat' : Voice.speaker === 'main' || Voice.speaker === 'dog'))) : undefined), [talkWithVoice, kind]);
 
   const cls = `dog ${kind === 'cat' ? 'is-cat ' : ''}mood-${mood}${talking ? ' talking' : ''} ${className}`;
   return onTap

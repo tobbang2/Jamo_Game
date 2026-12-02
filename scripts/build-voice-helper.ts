@@ -26,7 +26,7 @@ function recorded(slot: Slot): Set<string> {
   return new Set<string>(voiceMeta.engine === 'elevenlabs' && !voiceMeta.mixed ? Object.keys(manifest).map(norm) : (voiceMeta.elevenKeys ?? []).map(norm));
 }
 
-const SLOTS: Slot[] = ['main', 'dog', 'cat'];
+const SLOTS: Slot[] = ['main', 'dog', 'cat', 'story'];
 const report: string[] = [];
 for (const slot of SLOTS) {
   const spec = VOICES[slot];
@@ -39,10 +39,10 @@ for (const slot of SLOTS) {
   if (check) {
     const byKind: Record<string, number> = {};
     for (const l of lines) byKind[l.kind] = (byKind[l.kind] ?? 0) + 1;
-    report.push(`${spec.who}(${spec.voiceName}) 녹음 ${mine.length - lines.length} / ${mine.length}` + (lines.length ? ` · 아직 없는 문장 ${lines.length}개 ${JSON.stringify(byKind)}` : ''));
+    report.push(`${spec.who}(${spec.voiceName || '목소리 직접 고름'}) 녹음 ${mine.length - lines.length} / ${mine.length}` + (lines.length ? ` · 아직 없는 문장 ${lines.length}개 ${JSON.stringify(byKind)}` : ''));
     continue;
   }
-  if (!lines.length) { if (missing && existsSync(file)) rmSync(file); console.log(`${spec.who}(${spec.voiceName}): 빠진 녹음 없음 — 도우미를 만들지 않음`); continue; }
+  if (!lines.length) { if (missing && existsSync(file)) rmSync(file); console.log(`${spec.who}(${spec.voiceName || '목소리 직접 고름'}): 빠진 녹음 없음 — 도우미를 만들지 않음`); continue; }
 
   // 시험 녹음: 묶음(종류)마다 앞에서부터 고르게 20개
   const PROFILES: Kind[] = spec.kinds;
@@ -65,6 +65,6 @@ for (const slot of SLOTS) {
   for (const mark of ['/*LINES*/[]', '/*META*/{}']) if (!tpl.includes(mark)) throw new Error(`템플릿에 ${mark} 자리가 없습니다`);
   writeFileSync(file, tpl.replace('/*LINES*/[]', () => safe(out)).replace('/*META*/{}', () => safe(meta)));
   const chars = out.reduce((a, l) => a + (l.tag ? l.tag.length + 1 : 0) + l.text.length, 0);
-  console.log(`${file}: ${spec.who}(${spec.voiceName}) 문장 ${out.length}개(시험 ${testSet.size}) · 보낼 글자 약 ${chars.toLocaleString('ko-KR')}자 · ${ELEVEN.model} · 빌드 ${build}`);
+  console.log(`${file}: ${spec.who}(${spec.voiceName || '목소리 직접 고름'}) 문장 ${out.length}개(시험 ${testSet.size}) · 보낼 글자 약 ${chars.toLocaleString('ko-KR')}자 · ${ELEVEN.model} · 빌드 ${build}`);
 }
 if (check) console.log(report.join('\n'));

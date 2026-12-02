@@ -76,7 +76,7 @@ export const CAT_TALK = [
 ];
 
 /** 녹음 묶음 종류: 대사(앱 고정 문장) · 이름(테마·그림 이름과 말 — 그림을 더할 때마다 늘어난다) · 멍이·냥이(캐릭터 목소리) */
-export type Kind = '대사' | '이름' | '멍이' | '냥이';
+export type Kind = '대사' | '이름' | '멍이' | '냥이' | '해설';
 export interface Line { kind: Kind; text: string }
 
 /** 녹음 목록(종류 포함): 고정 대사 + 테마·그림 이름과 말. 같은 문장은 한 번만(먼저 나온 종류) */
@@ -87,7 +87,7 @@ export function allLineItems(content?: ContentManifest): Line[] {
   for (const v of Object.values(L)) if (typeof v === 'string') add('대사', v);
   for (const t of DOG_TALK) add('멍이', t);
   for (const t of CAT_TALK) add('냥이', t);
-  if (content) for (const t of content.themes) { add('이름', t.name); add('이름', t.say); for (const p of t.pictures) { add('이름', p.name); add('이름', p.say); for (const s of p.seek ?? []) add('이름', s.say); } }
+  if (content) for (const t of content.themes) { add('이름', t.name); add('이름', t.say); for (const p of t.pictures) { add('이름', p.name); add('이름', p.say); for (const s of p.seek ?? []) add('이름', s.say); if (p.story) add('해설', p.story); } }
   return out;
 }
 

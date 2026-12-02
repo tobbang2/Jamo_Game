@@ -4,11 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { DogStrip } from '../../character/DogStrip';
 import { useDogMood } from '../../character/useDogMood';
 import { Sfx } from '../../audio/sfx';
+import { Voice } from '../../audio/voice';
 import { useScopedVoice } from '../../audio/useScopedVoice';
 import { L } from '../../audio/lines';
 import { MiniGrid } from '../../ui/MiniGrid';
 import { runConfetti } from '../../ui/confetti';
 import { artUrl } from '../../content/art';
+import { StoryPopup } from '../../ui/StoryPopup';
+import { BookIcon, PictureIcon } from '../../ui/icons';
 import type { Picture } from '../../content/types';
 import type { JigsawRules } from '../../engines/jigsaw/presets';
 import type { JigsawSnapshot } from '../../engines/jigsaw/resume';
@@ -46,6 +49,7 @@ export function JigsawScreen(p: Props) {
   const [placed, setPlaced] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [peek, setPeek] = useState(false);
+  const [story, setStory] = useState(false);
   const [showButtons, setShowButtons] = useState(false);
   const [lay, setLay] = useState<Layout | null>(null);
   useEffect(() => { finishRef.current = p.onFinish; progressRef.current = p.onProgress; });
@@ -125,8 +129,14 @@ export function JigsawScreen(p: Props) {
             : <span className="jg-bar-fill" style={{ width: `${(placed / pieces) * 100}%` }} />}
         </div>
         <button type="button" className="toy peek-btn" aria-label="완성 그림 잠깐 보기" onPointerDown={onPeek}>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24 C12 12 36 12 44 24 C36 36 12 36 4 24 Z" fill="#fff" stroke="currentColor" strokeWidth="4.5" strokeLinejoin="round" /><circle cx="24" cy="24" r="7.5" fill="currentColor" /></svg>
+          <PictureIcon />
         </button>
+        {pic.story && (
+          <button type="button" className="toy story-btn" aria-label="그림 이야기 듣기"
+            onClick={() => { setStory(true); void voice.say(pic.story!, { who: 'story' }); }}>
+            <BookIcon />
+          </button>
+        )}
       </header>
       <div className="jg-stage" ref={stageRef}
         onPointerDown={e => { if (ctrl.current?.down(e.nativeEvent)) { e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* 무시 */ } } }}
@@ -160,6 +170,7 @@ export function JigsawScreen(p: Props) {
           </button>
         </div>
       )}
+      {story && <StoryPopup src={artUrl(pic.art)} onClose={() => { Voice.stop(); setStory(false); }} />}
     </section>
   );
 }

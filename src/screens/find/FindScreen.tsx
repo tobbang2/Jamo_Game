@@ -7,8 +7,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Picture, Spot } from '../../content/types';
 import { artUrl } from '../../content/art';
+import { StoryPopup } from '../../ui/StoryPopup';
+import { BookIcon } from '../../ui/icons';
 import { L } from '../../audio/lines';
 import { Sfx } from '../../audio/sfx';
+import { Voice } from '../../audio/voice';
 import { useScopedVoice } from '../../audio/useScopedVoice';
 import { DogStrip } from '../../character/DogStrip';
 import { useDogMood } from '../../character/useDogMood';
@@ -43,6 +46,7 @@ export default function FindScreen(p: Props) {
   const [marks, setMarks] = useState<Mark[]>([]);
   const [hint, setHint] = useState<Spot | null>(null);
   const [lastTap, setLastTap] = useState(() => Date.now());
+  const [story, setStory] = useState(false);
   const confettiRef = useRef<HTMLCanvasElement>(null);
   const finishRef = useRef(p.onFinish);
   useEffect(() => { finishRef.current = p.onFinish; });
@@ -56,7 +60,7 @@ export default function FindScreen(p: Props) {
 
   // 힌트: 마지막 누름 뒤 15초 가만히 있으면 남은 것 하나를 2.5초 반짝
   useEffect(() => {
-    if (done) return;
+    if (done || story) return;   // 이야기를 듣는 동안은 힌트도 쉰다
     const t = setTimeout(() => {
       const h = hintTarget(st);
       if (!h) return;
@@ -66,7 +70,7 @@ export default function FindScreen(p: Props) {
     }, HINT_IDLE_MS);
     const off = setTimeout(() => setHint(null), HINT_IDLE_MS + 2500);
     return () => { clearTimeout(t); clearTimeout(off); };
-  }, [lastTap, done, st]);
+  }, [lastTap, done, st, story]);
 
   // 다 찾으면: 색종이 + 이름 + 기록
   useEffect(() => {
@@ -93,7 +97,7 @@ export default function FindScreen(p: Props) {
       const it = items[res.index];
       const spot = it.spots.reduce((a, b) => (Math.hypot(b[0] - x, b[1] - y) < Math.hypot(a[0] - x, a[1] - y) ? b : a));
       setMarks(m => [...m, { key: `${res.index}`, spot }]);
-      Sfx.ting();
+      Sfx.found();
       dog.flash('happy', 900);
       if (it.say) void voice.say(it.say);
     } else if (res.kind === 'again') {
@@ -125,8 +129,12 @@ export default function FindScreen(p: Props) {
           </svg>
         </button>
         <DogStrip mood={dog.mood} onTap={() => dog.flash('happy')} />
+        {/* 찾을 것: 위 막대 가운데에 크게(2026-12-02 보호자 요청) */}
         {mode === 'seek' ? (
-          <div className="fd-targets">
+          <div className="fd-targets" role="group" aria-label="찾을 것">
+            <span className="fd-glass" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12" fill="#fff" stroke="currentColor" strokeWidth="5" /><path d="M29 29 L41 41" stroke="currentColor" strokeWidth="7" strokeLinecap="round" /></svg>
+            </span>
             {(pic.seek ?? []).map((t, i) => {
               const s = t.spots[0];
               // 그림에서 그 자리를 동그랗게 오려 보여 준다: 배경을 (1/지름)배로 키워 자리 가운데를 맞춤
@@ -147,6 +155,13 @@ export default function FindScreen(p: Props) {
             {items.map((_, i) => <span key={i} className={st.found[i] ? 'on' : ''} />)}
           </div>
         )}
+        <span className="fd-gap" />
+        {pic.story ? (
+          <button type="button" className="toy story-btn" aria-label="그림 이야기 듣기"
+            onClick={() => { setStory(true); setHint(null); void voice.say(pic.story!, { who: 'story' }); }}>
+            <BookIcon />
+          </button>
+        ) : <span className="fd-side" />}
       </header>
       <div className="fd-stage">
         {mode === 'seek' ? (
@@ -178,6 +193,7 @@ export default function FindScreen(p: Props) {
           </button>
         </div>
       )}
+      {story && <StoryPopup src={artUrl(pic.art)} onClose={() => { Voice.stop(); setStory(false); setLastTap(Date.now()); }} />}
     </section>
   );
 }

@@ -43,3 +43,42 @@ test('재료가 있는 그림은 놀이 고르기가 뜨고, 숨은 그림을 �
   await page.locator('.fd-act').first().click({ force: true });
   await expect(page.locator('.fd-target.got')).toHaveCount(0);
 });
+
+test('명화는 위 막대의 펼친 책 단추로 이야기를 듣고, 어디를 눌러도 바로 멈춘다. 찾을 것은 위 가운데', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.start-btn').click({ force: true });
+  const c = await page.evaluate(async () => (await (await fetch('content.json')).json()) as { themes: { id: string; name: string; group: string; pictures: { id: string; story?: string; seek?: unknown[] }[] }[] });
+  const theme = c.themes.find(t => t.group === 'art' && t.pictures.some(p => p.seek?.length && p.story))!;
+  const pi = theme.pictures.findIndex(p => p.seek?.length && p.story);
+  const pic = theme.pictures[pi];
+  await openTheme(page, theme);
+  for (let i = 0; i < Math.floor(pi / 6); i++) await page.locator('.pic-turn.next').click({ force: true });
+  await page.locator('.pic-card').nth(pi % 6).click({ force: true });
+  await page.locator('.mode-choice.m-seek').click({ force: true });
+  await expect(page.locator('.fd-pic')).toBeVisible();
+  // 찾을 것 띠는 화면 가운데(±60px)
+  const tb = (await page.locator('.fd-targets').boundingBox())!;
+  expect(Math.abs(tb.x + tb.width / 2 - 1366 / 2)).toBeLessThan(60);
+  // 이야기
+  await page.locator('.story-btn').click();
+  await expect(page.locator('.story-pop')).toBeVisible();
+  const said = await page.evaluate(() => { const v = (window as unknown as { __voice: { log: { text: string }[]; speaker: string } }).__voice; return { text: v.log.at(-1)?.text, who: v.speaker }; });
+  expect(said).toEqual({ text: pic.story, who: 'story' });
+  // 아무 데나 누르면 닫힌다(그 뒤 그림 터치가 다시 된다)
+  await page.mouse.click(60, 980);
+  await expect(page.locator('.story-pop')).toHaveCount(0);
+});
+
+test('창작 그림에는 이야기 단추가 없다', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.start-btn').click({ force: true });
+  const c = await page.evaluate(async () => (await (await fetch('content.json')).json()) as { themes: { id: string; name: string; group: string; pictures: { id: string; seek?: unknown[] }[] }[] });
+  const theme = c.themes.find(t => t.group === 'creative' && t.pictures.some(p => p.seek?.length))!;
+  const pi = theme.pictures.findIndex(p => p.seek?.length);
+  await openTheme(page, theme);
+  for (let i = 0; i < Math.floor(pi / 6); i++) await page.locator('.pic-turn.next').click({ force: true });
+  await page.locator('.pic-card').nth(pi % 6).click({ force: true });
+  await page.locator('.mode-choice.m-seek').click({ force: true });
+  await expect(page.locator('.fd-pic')).toBeVisible();
+  await expect(page.locator('.story-btn')).toHaveCount(0);
+});

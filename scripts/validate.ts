@@ -31,6 +31,12 @@ for (const t of themes) {
       if (!tg.say?.trim()) err(`숨은 그림 ${i + 1}번 이름 없음: ${where}`);
       if (!tg.spots?.length || tg.spots.some(badSpot)) err(`숨은 그림 자리 잘못됨: ${where} ${tg.say}`);
     }
+    // 명화 이야기: 명화에만, 녹음할 만한 길이(20초 안팎), 숫자는 말로(녹음 엔진이 읽기 나름 — '2년' 같은 오독 방지)
+    if (p.story !== undefined) {
+      if (t.group !== 'art') err(`이야기는 명화에만: ${where}`);
+      if (!p.story.trim() || p.story.length > 180) err(`이야기 길이(1~180자): ${where} (${p.story.length})`);
+      if (/[0-9]/.test(p.story)) err(`이야기의 숫자는 말로 쓰기: ${where}`);
+    }
     if (p.spotDiff) {
       if (!p.spotDiff.file || !existsSync(srcPath(t.id, p.spotDiff.file))) err(`바꾼 그림 원본 없음: ${where} ${p.spotDiff.file}`);
       if (!p.spotDiff.spots?.length || p.spotDiff.spots.some(badSpot)) err(`틀린 그림 자리 잘못됨: ${where}`);

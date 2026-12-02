@@ -49,6 +49,7 @@ export function buildManifest(themes: ThemeSource[], lock: Lock, size: (path: st
       if (!l) throw new Error(`변환 결과 없음: ${p.id} (npm run images)`);
       const pic: Picture = { id: p.id, source: 'builtin', name: p.name, say: p.say, credit: p.credit, art: `art/${l.art}`, thumb: `art/${l.thumb}`, w: ART.w, h: ART.h, jigsaw: { ...p.jigsaw } };
       files.push({ path: `art/${l.art}`, bytes: size(`art/${l.art}`) }, { path: `art/${l.thumb}`, bytes: size(`art/${l.thumb}`) });
+      if (p.story) pic.story = p.story;
       if (p.seek?.length) pic.seek = p.seek.map(t => ({ say: t.say, spots: t.spots.map(s => [...s] as Spot) }));
       if (p.spotDiff?.spots.length) {
         if (!l.diff) throw new Error(`바꾼 그림 변환 결과 없음: ${p.id} (npm run images)`);

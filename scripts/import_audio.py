@@ -39,7 +39,7 @@ lost = sorted(t for t, f in man.items() if f'audio/{f}' not in names)
 if lost:
     sys.exit(f'목록에는 있는데 압축 안에 없는 녹음이 {len(lost)}개 있습니다(파일이 덜 내려받아졌을 수 있음): {lost[:5]}')
 
-slot = meta.get('slot') if meta.get('slot') in ('dog', 'cat') else None
+slot = meta.get('slot') if meta.get('slot') in ('dog', 'cat', 'story') else None
 if slot:
     add = True   # 캐릭터 목소리는 안내 녹음 위에 더한다
 old_man = json.load(open(f'{dst}/manifest.json')) if add and os.path.exists(f'{dst}/manifest.json') else {}

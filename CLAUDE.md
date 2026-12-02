@@ -49,6 +49,11 @@
 - 녹음 도우미는 목소리마다 한 파일(`tools/voice-helper[-dog|-cat][-missing].html`). 멍이·냥이 압축(`jamo-audio-eleven-dog|cat-*.zip`)은 `import_audio.py`가 언제나 더하기로, voice.json `slots.dog|cat`에 따로 적는다. 묶음은 `pack-chars.mp3`.
 - 세 목소리 문장은 서로 겹치면 안 된다(녹음 열쇠가 문장, 단위 시험이 확인).
 
+## 명화 이야기(2026-12-02, `docs/design/05-story.md`)
+- 명화 40점에 `story`(theme.json, 3~4문장, 숫자는 말로 — validate가 확인). 놀이 위 막대의 **펼친 책** 단추 → `src/ui/StoryPopup.tsx`(완성 그림 팝업, **어디를 눌러도 즉시 멈추고 닫힘**). 미리보기 단추 아이콘은 **그림(액자)**(`src/ui/icons.tsx`). 창작 그림엔 이야기 없음.
+- 해설 목소리는 수진과 다른 **보호자가 고르는 목소리**: direction.ts VOICES `story`(이름·id 비움) → 녹음 도우미 `tools/voice-helper-story[-missing].html`이 내 목소리 목록/ID 넣기로 고름. 압축 `jamo-audio-eleven-story-*.zip`은 slots.story, 묶음 `pack-story.mp3`. `Voice.say(..., { who: 'story' })` — 멍이·냥이 입은 가만히.
+- 효과음(2026-12-02): 조각 맞춤 `Sfx.snap` = '철컥'(잡음 딸깍 두 번 + 쿵), 찾기 정답 `Sfx.found` = '또링'(두 음 올라감). 찾기 화면의 찾을 것은 위 막대 **가운데** 띠(돋보기 + 큰 동그라미).
+
 ## 코드 규칙
 - 그림 id는 영구 키: 바꾸거나 지우지 않는다(빼려면 `hidden: true`).
 - 직소 조각 수는 격자에서 나온다: 6(3×2) 12(4×3) 20(5×4) 24(6×4) 35(7×5) 48(8×6) 63(9×7) 80(10×8) 108(12×9).

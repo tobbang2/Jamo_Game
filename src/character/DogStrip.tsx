@@ -79,7 +79,8 @@ export function DogStrip({ mood, onTap, label = '강아지 친구 멍이', pause
   const [talking, setTalking] = useState(false);
   const [catTalking, setCatTalking] = useState(false);
   const cat = useDogMood();
-  useEffect(() => Voice.onSpeaking(on => { setTalking(on); setCatTalking(on && Voice.speaker === 'cat'); }), []);
+  // 해설은 다른 사람 목소리: 멍이·냥이는 가만히
+  useEffect(() => Voice.onSpeaking(on => { const who = Voice.speaker; setTalking(on && who !== 'story'); setCatTalking(on && who === 'cat'); }), []);
   const attention = talking || mood !== 'idle';
   // 말하는데 게임이 특별한 표정을 주지 않았으면 말하는 쪽이 손을 흔든다(안내·멍이 목소리 = 멍이, 냥이 목소리 = 냥이).
   const dogMood: Mood = mood !== 'idle' ? mood : talking && !catTalking ? 'wave' : 'idle';

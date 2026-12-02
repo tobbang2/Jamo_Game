@@ -18,18 +18,47 @@ function note(f: number, t = 0, d = 0.25, o: { type?: OscillatorType; to?: numbe
     osc.connect(g); g.connect(a.out); osc.start(T); osc.stop(T + d + 0.05);
   } catch { /* 무시 */ }
 }
+/** 짧은 잡음 터짐(필터로 모양을 잡아 '철컥'·'톡' 같은 기계 소리) */
+function noise(t: number, d: number, o: { type: BiquadFilterType; f: number; q?: number; vol: number; to?: number }) {
+  const a = audio();
+  if (!a || !enabled) return;
+  try {
+    const { ctx } = a, T = ctx.currentTime + t, n = Math.ceil(ctx.sampleRate * d);
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;   // 빠르게 사그라드는 잡음
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buf; f.type = o.type; f.Q.value = o.q ?? 1;
+    f.frequency.setValueAtTime(o.f, T); if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, T + d);
+    g.gain.setValueAtTime(o.vol, T);
+    src.connect(f); f.connect(g); g.connect(a.out); src.start(T); src.stop(T + d + 0.02);
+  } catch { /* 무시 */ }
+}
 const bell = (f: number, t = 0, d = 0.6, v = 0.22) => { note(f, t, d, { vol: v }); note(f * 2, t, d * 0.6, { vol: v * 0.3 }); note(f * 3.01, t, d * 0.35, { vol: v * 0.1 }); };
 
 export const Sfx = {
   pop: () => note(520, 0, 0.12, { to: 900, slide: 0.08, vol: 0.18, type: 'triangle' }),
   pick: () => note(620, 0, 0.13, { to: 940, vol: 0.16, type: 'triangle' }),
-  snap: () => { note(880, 0, 0.05, { vol: 0.12, type: 'square' }); bell(1320, 0.03, 0.32, 0.18); },
+  /** 조각이 제자리에 '철컥'(2026-12-02 보호자 요청: 너무 조용해 밋밋함): 두 번 맞물리는 금속 딸깍 + 낮은 쿵 + 작은 반짝 */
+  snap: () => {
+    noise(0, 0.035, { type: 'bandpass', f: 3200, q: 2.5, vol: 0.55 });          // 철
+    note(190, 0, 0.09, { to: 120, vol: 0.28, type: 'triangle' });              // 쿵(몸통)
+    noise(0.055, 0.05, { type: 'bandpass', f: 2200, q: 3, vol: 0.7, to: 1400 }); // 컥
+    note(140, 0.055, 0.12, { to: 90, vol: 0.3, type: 'sine' });
+    bell(1568, 0.1, 0.28, 0.08);                                                // 맞았다는 작은 반짝
+  },
   thunk: () => note(240, 0, 0.1, { to: 170, vol: 0.14, type: 'triangle' }),
   /** 오답: 놀라지 않을 만큼 작고 둥근 소리 */
   softNo: () => { note(392, 0, 0.16, { vol: 0.12, type: 'sine' }); note(330, 0.12, 0.2, { vol: 0.1, type: 'sine' }); },
   hint: () => { bell(1046, 0, 0.3, 0.1); bell(1318, 0.12, 0.35, 0.1); },
   /** 하나 맞혔을 때: 짧게(바로 뒤에 낱말 소리가 나오므로 겹치지 않게) */
   ok: () => { bell(784, 0, 0.22, 0.16); bell(1175, 0.09, 0.3, 0.16); },
+  /** 또링: 찾았다!(듀오링고 정답음처럼 밝게 두 번 올라가는 소리, 2026-12-02 보호자 요청) */
+  found: () => {
+    const tone = (f: number, t: number, d: number, v: number) => { note(f, t, d, { vol: v, type: 'triangle', a: 0.004 }); note(f * 2, t, d * 0.5, { vol: v * 0.35, a: 0.004 }); note(f * 3, t, d * 0.25, { vol: v * 0.12, a: 0.004 }); };
+    tone(1046.5, 0, 0.16, 0.3);      // 또(도6)
+    tone(1568, 0.085, 0.42, 0.32);   // 링(솔6)
+    note(2093, 0.085, 0.3, { vol: 0.05 });
+  },
   /** 띠링: 새 문제가 나왔다는 짧은 알림(낱말보다 먼저) */
   ting: () => { bell(1318, 0, 0.25, 0.14); bell(1760, 0.1, 0.4, 0.14); },
   dingdong: () => { bell(784, 0, 0.5, 0.24); bell(659, 0.2, 0.5, 0.24); bell(1047, 0.4, 1, 0.26); },

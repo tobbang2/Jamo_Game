@@ -24,10 +24,10 @@ const PACK_WAIT_MS = 1200;
 const wait = (ms: number) => new Promise<null>(r => setTimeout(() => r(null), ms));
 
 /** 누가 말하나: main = 안내 목소리(입은 멍이가 움직임), dog = 멍이 목소리, cat = 냥이 목소리 */
-export type Speaker = 'main' | 'dog' | 'cat';
+export type Speaker = 'main' | 'dog' | 'cat' | 'story';
 export interface SayOpts { queue?: boolean; after?: boolean; rate?: number; who?: Speaker }
 /** 녹음이 없을 때 iPad 음성으로 캐릭터 느낌만 살짝(높낮이) */
-const TTS_PITCH: Record<Speaker, number> = { main: 1.1, dog: 0.85, cat: 1.45 };
+const TTS_PITCH: Record<Speaker, number> = { main: 1.1, dog: 0.85, cat: 1.45, story: 1 };
 
 const KOREAN_SCORE = (v: SpeechSynthesisVoice) => {
   const n = `${v.name} ${v.voiceURI}`;

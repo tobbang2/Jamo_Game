@@ -29,6 +29,8 @@ export interface PictureSource {
   jigsaw: { maxPieces: number };
   /** 숨은 그림 찾기(3차): 찾을 것마다 이름(읽어 줌)과 자리. 없으면 이 그림은 숨은 그림 놀이에 안 나온다 */
   seek?: SeekTarget[];
+  /** 명화 이야기(해설 내레이션, 2026-12-02): 위 막대의 펼친 책 단추로 듣는다. 명화에만. docs/design/05-story.md */
+  story?: string;
   /** 틀린 그림 찾기(3차): 바꾼 그림 원본(src 안)과 다른 곳. 없으면 이 놀이에 안 나온다 */
   spotDiff?: { file: string; spots: Spot[] };
 }
@@ -66,6 +68,8 @@ export interface Picture {
   w: number; h: number;
   jigsaw: { maxPieces: number };
   seek?: SeekTarget[];
+  /** 명화 이야기(해설 내레이션, 2026-12-02): 위 막대의 펼친 책 단추로 듣는다. 명화에만. docs/design/05-story.md */
+  story?: string;
   /** art = 바꾼 그림(2048×1536 WebP, 판 그림과 같은 자르기라 자리가 맞는다) */
   spotDiff?: { art: string; spots: Spot[] };
 }
