@@ -65,8 +65,9 @@ test('명화는 위 막대의 펼친 책 단추로 이야기를 듣고, 어디�
   // 이야기
   await page.locator('.story-btn').click();
   await expect(page.locator('.story-pop')).toBeVisible();
-  const said = await page.evaluate(() => { const v = (window as unknown as { __voice: { log: { text: string }[]; speaker: string } }).__voice; return { text: v.log.at(-1)?.text, who: v.speaker }; });
-  expect(said).toEqual({ text: pic.story, who: 'story' });
+  // 녹음 묶음(해설 8MB)을 읽어 오는 동안 기록이 조금 늦게 남을 수 있어 기다린다
+  await expect.poll(() => page.evaluate(() => { const v = (window as unknown as { __voice: { log: { text: string }[]; speaker: string } }).__voice; return { text: v.log.at(-1)?.text, who: v.speaker }; }), { timeout: 8000 })
+    .toEqual({ text: pic.story, who: 'story' });
   // 아무 데나 누르면 닫힌다(그 뒤 그림 터치가 다시 된다)
   await page.mouse.click(60, 980);
   await expect(page.locator('.story-pop')).toHaveCount(0);

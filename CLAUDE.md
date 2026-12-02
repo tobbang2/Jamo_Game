@@ -12,13 +12,13 @@
 - 조각 수: 만 4세 전후 기준 35조각까지(`CHILD_MAX_PIECES`, 보호자 결정 2026-12-01). 엔진은 108까지 지원.
 - 그림: **AI 일러스트(Gemini 나노바나나)**. 화풍 기준 프롬프트는 `docs/art-prompts.md`. 명화는 저작권이 끝난 작품만. Claude가 그린 SVG 그림은 쓰지 않는다(마스코트 제외).
 - 마스코트: 한글게임의 강아지 **멍이**와 검은 고양이 **냥이**를 그대로 쓴다(그림·이름 동일).
-- 음성: 한글게임과 같은 **ElevenLabs Sujin · eleven_v4_turbo · 안정성 0.6 · 줄마다 고정 seed**. 멍이·냥이 혼잣말은 따로 **멍이 Taemin · 냥이 Aria**(같은 모델·안정성, 2026-12-01 보호자 결정, `src/audio/direction.ts` VOICES). 사전 녹음 파일 → 없으면 iPad 내장 음성. 실시간 TTS·서버 없음. 키는 녹음 도우미에 그때그때 붙여 넣고 저장하지 않는다.
+- 음성: 한글게임과 같은 **ElevenLabs Sujin · eleven_v4_turbo · 안정성 0.6 · 줄마다 고정 seed**. 멍이·냥이 혼잣말은 따로 **멍이 Taemin · 냥이 Aria**, 명화 해설은 **Sunnie**(같은 모델·안정성, 2026-12-01·02 보호자 결정, `src/audio/direction.ts` VOICES). 사전 녹음 파일 → 없으면 iPad 내장 음성. 실시간 TTS·서버 없음. 키는 녹음 도우미에 그때그때 붙여 넣고 저장하지 않는다.
 - 데이터: 기기 안(IndexedDB)에만. 백업 내보내기/불러오기 포함. 계정·광고·외부 링크·분석 없음.
 - 진동 없음(iPad에 진동 부품 없음): 손맛은 소리 + 움직임으로.
 
 ## 단계별 승인
 - 차수마다 설계 문서(`docs/design/`)를 쓰고, 사용자의 iPad 확인과 승인을 받은 뒤 다음 차수로 간다.
-- 0차(설계) 승인 2026-11-30. 1차(직소 수직 슬라이스)는 iPad에서 대강 확인(2026-12-01, `docs/design/01-slice1.md`). 차수는 2·3차로 줄임(2026-12-01). 2차(퍼즐 마무리) 승인·첫 stable 2026-12-01(`docs/design/02-slice2.md`), Sujin 녹음 105문장 + 멍이 Taemin 12 · 냥이 Aria 12 (2026-12-02). 현재: **3차 작업 중** — `docs/design/03-slice3.md`. 숨은 그림 찾기·틀린 그림 찾기 화면과 놀이 고르기는 만듦(숨은 그림 7장), 틀린 그림은 바꾼 그림을 기다림, 색칠은 선화가 오면.
+- 0차(설계) 승인 2026-11-30. 1차(직소 수직 슬라이스)는 iPad에서 대강 확인(2026-12-01, `docs/design/01-slice1.md`). 차수는 2·3차로 줄임(2026-12-01). 2차(퍼즐 마무리) 승인·첫 stable 2026-12-01(`docs/design/02-slice2.md`), 녹음(2026-12-02 기준 모두 채움): 수진 199 · 멍이 Taemin 12 · 냥이 Aria 12 · 명화 해설 Sunnie 40. 현재: **3차 작업 중** — `docs/design/03-slice3.md`. 숨은 그림 찾기·틀린 그림 찾기 화면과 놀이 고르기는 만듦(숨은 그림 7장), 틀린 그림은 바꾼 그림을 기다림, 색칠은 선화가 오면.
 - **명화 확장**(2026-12-02 보호자 결정, `docs/design/04-masterpieces.md`): 메인은 명화 퍼즐, 모두 40장, 명화 갈래 안은 주제 5개(동물·식물·해수변·인물·풍경). 1단계(기준·후보 모으기)·2단계(주제 5개로 재구성)·3단계(21장 넣기) 끝(next, 2026-12-02), 고른 목록 `content/museum-picks.json`. 4단계 명화 숨은 그림 찾기 12장(2026-12-02). 이어서 명화 이야기(05-story)·연아의 미술관(06-gallery) 구현. 다음: 5단계 정리, 3차 마무리(틀린 그림).
 
 ## 한글게임에서 가져온 원칙
@@ -51,7 +51,7 @@
 
 ## 명화 이야기(2026-12-02, `docs/design/05-story.md`)
 - 명화 40점에 `story`(theme.json, 3~4문장, 숫자는 말로 — validate가 확인). 놀이 위 막대의 **펼친 책** 단추 → `src/ui/StoryPopup.tsx`(완성 그림 팝업, **어디를 눌러도 즉시 멈추고 닫힘**). 미리보기 단추 아이콘은 **그림(액자)**(`src/ui/icons.tsx`). 창작 그림엔 이야기 없음. **녹음이 들어온 해설만 단추가 보인다**(`src/ui/storyReady.ts`, `Voice.recorded`): 녹음 전 미리 듣기는 보호자 화면 스위치(localStorage `jamo-*story-all`).
-- 해설 목소리는 수진과 다른 **보호자가 고르는 목소리**: direction.ts VOICES `story`(이름·id 비움) → 녹음 도우미 `tools/voice-helper-story[-missing].html`이 내 목소리 목록/ID 넣기로 고름. 압축 `jamo-audio-eleven-story-*.zip`은 slots.story, 묶음 `pack-story.mp3`. `Voice.say(..., { who: 'story' })` — 멍이·냥이 입은 가만히.
+- 해설 목소리는 수진과 다른 **보호자가 고르는 목소리**(2026-12-02 Sunnie로 녹음, VOICES `story`에 적어 둠. 이름·id를 비우면 다시 고르기) → 녹음 도우미 `tools/voice-helper-story[-missing].html`이 내 목소리 목록/ID 넣기로 고름. 압축 `jamo-audio-eleven-story-*.zip`은 slots.story, 묶음 `pack-story.mp3`. `Voice.say(..., { who: 'story' })` — 멍이·냥이 입은 가만히.
 - 효과음(2026-12-02): 조각 맞춤 `Sfx.snap` = '철컥'(잡음 딸깍 두 번 + 쿵), 찾기 정답 `Sfx.found` = '또링'(두 음 올라감). 찾기 화면의 찾을 것은 위 막대 **가운데** 띠(돋보기 + 큰 동그라미).
 
 ## 연아의 미술관(2026-12-02, `docs/design/06-gallery.md`)

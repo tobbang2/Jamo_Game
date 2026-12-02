@@ -26,7 +26,8 @@ export const VOICES: Record<Slot, VoiceSpec> = {
   main: { slot: 'main', who: '안내(수진)', voiceName: ELEVEN.voiceName, voiceId: ELEVEN.voiceId, kinds: ['대사', '이름'] },
   dog: { slot: 'dog', who: '멍이', voiceName: 'Taemin', voiceId: 'Ir7oQcBXWiq4oFGROCfj', kinds: ['멍이'] },   // 2026-12-02 녹음에 쓴 id(보호자 내 목소리에 추가된 것)
   // 명화 해설: 수진과 다른 목소리를 보호자가 녹음 도우미에서 고른다(이름·id를 정해 두지 않음, 2026-12-02)
-  story: { slot: 'story', who: '명화 해설', voiceName: '', voiceId: '', kinds: ['해설'] },
+  // 2026-12-02 보호자가 고른 목소리: Sunnie - Warm, Rich & Encouraging(한국어). 다른 목소리로 바꾸려면 둘 다 비우면 도우미가 다시 고르게 한다
+  story: { slot: 'story', who: '명화 해설', voiceName: 'Sunnie', voiceId: 'QAnVEbEYPLIfRp4SgtMe', kinds: ['해설'] },
   cat: { slot: 'cat', who: '냥이', voiceName: 'Aria', voiceId: 'O2KReOFLpoR65nz6C9Se', kinds: ['냥이'] },   // Aria - Bright & Youthful Korean
 };
 export const slotOf = (k: Kind): Slot => (k === '멍이' ? 'dog' : k === '냥이' ? 'cat' : k === '해설' ? 'story' : 'main');
