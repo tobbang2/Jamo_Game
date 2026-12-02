@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Picture, Spot } from '../../content/types';
 import { artUrl } from '../../content/art';
 import { StoryPopup } from '../../ui/StoryPopup';
+import { storyReady } from '../../ui/storyReady';
 import { BookIcon } from '../../ui/icons';
 import { L } from '../../audio/lines';
 import { Sfx } from '../../audio/sfx';
@@ -156,7 +157,7 @@ export default function FindScreen(p: Props) {
           </div>
         )}
         <span className="fd-gap" />
-        {pic.story ? (
+        {storyReady(pic.story) ? (
           <button type="button" className="toy story-btn" aria-label="그림 이야기 듣기"
             onClick={() => { setStory(true); setHint(null); void voice.say(pic.story!, { who: 'story' }); }}>
             <BookIcon />

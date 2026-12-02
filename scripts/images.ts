@@ -18,7 +18,7 @@ const FLAT_SCORE = 11;
 const FLAT_OK = 0.15;
 /** 닮은 칸: 이웃이 아닌 다른 칸과 3×3 색 배치 차이가 이보다 작으면 "헷갈리는 칸"(꽃밭처럼 비슷한 무늬 반복) */
 const ALIKE_DIST = 16;
-/** 헷갈리는 칸이 이 비율 이하인 가장 큰 조각 수를 추천(43개월 기준, 1차 iPad 확인 후 조정) */
+/** 헷갈리는 칸이 이 비율 이하인 가장 큰 조각 수를 추천(유아 기준, 1차 iPad 확인 후 조정) */
 const ALIKE_OK = 0.2;
 
 async function importSource(file: string, target: string) {

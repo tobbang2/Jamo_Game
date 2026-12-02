@@ -11,6 +11,7 @@ import { MiniGrid } from '../../ui/MiniGrid';
 import { runConfetti } from '../../ui/confetti';
 import { artUrl } from '../../content/art';
 import { StoryPopup } from '../../ui/StoryPopup';
+import { storyReady } from '../../ui/storyReady';
 import { BookIcon, PictureIcon } from '../../ui/icons';
 import type { Picture } from '../../content/types';
 import type { JigsawRules } from '../../engines/jigsaw/presets';
@@ -131,7 +132,7 @@ export function JigsawScreen(p: Props) {
         <button type="button" className="toy peek-btn" aria-label="완성 그림 잠깐 보기" onPointerDown={onPeek}>
           <PictureIcon />
         </button>
-        {pic.story && (
+        {storyReady(pic.story) && (
           <button type="button" className="toy story-btn" aria-label="그림 이야기 듣기"
             onClick={() => { setStory(true); void voice.say(pic.story!, { who: 'story' }); }}>
             <BookIcon />

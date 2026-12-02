@@ -211,6 +211,8 @@ class VoiceSystem {
   }
 
   hasFile(text: string) { return this.useFiles && !!this.index[norm(text)]; }
+  /** 녹음 묶음에 이 문장이 있는가(소리 설정과 상관없이) */
+  recorded(text: string) { return !!this.index[norm(text)]; }
   fileCount() { return Object.keys(this.index).length; }
 
   /** 녹음 묶음에서 한 문장을 꺼내 해석한다(한 번 해석한 것은 기억). */

@@ -46,6 +46,9 @@ test('재료가 있는 그림은 놀이 고르기가 뜨고, 숨은 그림을 �
 
 test('명화는 위 막대의 펼친 책 단추로 이야기를 듣고, 어디를 눌러도 바로 멈춘다. 찾을 것은 위 가운데', async ({ page }) => {
   await page.goto('/');
+  // 해설 녹음이 아직 없으므로 녹음 없는 해설도 보이게(보호자 미리 듣기 스위치)
+  await page.evaluate(async () => { const v = (await (await fetch('version.json')).json()) as { prefix: string }; localStorage.setItem(`${v.prefix}story-all`, '1'); });
+  await page.reload();
   await page.locator('.start-btn').click({ force: true });
   const c = await page.evaluate(async () => (await (await fetch('content.json')).json()) as { themes: { id: string; name: string; group: string; pictures: { id: string; story?: string; seek?: unknown[] }[] }[] });
   const theme = c.themes.find(t => t.group === 'art' && t.pictures.some(p => p.seek?.length && p.story))!;
@@ -67,6 +70,21 @@ test('명화는 위 막대의 펼친 책 단추로 이야기를 듣고, 어디�
   // 아무 데나 누르면 닫힌다(그 뒤 그림 터치가 다시 된다)
   await page.mouse.click(60, 980);
   await expect(page.locator('.story-pop')).toHaveCount(0);
+});
+
+test('녹음이 없는 해설은 이야기 단추를 숨긴다', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.start-btn').click({ force: true });
+  const c = await page.evaluate(async () => (await (await fetch('content.json')).json()) as { themes: { id: string; name: string; group: string; pictures: { id: string; story?: string; seek?: unknown[] }[] }[] });
+  const theme = c.themes.find(t => t.group === 'art' && t.pictures.some(p => p.seek?.length && p.story))!;
+  const pi = theme.pictures.findIndex(p => p.seek?.length && p.story);
+  const recorded = await page.evaluate(s => (window as unknown as { __voice: { recorded: (t: string) => boolean } }).__voice.recorded(s), theme.pictures[pi].story!);
+  await openTheme(page, theme);
+  for (let i = 0; i < Math.floor(pi / 6); i++) await page.locator('.pic-turn.next').click({ force: true });
+  await page.locator('.pic-card').nth(pi % 6).click({ force: true });
+  await page.locator('.mode-choice.m-seek').click({ force: true });
+  await expect(page.locator('.fd-pic')).toBeVisible();
+  await expect(page.locator('.story-btn')).toHaveCount(recorded ? 1 : 0);
 });
 
 test('창작 그림에는 이야기 단추가 없다', async ({ page }) => {

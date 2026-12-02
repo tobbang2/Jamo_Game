@@ -5,7 +5,7 @@ import { onPwa, offlineStatus, applyUpdate, buildTime, type PwaState } from '../
 import { storageInfo } from '../storage/idb';
 import { errorLog } from '../ui/errorLog';
 import { ArtStatus } from '../ui/ArtStatus';
-import { CHANNEL, PREFIX } from '../platform/channel';
+import { CHANNEL, PREFIX, key } from '../platform/channel';
 import { CHILD_MAX_PIECES, GRIDS } from '../engines/jigsaw/grid';
 import { parseBackup } from '../storage/backup';
 import { artUrl } from '../content/art';
@@ -175,6 +175,7 @@ export function ParentPanel({ data, content, health, onSettings, onStep, onExpor
           <label className="p-row"><input type="checkbox" checked={s.sfx} onChange={e => onSettings({ sfx: e.target.checked })} /> 효과음</label>
           <label className="p-row"><input type="checkbox" checked={s.useAudioFiles} onChange={e => onSettings({ useAudioFiles: e.target.checked })} /> 녹음 목소리 쓰기(끄면 iPad 음성만)</label>
           <p className="p-note">녹음이 있는 말은 녹음 목소리로, 아직 없는 말(새로 넣은 그림 이름 등)은 iPad 음성으로 말해요.</p>
+          <StoryAllToggle />
         </section>
 
         <section>
@@ -207,5 +208,17 @@ export function ParentPanel({ data, content, health, onSettings, onStep, onExpor
         </section>
       </div>
     </div>
+  );
+}
+
+/** 명화 이야기: 녹음이 들어온 해설만 단추가 보인다. 녹음 전에 보호자가 미리 들어 보려면 켠다(iPad 음성으로 나옴). */
+function StoryAllToggle() {
+  const k = key('story-all');
+  const [on, setOn] = useState(() => { try { return localStorage.getItem(k) === '1'; } catch { return false; } });
+  return (
+    <>
+      <label className="p-row"><input type="checkbox" checked={on} onChange={e => { const v = e.target.checked; setOn(v); try { if (v) localStorage.setItem(k, '1'); else localStorage.removeItem(k); } catch { /* 저장 못 하면 이번만 */ } }} /> 녹음 없는 명화 이야기도 보이기(미리 듣기)</label>
+      <p className="p-note">명화 이야기(펼친 책 단추)는 해설 녹음이 들어온 그림에만 보여요. 켜면 녹음 전 해설도 iPad 음성으로 들을 수 있어요.</p>
+    </>
   );
 }
