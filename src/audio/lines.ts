@@ -22,6 +22,9 @@ export const L = {
   pictures: '다른 그림',
   /** 스티커북 화면 제목(누르면 읽어 줌) */
   stickers: '스티커북',
+  /** 연아의 미술관(2026-12-02): 홈 단추·처음 들어올 때 한 번 */
+  gallery: `${NAME}의 미술관`,
+  galleryHello: `${NAME}의 미술관이야`,
   /** 시작 화면 업데이트 확인(누르면 결과를 읽어 줌) */
   updCheck: '업데이트 확인',
   updLatest: '최신 버전이에요',

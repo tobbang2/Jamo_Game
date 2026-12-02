@@ -46,6 +46,8 @@ export const Sfx = {
     note(140, 0.055, 0.12, { to: 90, vol: 0.3, type: 'sine' });
     bell(1568, 0.1, 0.28, 0.08);                                                // 맞았다는 작은 반짝
   },
+  /** 미술관 방을 넘길 때 작은 발소리 두 번 */
+  step: () => { noise(0, 0.06, { type: 'lowpass', f: 500, vol: 0.5 }); noise(0.16, 0.06, { type: 'lowpass', f: 460, vol: 0.45 }); },
   thunk: () => note(240, 0, 0.1, { to: 170, vol: 0.14, type: 'triangle' }),
   /** 오답: 놀라지 않을 만큼 작고 둥근 소리 */
   softNo: () => { note(392, 0, 0.16, { vol: 0.12, type: 'sine' }); note(330, 0.12, 0.2, { vol: 0.1, type: 'sine' }); },

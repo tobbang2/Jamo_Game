@@ -24,8 +24,8 @@
 
 /* 스티커북 단추: 홈 위 막대 오른쪽(보호자 단추는 왼쪽) */
 .home-bar { display: flex; align-items: flex-start; justify-content: space-between; right: calc(env(safe-area-inset-right) + 18px); }
-.sticker-btn { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 28px; background: var(--sun); }
-.sticker-btn svg { width: 62px; height: 62px; }
+.gallery-btn { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 28px; background: var(--paper); }
+.gallery-btn svg { width: 66px; height: 66px; }
 
 /* 큰 갈래(명화·창작): 카드 그림은 안의 테마 대표 그림 모음 */
 .home-cards.groups .theme-card { width: clamp(320px, 36vw, 480px); }

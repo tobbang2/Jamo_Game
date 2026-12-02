@@ -1,0 +1,63 @@
+/* 연아의 미술관: 1366×1024 가로 화면, 위 막대 92px · 방(벽 + 액자 4×2) · 바닥 140px. 움직임은 transform/opacity만 */
+.gallery { padding: 0; overflow: hidden; background: var(--wall, #F6E7CF); }
+.gallery.room-0 { --wall: #F3E3C4; --trim: #D9B98A; }   /* 동물: 모래빛 */
+.gallery.room-1 { --wall: #E4EFD9; --trim: #A9C795; }   /* 식물: 연두 */
+.gallery.room-2 { --wall: #DCEBF3; --trim: #9DC3D8; }   /* 해수변: 하늘 */
+.gallery.room-3 { --wall: #F5E0E2; --trim: #DDA9B0; }   /* 인물: 분홍 */
+.gallery.room-4 { --wall: #E9E3F3; --trim: #B7A8D6; }   /* 풍경: 라일락 */
+.gallery.room-5 { --wall: #FFF3D6; --trim: #E9C979; }   /* 스티커 방 */
+.gallery::before { /* 벽 위 몰딩 띠 */
+  content: ''; position: absolute; left: 0; right: 0; top: 92px; height: 18px; background: var(--trim); box-shadow: 0 4px 0 rgb(59 42 79 / .12);
+}
+
+.gl-bar { position: absolute; left: 0; right: 0; top: 0; z-index: 30; height: 92px; display: grid; grid-template-columns: auto 1fr auto; column-gap: 16px;
+  padding: calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 24px) 6px calc(env(safe-area-inset-left) + 24px); }
+.gl-side { width: 92px; }
+.gl-doors { display: flex; gap: 14px; justify-content: center; align-items: flex-end; }
+.gl-door {
+  width: 84px; height: 72px; padding: 0; overflow: hidden; border-radius: 42px 42px 10px 10px; border: 5px solid var(--ink);
+  background: var(--paper); box-shadow: 0 4px 0 var(--ink); opacity: .72; transition: translate .15s, opacity .15s;
+}
+.gl-door img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.gl-door.on { opacity: 1; translate: 0 -4px; box-shadow: 0 0 0 4px var(--sun), 0 8px 0 var(--ink); }
+.gl-door.st img { filter: saturate(1.2); }
+
+.gl-room { position: absolute; left: 0; right: 0; top: 110px; bottom: 140px; display: grid; place-items: center; animation: fade-in .25s; }
+.gl-wall { display: grid; grid-template-columns: repeat(4, 258px); column-gap: 26px; row-gap: 76px; align-items: center; justify-items: center; padding-top: 30px; }
+.gl-turn { position: absolute; top: 50%; translate: 0 -50%; width: 76px; height: 120px; display: grid; place-items: center; background: var(--paper); border-radius: 30px; }
+.gl-turn svg { width: 44px; height: 44px; }
+.gl-turn.prev { left: calc(env(safe-area-inset-left) + 20px); }
+.gl-turn.next { right: calc(env(safe-area-inset-right) + 20px); }
+
+/* 액자: 테두리(나무/은/금) + 크림색 매트 + 그림. 칸마다 크기·높이를 조금씩 달리해 전시실처럼 */
+.gl-frame { position: relative; padding: 14px; border: 0; border-radius: 6px; background: #C9B28C; box-shadow: 0 8px 0 rgb(59 42 79 / .25), inset 0 0 0 3px rgb(59 42 79 / .5); width: 250px; }
+.gl-frame.v1 { width: 228px; translate: 0 12px; }
+.gl-frame.v2 { width: 258px; translate: 0 -8px; }
+.gl-frame.v3 { width: 238px; translate: 0 6px; }
+.gl-canvas { display: block; padding: 8px; background: #FFF8EA; box-shadow: inset 0 0 0 2px rgb(59 42 79 / .35); }
+.gl-canvas img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.gl-frame.f-empty { background: #E7DCC8; box-shadow: inset 0 0 0 3px rgb(59 42 79 / .25); }
+.gl-frame.f-empty .gl-canvas { background: #F4EDE0; }
+.gl-frame.f-empty img { filter: grayscale(1) blur(1px); opacity: .32; }
+.gl-frame.f-wood { background: linear-gradient(135deg, #B47E45, #7A4F26 55%, #A06A35); }
+.gl-frame.f-silver { background: linear-gradient(135deg, #F7F8FA, #A7AEB8 45%, #E8EBF0 70%, #9AA2AD); }
+.gl-frame.f-gold { background: linear-gradient(135deg, #FFE98F, #C9962C 45%, #FFD65A 70%, #B98420); box-shadow: 0 8px 0 rgb(59 42 79 / .25), inset 0 0 0 3px rgb(120 80 10 / .6), 0 0 26px 4px rgb(255 214 90 / .45); }
+/* 조명: 액자 위에서 비추는 따뜻한 빛(반투명 그라데이션) */
+.gl-light { position: absolute; left: -22%; right: -22%; top: -70px; height: 190px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 55% 80% at 50% 0%, rgb(255 236 160 / 1), rgb(255 240 190 / .55) 40%, rgb(255 244 200 / 0) 75%); }
+.gl-frame.fresh { animation: gl-fresh 1.1s ease-in-out 2; }
+@keyframes gl-fresh { 0%, 100% { scale: 1; filter: none; } 40% { scale: 1.07; filter: brightness(1.15) drop-shadow(0 0 16px #FFE27A); } }
+.gl-seek { position: absolute; right: -14px; top: -14px; width: 46px; height: 46px; border-radius: 50%; background: var(--sun); border: 4px solid var(--ink); display: grid; place-items: center; color: var(--ink); }
+.gl-seek svg { width: 30px; height: 30px; }
+
+/* 바닥: 나무 마루 + 긴 의자, 멍이·냥이 산책 */
+.gl-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 140px; display: flex; align-items: flex-end;
+  padding: 0 calc(env(safe-area-inset-right) + 60px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 60px);
+  background: repeating-linear-gradient(90deg, #D9B07C 0 120px, #CFA36D 120px 240px); box-shadow: inset 0 6px 0 rgb(59 42 79 / .2); }
+.gl-floor .dog-walker, .gl-floor .strip-dog { width: 112px; }
+.gl-bench { position: absolute; left: 50%; bottom: 34px; width: 260px; height: 34px; translate: -50% 0; border-radius: 10px; background: #8C5A2E; box-shadow: 0 0 0 4px var(--ink), 0 26px 0 -8px #6B4220; }
+
+.gl-sticker-room { top: 110px; display: flex; flex-direction: column; justify-content: center; }
+.gl-sticker-room .pic-body { flex: none; }
+
+.gl-view .gl-view-story { position: absolute; left: -26px; bottom: -26px; border-radius: 26px; }

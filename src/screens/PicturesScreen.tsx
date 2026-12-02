@@ -4,7 +4,7 @@
 // - 놀이가 둘 이상인 그림(3차: 숨은 그림·틀린 그림 재료가 있는 그림)은 누르면 놀이 고르기가 먼저 뜨고, 카드 아래에 작은 놀이 표시가 붙는다.
 // - 하다 만 판이 있는 그림은 왼쪽 위에 조각 고리(맞춘 만큼 채워짐)를 달고, 누르면 고르기 없이 그 판을 잇는다(2차 이어서 하기).
 // - 보호자 설정 '아이가 고르기'면 선택지 3개(한 칸 쉬운 것 · 추천 · 한 칸 어려운 것)를 그림 위 격자로 보여 준다. '자동'이면 바로 시작.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Voice } from '../audio/voice';
 import { Sfx } from '../audio/sfx';
 import { tapProps } from '../ui/tap';
@@ -23,12 +23,13 @@ import './pictures.css';
 /** 한 쪽에 보이는 그림 수(3×2, iPad 가로에서 끌어 올리지 않고 다 보이는 크기) */
 export const PAGE_SIZE = 6;
 
-export function PicturesScreen({ theme, data, step, resumes, onPlay, onFind, onHome }:
+export function PicturesScreen({ theme, data, step, resumes, onPlay, onFind, onHome, focus, onFocused }:
   { theme: Theme; data: SaveData; step: number; resumes: Record<string, JigsawSnapshot>; onPlay: (pic: Picture, pieces: number, resume?: JigsawSnapshot | null) => void;
-    onFind: (pic: Picture, mode: 'seek' | 'spotdiff') => void; onHome: () => void }) {
+    onFind: (pic: Picture, mode: 'seek' | 'spotdiff') => void; onHome: () => void; focus?: string | null; onFocused?: () => void }) {
   const [choosing, setChoosing] = useState<Picture | null>(null);
   const [modeFor, setModeFor] = useState<Picture | null>(null);
-  const [page, setPage] = useState(0);
+  const focusIdx = focus ? theme.pictures.findIndex(p => p.id === focus) : -1;
+  const [page, setPage] = useState(() => (focusIdx >= 0 ? Math.floor(focusIdx / PAGE_SIZE) : 0));
   const pages = Math.max(1, Math.ceil(theme.pictures.length / PAGE_SIZE));
   const shown = theme.pictures.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
   const turn = (d: number) => { Sfx.pop(); setPage(p => (p + d + pages) % pages); };
@@ -49,6 +50,16 @@ export function PicturesScreen({ theme, data, step, resumes, onPlay, onFind, onH
     if (data.settings.pieceChoice === 'auto') onPlay(pic, recommended);
     else { Sfx.pop(); setChoosing(pic); }
   };
+  // 미술관의 빈 액자에서 왔으면: 열리자마자 그 그림을 누른 것처럼(이름 읽기 → 놀이 고르기 또는 바로 퍼즐) 한 번
+  const focusDone = useRef(false);
+  useEffect(() => {
+    if (focusDone.current || focusIdx < 0) return;
+    focusDone.current = true;
+    onFocused?.();
+    tapPicture(theme.pictures[focusIdx]);
+    // 열릴 때 한 번만
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <section className="screen pictures has-backdrop">
       <SelectBackdrop />

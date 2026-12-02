@@ -6,7 +6,6 @@ import { SafeScreen } from './ui/SafeScreen';
 import { StartScreen } from './screens/StartScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { PicturesScreen } from './screens/PicturesScreen';
-import { StickerScreen } from './screens/StickerScreen';
 import { ParentPanel, type StorageHealth } from './parent/ParentPanel';
 import { DiagOverlay } from './ui/DiagOverlay';
 import { RotateHint } from './ui/RotateHint';
@@ -32,11 +31,12 @@ import type { JigsawResult } from './screens/jigsaw/JigsawScreen';
 const JigsawScreen = lazy(() => import('./screens/jigsaw/JigsawScreen').then(m => ({ default: m.JigsawScreen })));
 // 3차 찾기 놀이(숨은 그림·틀린 그림)도 따로 싣는다
 const FindScreen = lazy(() => import('./screens/find/FindScreen'));
+const GalleryScreen = lazy(() => import('./screens/gallery/GalleryScreen'));
 
 const idbKv: Kv = { get: k => kvGet(k), set: (k, v) => kvSet(k, v) };
 const saver = createSaver(idbKv);
 
-type ScreenId = 'start' | 'home' | 'pictures' | 'jigsaw' | 'stickers' | 'find';
+type ScreenId = 'start' | 'home' | 'pictures' | 'jigsaw' | 'gallery' | 'find';
 interface FindPlay { pic: Picture; mode: 'seek' | 'spotdiff'; n: number; intro: boolean }
 interface Play { pic: Picture; pieces: number; n: number; intro: boolean; resume: JigsawSnapshot | null }
 
@@ -49,6 +49,8 @@ export default function App() {
   const [content, setContent] = useState<Content | null>(null);
   const [screen, setScreen] = useState<ScreenId>('start');
   const [themeId, setThemeId] = useState<string | null>(null);
+  /** 미술관 빈 액자에서 온 그림: 그림 고르기가 열리면 그 그림을 누른 것처럼 한 번 */
+  const [focusPic, setFocusPic] = useState<string | null>(null);
   /** 홈의 큰 갈래(명화·창작). 그림 고르기에서 집으로 오면 그 갈래의 테마들로 돌아온다 */
   const [group, setGroup] = useState<ThemeGroup | null>(null);
   /** 이어서 하기 판: 그림 id → 판 */
@@ -216,10 +218,14 @@ export default function App() {
         void Voice.say(L.greet);
       }} />}
       <SafeScreen key={`${screen}-${screen === 'find' ? find?.n ?? 0 : play?.n ?? 0}`} where={screen} onHome={goHome}>
-        {screen === 'home' && visible && <HomeScreen content={visible} group={group} onGroup={setGroup} onOpenParent={openParent} onTheme={t => { setThemeId(t.id); setScreen('pictures'); }} onStickers={() => setScreen('stickers')} />}
+        {screen === 'home' && visible && <HomeScreen content={visible} group={group} onGroup={setGroup} onOpenParent={openParent} onTheme={t => { setThemeId(t.id); setScreen('pictures'); }} onGallery={() => setScreen('gallery')} />}
         {screen === 'home' && !visible && <div className="screen center-msg">그림 목록을 불러오는 중…</div>}
-        {screen === 'pictures' && theme && <PicturesScreen theme={theme} data={data} step={step} resumes={resumes} onPlay={startPlay} onFind={startFind} onHome={goHome} />}
-        {screen === 'stickers' && visible && <StickerScreen content={visible} data={data} onHome={goHome} />}
+        {screen === 'pictures' && theme && <PicturesScreen theme={theme} data={data} step={step} resumes={resumes} onPlay={startPlay} onFind={startFind} onHome={goHome} focus={focusPic} onFocused={() => setFocusPic(null)} />}
+        {screen === 'gallery' && visible && (
+          <Suspense fallback={null}>
+            <GalleryScreen content={visible} data={data} onHome={goHome} onOpen={(pic, t) => { setThemeId(t.id); setGroup(t.group); setFocusPic(pic.id); setScreen('pictures'); }} />
+          </Suspense>
+        )}
         {screen === 'jigsaw' && play && (
           <Suspense fallback={null}>
             <JigsawScreen key={play.n} pic={play.pic} pieces={play.pieces} rules={rulesFor(play.pieces)} traySide={data.settings.traySide}

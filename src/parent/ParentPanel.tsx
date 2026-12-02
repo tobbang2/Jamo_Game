@@ -53,6 +53,8 @@ export function ParentPanel({ data, content, health, onSettings, onStep, onExpor
   const toggleHidden = (id: string) => onSettings({ hiddenPictures: hidden.has(id) ? s.hiddenPictures.filter(x => x !== id) : [...s.hiddenPictures, id] });
   const allPics = content ? content.themes.flatMap(t => t.pictures) : [];
   const done = allPics.filter(p => data.pictures[p.id]?.jigsaw?.done).length;
+  const artPics = content ? content.themes.filter(t => t.group === 'art').flatMap(t => t.pictures) : [];
+  const artDone = artPics.filter(p => data.pictures[p.id]?.jigsaw?.done).length;
   const rounds = data.modes.jigsaw.history.length;
   const [openedAt] = useState(() => Date.now());
   const week = [...Array(7)].map((_, i) => data.usage[dayKey(openedAt - i * 86400000)] ?? 0);
@@ -124,13 +126,13 @@ export function ParentPanel({ data, content, health, onSettings, onStep, onExpor
 
         <section>
           <h3>기록</h3>
-          <p className="p-note">완성한 그림 <b>{done}</b> / {allPics.length}장 · 지금까지 퍼즐 {rounds}판 · 최근 7일 놀이 {fmtMin(week.reduce((a, b) => a + b, 0))}(오늘 {fmtMin(week[0])})</p>
+          <p className="p-note">완성한 그림 <b>{done}</b> / {allPics.length}장(미술관 명화 <b>{artDone}</b> / {artPics.length}) · 지금까지 퍼즐 {rounds}판 · 최근 7일 놀이 {fmtMin(week.reduce((a, b) => a + b, 0))}(오늘 {fmtMin(week[0])})</p>
         </section>
 
         {content && (
           <section>
             <h3>그림 숨기기</h3>
-            <p className="p-note">끄면 아이 화면(그림 고르기·스티커북)에 나오지 않아요. 기록은 그대로 남고, 다시 켜면 돌아와요.</p>
+            <p className="p-note">끄면 아이 화면(그림 고르기·미술관)에 나오지 않아요. 기록은 그대로 남고, 다시 켜면 돌아와요.</p>
             {content.themes.filter(t => t.pictures.length).map(t => (
               <div key={t.id} className="p-hide">
                 <h4>{t.name}</h4>

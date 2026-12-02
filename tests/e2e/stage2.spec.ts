@@ -51,32 +51,48 @@ test('하다 만 퍼즐은 그림에 고리가 달리고, 누르면 고르기 �
   await expect(page.locator('.pic-card').first().locator('.pic-resume')).toHaveCount(0);
 });
 
-test('완성한 그림은 스티커북에 색으로 붙는다', async ({ page }) => {
+test('연아의 미술관: 완성한 명화는 액자에 걸리고(새로 걸리면 반짝), 빈 액자는 그 그림 놀이로, 창작은 스티커 방', async ({ page }) => {
   await page.goto('/');
   await page.locator('.start-btn').click({ force: true });
-  await page.locator('.sticker-btn').click({ force: true });
+  await page.locator('.gallery-btn').click({ force: true });
+  // 아직 아무것도 안 했으면 첫 방, 액자 8개 모두 빈 액자
+  await expect(page.locator('.gl-frame')).toHaveCount(8);
+  await expect(page.locator('.gl-frame.f-empty')).toHaveCount(8);
+  // 액자·바닥이 화면 안에, 화살표에 가리지 않게
+  for (const b of await page.locator('.gl-frame').evaluateAll(els => els.map(e => e.getBoundingClientRect()))) {
+    expect(b.bottom).toBeLessThanOrEqual(1024 - 140);
+    expect(b.left).toBeGreaterThan(100); expect(b.right).toBeLessThan(1366 - 100);
+  }
+  // 마지막 문 = 스티커 방(창작 그림)
+  await page.locator('.gl-door').last().click({ force: true });
   await expect(page.locator('.st-item').first()).toBeVisible();
   await expect(page.locator('.st-item.got')).toHaveCount(0);
-  const total = await page.locator('.st-item').count();
-  expect(total).toBeGreaterThan(6);
-  // 스티커북 한 쪽이 화면 안에 다 보인다
-  for (const b of await page.locator('.st-item').evaluateAll(els => els.map(e => e.getBoundingClientRect().bottom))) expect(b).toBeLessThanOrEqual(1024);
-  // 스티커가 넘기기 화살표에 가리지 않는다
-  if (await page.locator('.pic-turn.next').count()) {
-    const arrow = (await page.locator('.pic-turn.next').boundingBox())!;
-    const right = Math.max(...await page.locator('.st-item').evaluateAll(els => els.map(e => e.getBoundingClientRect().right)));
-    expect(right).toBeLessThanOrEqual(arrow.x);
-  }
-  await page.locator('.stickers .home-btn').click({ force: true });
+  await page.locator('.gallery .home-btn').click({ force: true });
+  // 첫 명화 하나 완성
   await openFirstTheme(page);
+  const name = await page.locator('.pic-card').first().getAttribute('aria-label');
   await page.locator('.pic-card').first().click({ force: true });
+  if (await page.locator('.mode-choice.m-jigsaw').count()) await page.locator('.mode-choice.m-jigsaw').click({ force: true });
   await page.locator('.choice[aria-label="6조각"]').click({ force: true });
   await page.waitForFunction(() => !!(window as unknown as { __jamo?: { state: () => unknown } }).__jamo?.state());
   await solve(page);
   await expect(page.locator('.jg-done-actions')).toBeVisible({ timeout: 5000 });
   await page.locator('.jg-bar .home-btn').click({ force: true });
-  await page.locator('.sticker-btn').click({ force: true });
-  await expect(page.locator('.st-item.got')).toHaveCount(1);
+  await page.locator('.gallery-btn').click({ force: true });
+  // 그 방부터, 나무 액자로 걸리고 한 번 반짝
+  const hung = page.locator(`.gl-frame[aria-label="${name}"]`);
+  await expect(hung).toHaveClass(/f-wood/);
+  await expect(hung).toHaveClass(/fresh/);
+  await hung.click({ force: true });
+  await expect(page.locator('.gl-view')).toBeVisible();
+  await page.mouse.click(40, 1000);
+  await expect(page.locator('.gl-view')).toHaveCount(0);
+  // 빈 액자 → 그 그림의 놀이(놀이 고르기 또는 조각 고르기 또는 바로 퍼즐)
+  const empty = page.locator('.gl-frame.f-empty').first();
+  const target = await empty.getAttribute('aria-label');
+  await empty.click({ force: true });
+  await expect(page.locator('.mode-choice, .choice, .jg-stage').first()).toBeVisible();
+  if (await page.locator('.pic-card').count()) await expect(page.locator(`.pic-card[aria-label="${target}"]`)).toBeVisible();
 });
 
 test('보호자가 숨긴 그림은 아이 화면에 나오지 않고, 다시 켜면 돌아온다', async ({ page }) => {

@@ -54,6 +54,11 @@
 - 해설 목소리는 수진과 다른 **보호자가 고르는 목소리**: direction.ts VOICES `story`(이름·id 비움) → 녹음 도우미 `tools/voice-helper-story[-missing].html`이 내 목소리 목록/ID 넣기로 고름. 압축 `jamo-audio-eleven-story-*.zip`은 slots.story, 묶음 `pack-story.mp3`. `Voice.say(..., { who: 'story' })` — 멍이·냥이 입은 가만히.
 - 효과음(2026-12-02): 조각 맞춤 `Sfx.snap` = '철컥'(잡음 딸깍 두 번 + 쿵), 찾기 정답 `Sfx.found` = '또링'(두 음 올라감). 찾기 화면의 찾을 것은 위 막대 **가운데** 띠(돋보기 + 큰 동그라미).
 
+## 연아의 미술관(2026-12-02, `docs/design/06-gallery.md`)
+- 홈 오른쪽 위 미술관 단추(예전 스티커북 자리) → `src/screens/gallery/GalleryScreen.tsx`(lazy). 방 = 명화 주제 5개 + 마지막 **스티커 방**(창작 그림, `StickerBook`).
+- 액자: `src/engines/gallery/gallery.ts` — 빈 액자 → 나무(6~12) → 은(20~24) → 금(35), 지난번 방문 뒤 완성하면 한 번 반짝(localStorage `jamo-*gallery-seen`), 처음엔 가장 최근 완성 그림의 방. 숨은 그림 다 찾으면 돋보기 표시.
+- 걸린 그림을 누르면 크게 + 이름(해설 녹음이 있으면 펼친 책), 빈 액자를 누르면 그 그림의 놀이로 바로(App `focusPic` → PicturesScreen `focus`). 저장 형식은 바꾸지 않음.
+
 ## 코드 규칙
 - 그림 id는 영구 키: 바꾸거나 지우지 않는다(빼려면 `hidden: true`).
 - 직소 조각 수는 격자에서 나온다: 6(3×2) 12(4×3) 20(5×4) 24(6×4) 35(7×5) 48(8×6) 63(9×7) 80(10×8) 108(12×9).

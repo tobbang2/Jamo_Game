@@ -16,9 +16,9 @@ import './home.css';
 
 const GROUPS: { id: ThemeGroup; name: string }[] = [{ id: 'art', name: L.groupArt }, { id: 'creative', name: L.groupCreative }];
 
-export function HomeScreen({ content, group, onGroup, onTheme, onOpenParent, onStickers }: {
+export function HomeScreen({ content, group, onGroup, onTheme, onOpenParent, onGallery }: {
   content: Content; group: ThemeGroup | null; onGroup: (g: ThemeGroup | null) => void;
-  onTheme: (t: Theme) => void; onOpenParent: () => void; onStickers: () => void;
+  onTheme: (t: Theme) => void; onOpenParent: () => void; onGallery: () => void;
 }) {
   const all = playableThemes(content);
   const groups = GROUPS.filter(g => all.some(t => t.group === g.id));
@@ -36,12 +36,14 @@ export function HomeScreen({ content, group, onGroup, onTheme, onOpenParent, onS
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 10 L15 24 L29 38" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         )}
-        <button type="button" className="toy sticker-btn" aria-label={L.stickers} {...tapProps(() => { Sfx.pop(); void Voice.say(L.stickers); onStickers(); })}>
-          {/* 스티커북: 별 스티커가 붙은 책 */}
+        <button type="button" className="toy gallery-btn" aria-label={L.gallery} {...tapProps(() => { Sfx.pop(); void Voice.say(L.gallery); onGallery(); })}>
+          {/* 연아의 미술관(예전 스티커북 자리): 기둥 있는 미술관 건물 + 액자 */}
           <svg viewBox="0 0 48 48" aria-hidden="true">
-            <rect x="8" y="7" width="32" height="36" rx="5" fill="var(--paper)" stroke="currentColor" strokeWidth="4" />
-            <path d="M14 7 V43" stroke="currentColor" strokeWidth="4" />
-            <path d="M27 15 L29.6 20.4 L35.5 21.2 L31.2 25.3 L32.3 31.2 L27 28.4 L21.7 31.2 L22.8 25.3 L18.5 21.2 L24.4 20.4 Z" fill="var(--sun)" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M5 17 L24 6 L43 17 Z" fill="var(--sun)" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
+            <path d="M9 19 V37 M39 19 V37" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+            <rect x="15" y="21" width="18" height="13" rx="1.5" fill="#fff" stroke="currentColor" strokeWidth="3" />
+            <path d="M17 32 L22 27 L25 30 L28 27 L31 32 Z" fill="#7BC67E" />
+            <path d="M4 41 H44" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
           </svg>
         </button>
       </header>
