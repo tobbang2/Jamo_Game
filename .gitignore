@@ -8,3 +8,6 @@ node_modules
 /generated
 /tools/voice-helper.html
 /tools/voice-helper-missing.html
+# 녹음 도우미는 만들 때마다 문장 목록이 바뀌므로 저장소에 넣지 않는다(npm run voice-helper -- --missing으로 다시 만듦). 템플릿만 넣는다.
+/tools/voice-helper*.html
+!/tools/voice-helper.template.html
