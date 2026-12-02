@@ -20,7 +20,7 @@
 
 ## 틀린 그림 찾기(재료: 바꾼 그림 + theme.json `spotDiff`)
 - 판 그림과 바꾼 그림을 나란히(각 4:3). 어느 쪽을 눌러도 되고, 찾으면 양쪽에 동그라미, 위 막대의 점이 채워진다.
-- 바꾼 그림 만들기: `docs/art-batch-03.md`(Gemini 편집 프롬프트, 그림 6장 추천).
+- 바꾼 그림 만들기: `docs/art-batch-03.md`(창작 그림용 공통 프롬프트), **명화 8장은 `docs/art-batch-04.md`**(2026-12-02, 그림마다 바꿀 곳 3군데를 정한 프롬프트 — 3차 마무리).
 - 넣기:
   1. 로고 빼기 `python3 scripts/gemini-unmark.py <파일> generated/<id>.diff.png`
   2. `npm run images -- import generated/<id>.diff.png <테마>/<id>.diff` → `src/<id>.diff.jpg`
