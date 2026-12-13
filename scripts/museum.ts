@@ -3,7 +3,7 @@
 // 작은 그림을 받아 점수(밝기·색 풍부함·조각 단서)를 매기고 주제별 모아 보기 시트를 만든다. 고르는 것은 사람(시트를 직접 본다).
 //   npm run museum               → generated/museum/candidates.json + sheet-<주제>.png
 //   npm run museum -- --refresh  → 받아 둔 검색·작은 그림을 버리고 다시
-// 출처: 시카고 미술관(api.artic.edu, IIIF) · 클리블랜드 미술관(openaccess-api.clevelandart.org).
+// 출처: 메트로폴리탄 미술관(v1.1 검색 + 작품 쪽, --seek 때) · 시카고 미술관(api.artic.edu, IIIF) · 클리블랜드 미술관(openaccess-api.clevelandart.org).
 //   메트로폴리탄은 검색 API가 닫혀 있어(2026-12 기준 410) 작품 번호를 알 때만 쓴다.
 // 앱 코드가 아니다(개발 도구): 앱은 외부 주소를 부르지 않는다(CSP).
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -26,14 +26,24 @@ const QUERIES: Record<Topic, string[]> = {
 /** 빼는 소재(제목·주제 낱말): 누드·죽음·사냥감·종교 고난·전쟁·폭풍·어둠 등(04-masterpieces.md 기준 2) */
 const BAN = /\b(nudes?|naked|bath(ers?|ing)?|dead|death|dying|skulls?|vanitas|hunt(ing|er|ers)?|game piece|dead game|crucif\w*|christ|jesus|martyr\w*|saints?|madonna|virgin|holy|biblical|religio\w*|battle|war|warriors?|soldiers?|execution|blood|wreck|shipwreck|storm|fire|burning|slaughter\w*|butcher\w*|kill\w*|fight\w*|prison|funeral|mourn\w*|grief|sick|plague|devil|hell|demons?|satan|witch\w*|ghosts?|night|nocturne|moonlight|drunk\w*|smok\w*|weapons?|guns?|swords?)\b/i;
 
-const OUT = 'generated/museum';
+/** 숨은 그림 찾기용(2026-12-13): 찾을 것이 많은 북적이는 장면을 주제어로. `npm run museum -- --seek` → generated/museum-seek */
+const SEEK_QUERIES: Record<Topic, string[]> = {
+  animal: ['farm animals', 'barnyard', 'peaceable kingdom', 'cattle pasture', 'poultry yard', 'zoo animals', 'sheep flock'],
+  plant: ['garden party', 'flower market', 'orchard harvest', 'picking flowers', 'vegetable market', 'garden figures'],
+  water: ['harbor scene', 'regatta', 'fishing village', 'beach figures', 'ferry', 'boats harbor'],
+  people: ['skaters', 'children games', 'village fair', 'kermis', 'festival', 'market square', 'street scene', 'circus'],
+  land: ['winter village', 'harvest', 'village street', 'town view', 'farm yard', 'country fair'],
+};
+const seekMode = process.argv.includes('--seek');
+if (seekMode) Object.assign(QUERIES, SEEK_QUERIES);
+const OUT = seekMode ? 'generated/museum-seek' : 'generated/museum';
 const THUMB_W = 843;   // 시카고 IIIF가 허용하는 너비(480은 403)
 const UA = { 'AIC-User-Agent': 'jamo-play (child puzzle app, dev tool)', 'User-Agent': 'jamo-play-dev' };
 const refresh = process.argv.includes('--refresh');
 
 export interface Cand {
   key: string;            // aic-123 / cma-456
-  src: 'aic' | 'cma';
+  src: 'aic' | 'cma' | 'met';
   id: string;
   title: string; artist: string; date: string; origin: string;
   w: number; h: number;   // 원본 크기
@@ -69,6 +79,7 @@ function existing(): Set<string> {
     const c = (p as { credit?: string }).credit ?? '';
     const a = c.match(/artic\.edu\/artworks\/(\d+)/); if (a) s.add(`aic-${a[1]}`);
     const m = c.match(/clevelandart\.org\/art\/([\w.]+)/); if (m) s.add(`cma-acc-${m[1]}`);
+    const e = c.match(/metmuseum\.org\/art\/collection\/search\/(\d+)/); if (e) s.add(`met-${e[1]}`);
   }
   return s;
 }
@@ -123,6 +134,34 @@ async function searchCma(q: string, topic: Topic): Promise<Cand[]> {
   });
 }
 
+/** 메트로폴리탄: v1.1 검색(쪽 나눔) → 작품 쪽에서 공공 영역·그림 확인. 그림 크기(px)는 모르니 cm 비율만 쓰고 해상도는 통과로 본다(원본은 대체로 매우 큼) */
+async function searchMet(q: string, topic: Topic): Promise<Cand[]> {
+  const j = await getJson(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=${encodeURIComponent(q)}&isPublicDomain=true&hasImages=true&medium=Paintings&limit=40&offset=0`) as { objectIDs?: number[] };
+  const out: Cand[] = [];
+  for (const oid of (j.objectIDs ?? []).slice(0, 40)) {
+    let d: Record<string, unknown>;
+    try { d = await getJson(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${oid}`) as Record<string, unknown>; } catch { continue; }
+    await sleep(120);
+    if (!d.isPublicDomain || !d.primaryImage || !d.primaryImageSmall || d.classification && !/paint/i.test(String(d.classification))) continue;
+    const tags = ((d.tags as { term: string }[] | null) ?? []).map(t => t.term);
+    const title = String(d.title ?? ''), words = [title, ...tags].join(' | ');
+    if (BAN.test(words)) continue;
+    if (!about(q, words)) continue;
+    const dm = String(d.dimensions ?? '').match(/\(([\d.]+) x ([\d.]+) cm\)/);
+    const hcm = dm ? Number(dm[1]) : 0, wcm = dm ? Number(dm[2]) : 0;
+    if (!hcm || !wcm) continue;
+    const artist = String(d.artistDisplayName || '작가 미상'), date = String(d.objectDate ?? '');
+    out.push({
+      key: `met-${oid}`, src: 'met', id: String(oid), title, artist, date, origin: String(d.culture ?? ''),
+      w: Math.round(wcm * 100), h: Math.round(hcm * 100), topic, also: [],
+      page: `https://www.metmuseum.org/art/collection/search/${oid}`,
+      image: String(d.primaryImage), thumb: String(d.primaryImageSmall),
+      credit: `${artist}, 「${title}」(${date}), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/${oid}`, words,
+    } satisfies Cand);
+  }
+  return out;
+}
+
 /** 점수: 밝기(평균 밝기), 색 풍부함(Hasler–Süsstrunk), 조각 단서(4:3 가운데를 5×4로 나눠 밋밋하지 않은 칸 비율) */
 async function score(buf: Buffer): Promise<NonNullable<Cand['score']>> {
   const img = sharp(buf).removeAlpha();
@@ -170,11 +209,19 @@ async function main() {
   mkdirSync(join(OUT, 'thumbs'), { recursive: true });
   const cacheFile = join(OUT, 'search.json');
   let found: Cand[];
-  if (existsSync(cacheFile)) found = JSON.parse(readFileSync(cacheFile, 'utf8'));
+  const metFile = join(OUT, 'search-met.json');
+  if (seekMode && existsSync(cacheFile) && !existsSync(metFile)) {   // 시카고·클리블랜드 검색은 받아 뒀고 메트로폴리탄만 더한다
+    const extra: Cand[] = [];
+    for (const topic of Object.keys(QUERIES) as Topic[]) for (const q of QUERIES[topic]) {
+      try { const r = await searchMet(q, topic); extra.push(...r); console.log(`${TOPIC_NAME[topic]} met "${q}": ${r.length}`); } catch (e) { console.log(`${TOPIC_NAME[topic]} met "${q}": 실패 ${(e as Error).message}`); }
+    }
+    writeFileSync(metFile, JSON.stringify(extra));
+  }
+  if (existsSync(cacheFile)) { found = JSON.parse(readFileSync(cacheFile, 'utf8')); if (existsSync(metFile)) found.push(...JSON.parse(readFileSync(metFile, 'utf8'))); }
   else {
     found = [];
     for (const topic of Object.keys(QUERIES) as Topic[]) for (const q of QUERIES[topic]) {
-      for (const [name, fn] of [['aic', searchAic], ['cma', searchCma]] as const) {
+      for (const [name, fn] of (seekMode ? [['aic', searchAic], ['cma', searchCma], ['met', searchMet]] : [['aic', searchAic], ['cma', searchCma]]) as unknown as [string, (q: string, t: Topic) => Promise<Cand[]>][]) {
         try { const r = await fn(q, topic); found.push(...r); console.log(`${TOPIC_NAME[topic]} ${name} "${q}": ${r.length}`); }
         catch (e) { console.log(`${TOPIC_NAME[topic]} ${name} "${q}": 실패 ${(e as Error).message}`); }
         await sleep(400);

@@ -1558,5 +1558,605 @@
       "80": 0.863,
       "108": 0.889
     }
+  },
+  "millet-haystacks-sheep": {
+    "src": "792a807136525405d0516e6fece49c412aa6a20d5a7bb6b59d25930bd33cec81",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "millet-haystacks-sheep.73a62f7f.webp",
+    "thumb": "millet-haystacks-sheep.t.6820b039.webp",
+    "srcW": 3712,
+    "srcH": 2784,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.042,
+      "35": 0.029,
+      "48": 0.063,
+      "63": 0.127,
+      "80": 0.113,
+      "108": 0.13
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.167,
+      "20": 0.45,
+      "24": 0.5,
+      "35": 0.486,
+      "48": 0.583,
+      "63": 0.714,
+      "80": 0.625,
+      "108": 0.722
+    }
+  },
+  "mauve-shepherdess": {
+    "src": "c2b387b36ba035268ba90100ba515eba7645e751c6ff83fe2de09077ba057d46",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "mauve-shepherdess.f6afe909.webp",
+    "thumb": "mauve-shepherdess.t.86469d76.webp",
+    "srcW": 3561,
+    "srcH": 2671,
+    "clue": {
+      "6": 0,
+      "12": 0.333,
+      "20": 0.25,
+      "24": 0.25,
+      "35": 0.429,
+      "48": 0.396,
+      "63": 0.429,
+      "80": 0.487,
+      "108": 0.519
+    },
+    "alike": {
+      "6": 0.667,
+      "12": 0.917,
+      "20": 0.95,
+      "24": 0.958,
+      "35": 1,
+      "48": 0.979,
+      "63": 0.984,
+      "80": 0.963,
+      "108": 0.991
+    }
+  },
+  "millet-calf-peasants": {
+    "src": "ddcda3df5bb2814713b72a2934d1a130e9185ea789b5c1e05b9bd49b5afeccd4",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "millet-calf-peasants.32167b7f.webp",
+    "thumb": "millet-calf-peasants.t.d99b899a.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.042,
+      "35": 0.086,
+      "48": 0.083,
+      "63": 0.143,
+      "80": 0.163,
+      "108": 0.148
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.15,
+      "24": 0.25,
+      "35": 0.229,
+      "48": 0.396,
+      "63": 0.444,
+      "80": 0.463,
+      "108": 0.593
+    }
+  },
+  "strij-cattle-river": {
+    "src": "c7283eadda352066aa444f17bb9623aefdacde5f0c148540894d0f4cb330c773",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "strij-cattle-river.29af6c8c.webp",
+    "thumb": "strij-cattle-river.t.e5bff03c.webp",
+    "srcW": 3641,
+    "srcH": 2731,
+    "clue": {
+      "6": 0.167,
+      "12": 0.167,
+      "20": 0.45,
+      "24": 0.417,
+      "35": 0.4,
+      "48": 0.5,
+      "63": 0.508,
+      "80": 0.575,
+      "108": 0.62
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.167,
+      "20": 0.5,
+      "24": 0.625,
+      "35": 0.743,
+      "48": 0.75,
+      "63": 0.857,
+      "80": 0.825,
+      "108": 0.898
+    }
+  },
+  "fantin-latour-flowers": {
+    "src": "a0c578a1975bf66bc79460c04848de21c0d828956ffd114bd1ed6bf74d443324",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "fantin-latour-flowers.2d0c5dd8.webp",
+    "thumb": "fantin-latour-flowers.t.1f31ab3d.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0.083,
+      "20": 0.1,
+      "24": 0.083,
+      "35": 0.171,
+      "48": 0.208,
+      "63": 0.254,
+      "80": 0.25,
+      "108": 0.278
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.167,
+      "20": 0.1,
+      "24": 0.167,
+      "35": 0.286,
+      "48": 0.333,
+      "63": 0.333,
+      "80": 0.375,
+      "108": 0.5
+    }
+  },
+  "pissarro-public-garden": {
+    "src": "bcf4202be77967994da6531974fbb5f6a19f7288db4909d01e85d601e8f08137",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "pissarro-public-garden.4b649d24.webp",
+    "thumb": "pissarro-public-garden.t.1887e49c.webp",
+    "srcW": 3650,
+    "srcH": 2738,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.083,
+      "35": 0.086,
+      "48": 0.188,
+      "63": 0.19,
+      "80": 0.225,
+      "108": 0.241
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.333,
+      "20": 0.2,
+      "24": 0.25,
+      "35": 0.2,
+      "48": 0.417,
+      "63": 0.508,
+      "80": 0.525,
+      "108": 0.602
+    }
+  },
+  "monet-argenteuil-house": {
+    "src": "c39bef5d5a3a2b7eb0103003f4380e57f55a12f14a7d382b9d6c17c0092b6c5d",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monet-argenteuil-house.23c2e7f9.webp",
+    "thumb": "monet-argenteuil-house.t.cfd229d3.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0.063,
+      "63": 0.095,
+      "80": 0.087,
+      "108": 0.102
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.292,
+      "35": 0.429,
+      "48": 0.479,
+      "63": 0.508,
+      "80": 0.65,
+      "108": 0.759
+    }
+  },
+  "gauguin-big-tree": {
+    "src": "42e455edd79dad56206549b5a381dfb92179d9a86ce285cf4aa6875189cf43a1",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "gauguin-big-tree.6d55afb3.webp",
+    "thumb": "gauguin-big-tree.t.87f2546e.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0,
+      "63": 0,
+      "80": 0,
+      "108": 0
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.083,
+      "35": 0.057,
+      "48": 0.104,
+      "63": 0.175,
+      "80": 0.113,
+      "108": 0.222
+    }
+  },
+  "pissarro-fishmarket": {
+    "src": "ce64e08b47865748cab157ba942887afee9feb96057f26b6d5bfbca393d1cc15",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "pissarro-fishmarket.808ca0dd.webp",
+    "thumb": "pissarro-fishmarket.t.7f4b20ab.webp",
+    "srcW": 3400,
+    "srcH": 2550,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.05,
+      "24": 0.042,
+      "35": 0.114,
+      "48": 0.188,
+      "63": 0.111,
+      "80": 0.175,
+      "108": 0.222
+    },
+    "alike": {
+      "6": 0.667,
+      "12": 0.167,
+      "20": 0.2,
+      "24": 0.375,
+      "35": 0.657,
+      "48": 0.75,
+      "63": 0.905,
+      "80": 0.762,
+      "108": 0.833
+    }
+  },
+  "monet-etretat-boats": {
+    "src": "7e9299c1def6e4cb4521feef483a6a22e63302e805e15e7dfe9d2e793d5fbc32",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "monet-etretat-boats.58165f35.webp",
+    "thumb": "monet-etretat-boats.t.51de9706.webp",
+    "srcW": 3000,
+    "srcH": 2250,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0.021,
+      "63": 0.048,
+      "80": 0.113,
+      "108": 0.13
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.417,
+      "20": 0.25,
+      "24": 0.292,
+      "35": 0.314,
+      "48": 0.521,
+      "63": 0.619,
+      "80": 0.55,
+      "108": 0.593
+    }
+  },
+  "homer-boys-dory": {
+    "src": "edcd243539130528386240826be8e225541f8cdd516b501b0427d62ee4132f34",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "homer-boys-dory.144ff579.webp",
+    "thumb": "homer-boys-dory.t.9cbab97e.webp",
+    "srcW": 3444,
+    "srcH": 2583,
+    "clue": {
+      "6": 0,
+      "12": 0.083,
+      "20": 0.1,
+      "24": 0.083,
+      "35": 0.143,
+      "48": 0.292,
+      "63": 0.254,
+      "80": 0.287,
+      "108": 0.296
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.333,
+      "20": 0.35,
+      "24": 0.375,
+      "35": 0.514,
+      "48": 0.5,
+      "63": 0.492,
+      "80": 0.537,
+      "108": 0.611
+    }
+  },
+  "renoir-bay-naples": {
+    "src": "4e5d807905ccf8f769f1c6f0568695031d65033770a51c5013bbb004362f66a2",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "renoir-bay-naples.2c3adea7.webp",
+    "thumb": "renoir-bay-naples.t.c3e34a04.webp",
+    "srcW": 3552,
+    "srcH": 2664,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.083,
+      "35": 0.171,
+      "48": 0.229,
+      "63": 0.349,
+      "80": 0.4,
+      "108": 0.444
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0.5,
+      "20": 0.6,
+      "24": 0.625,
+      "35": 0.657,
+      "48": 0.75,
+      "63": 0.73,
+      "80": 0.8,
+      "108": 0.815
+    }
+  },
+  "valadon-circus": {
+    "src": "2d2edc393cdcda7c0dfeda7fc06137ec65e5d712d9dbe713e2d0effff3fc9cda",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "valadon-circus.8256368a.webp",
+    "thumb": "valadon-circus.t.61156aa2.webp",
+    "srcW": 3400,
+    "srcH": 2550,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0.021,
+      "63": 0.016,
+      "80": 0.063,
+      "108": 0.083
+    },
+    "alike": {
+      "6": 0.333,
+      "12": 0.333,
+      "20": 0.5,
+      "24": 0.542,
+      "35": 0.486,
+      "48": 0.5,
+      "63": 0.571,
+      "80": 0.6,
+      "108": 0.509
+    }
+  },
+  "blum-ikao-street": {
+    "src": "9d0fe67b3eb039c6e215dd671a7878754050384c440b9f15cd26517889415b2f",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "blum-ikao-street.c9afd601.webp",
+    "thumb": "blum-ikao-street.t.483589e1.webp",
+    "srcW": 3654,
+    "srcH": 2741,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0.021,
+      "63": 0.063,
+      "80": 0.063,
+      "108": 0.065
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.083,
+      "35": 0.114,
+      "48": 0.188,
+      "63": 0.206,
+      "80": 0.163,
+      "108": 0.213
+    }
+  },
+  "andrews-starr-children": {
+    "src": "960ef54bcb71d530e9678680a556025ee3b65bdb8a0be654409daa03a3aa1dc2",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "andrews-starr-children.44f164ed.webp",
+    "thumb": "andrews-starr-children.t.93ef06ab.webp",
+    "srcW": 3658,
+    "srcH": 2744,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.086,
+      "48": 0.083,
+      "63": 0.079,
+      "80": 0.175,
+      "108": 0.185
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.15,
+      "24": 0.083,
+      "35": 0.143,
+      "48": 0.229,
+      "63": 0.333,
+      "80": 0.3,
+      "108": 0.407
+    }
+  },
+  "devis-shaw-family": {
+    "src": "c91b64d48f533d503925c6d72cf2ff1829e4b1c67eef0eca78ec39a9c8b45a17",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "devis-shaw-family.1aef9a23.webp",
+    "thumb": "devis-shaw-family.t.23d925e4.webp",
+    "srcW": 2619,
+    "srcH": 1964,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0.086,
+      "48": 0.104,
+      "63": 0.063,
+      "80": 0.188,
+      "108": 0.194
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.083,
+      "35": 0.314,
+      "48": 0.479,
+      "63": 0.603,
+      "80": 0.588,
+      "108": 0.574
+    }
+  },
+  "hidley-poestenkill": {
+    "src": "4e3a839c2f7a6cd612efefc4257da15c943f975be55f2706508a1c80e23232bf",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "hidley-poestenkill.dc9db4f9.webp",
+    "thumb": "hidley-poestenkill.t.fb4486a8.webp",
+    "srcW": 2468,
+    "srcH": 1851,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0,
+      "35": 0,
+      "48": 0.021,
+      "63": 0,
+      "80": 0.025,
+      "108": 0.019
+    },
+    "alike": {
+      "6": 0,
+      "12": 0.167,
+      "20": 0,
+      "24": 0.083,
+      "35": 0.171,
+      "48": 0.208,
+      "63": 0.286,
+      "80": 0.35,
+      "108": 0.398
+    }
+  },
+  "cimaroli-brenta": {
+    "src": "008a26979b62d10abcb73d0af923444c07ea02aac8e2951caf0069bc773e3eee",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "cimaroli-brenta.5a71c061.webp",
+    "thumb": "cimaroli-brenta.t.983189c9.webp",
+    "srcW": 3723,
+    "srcH": 2792,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.2,
+      "24": 0.125,
+      "35": 0.171,
+      "48": 0.167,
+      "63": 0.175,
+      "80": 0.237,
+      "108": 0.259
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.125,
+      "35": 0.2,
+      "48": 0.188,
+      "63": 0.27,
+      "80": 0.35,
+      "108": 0.343
+    }
+  },
+  "bellotto-pirna": {
+    "src": "2c7d5de1d586f6a0c812a2846047d443e0c61858cd979e7b5edbd0af1f661427",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "bellotto-pirna.670048b2.webp",
+    "thumb": "bellotto-pirna.t.2574fd5b.webp",
+    "srcW": 2419,
+    "srcH": 1814,
+    "clue": {
+      "6": 0,
+      "12": 0.333,
+      "20": 0.25,
+      "24": 0.25,
+      "35": 0.343,
+      "48": 0.313,
+      "63": 0.333,
+      "80": 0.362,
+      "108": 0.324
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0,
+      "24": 0.167,
+      "35": 0.457,
+      "48": 0.458,
+      "63": 0.524,
+      "80": 0.613,
+      "108": 0.676
+    }
+  },
+  "sisley-marly": {
+    "src": "09af3954f3e609e86e9939006bf42878f867eaae3e59232375ab4af7ab1aa1b4",
+    "params": "{\"ART\":{\"w\":2048,\"h\":1536,\"quality\":85,\"kernel\":\"lanczos3\",\"sharpenWhenUpscaled\":0.6},\"THUMB\":{\"w\":480,\"h\":360,\"quality\":80}}",
+    "art": "sisley-marly.859cc773.webp",
+    "thumb": "sisley-marly.t.e84c3997.webp",
+    "srcW": 3399,
+    "srcH": 2549,
+    "clue": {
+      "6": 0,
+      "12": 0,
+      "20": 0.05,
+      "24": 0.042,
+      "35": 0.143,
+      "48": 0.167,
+      "63": 0.143,
+      "80": 0.2,
+      "108": 0.176
+    },
+    "alike": {
+      "6": 0,
+      "12": 0,
+      "20": 0.1,
+      "24": 0.375,
+      "35": 0.514,
+      "48": 0.563,
+      "63": 0.619,
+      "80": 0.675,
+      "108": 0.713
+    }
   }
 }

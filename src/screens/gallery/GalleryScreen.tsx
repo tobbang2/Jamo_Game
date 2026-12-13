@@ -86,7 +86,7 @@ export default function GalleryScreen({ content, data, onHome, onOpen }: {
         <div className="gl-room gl-sticker-room"><StickerBook pictures={r.pictures} data={data} /></div>
       ) : (
         <div className="gl-room" key={r.id}>
-          <div className={`gl-wall n${Math.min(r.pictures.length, 8)}`}>
+          <div className={`gl-wall n${Math.min(r.pictures.length, 12)}`}>
             {r.pictures.map((pic, i) => {
               const rec = data.pictures[pic.id];
               const fr = frameOf(rec);

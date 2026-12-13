@@ -24,6 +24,8 @@
 
 .gl-room { position: absolute; left: 0; right: 0; top: 110px; bottom: 140px; display: grid; place-items: center; animation: fade-in .25s; }
 .gl-wall { display: grid; grid-template-columns: repeat(4, 258px); column-gap: 26px; row-gap: 76px; align-items: center; justify-items: center; padding-top: 30px; }
+/* 그림이 9장 넘으면 석 줄: 작게 줄여 위 막대와 바닥 사이에 맞춘다(숨은 그림용 명화를 더하며 방마다 12장) */
+.gl-wall.n9, .gl-wall.n10, .gl-wall.n11, .gl-wall.n12 { scale: .8; row-gap: 62px; padding-top: 0; }
 .gl-turn { position: absolute; top: 50%; translate: 0 -50%; width: 76px; height: 120px; display: grid; place-items: center; background: var(--paper); border-radius: 30px; }
 .gl-turn svg { width: 44px; height: 44px; }
 .gl-turn.prev { left: calc(env(safe-area-inset-left) + 20px); }

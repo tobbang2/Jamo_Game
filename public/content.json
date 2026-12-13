@@ -1,5 +1,5 @@
 {
-  "version": "2f6ff7e9a3",
+  "version": "fa436d84e8",
   "themes": [
     {
       "id": "art-animal",
@@ -265,6 +265,244 @@
               ]
             }
           ]
+        },
+        {
+          "id": "millet-haystacks-sheep",
+          "source": "builtin",
+          "name": "건초 더미와 양들",
+          "say": "커다란 건초 더미 앞에서 양들이 풀을 먹는 그림",
+          "credit": "Jean-François Millet, 「Haystacks: Autumn」(ca. 1874), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437097 · 4:3으로 자름",
+          "art": "art/millet-haystacks-sheep.73a62f7f.webp",
+          "thumb": "art/millet-haystacks-sheep.t.6820b039.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 12
+          },
+          "story": "밀레라는 화가가 가을 들판을 그렸어. 하늘엔 구름이 잔뜩 몰려오는데, 양들은 느긋하게 풀을 뜯고 있어. 커다란 건초 더미는 양들이 겨울에 먹을 밥이야. 건초 더미 앞에 서 있는 양치기 아저씨는 어디 있을까?",
+          "seek": [
+            {
+              "say": "건초 더미",
+              "spots": [
+                [
+                  0.34,
+                  0.42,
+                  0.09
+                ],
+                [
+                  0.65,
+                  0.42,
+                  0.09
+                ]
+              ]
+            },
+            {
+              "say": "양치기 아저씨",
+              "spots": [
+                [
+                  0.43,
+                  0.545,
+                  0.03
+                ]
+              ]
+            },
+            {
+              "say": "갈색 양",
+              "spots": [
+                [
+                  0.163,
+                  0.66,
+                  0.035
+                ]
+              ]
+            },
+            {
+              "say": "농장 집",
+              "spots": [
+                [
+                  0.875,
+                  0.47,
+                  0.06
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mauve-shepherdess",
+          "source": "builtin",
+          "name": "양치기 소녀와 양떼",
+          "say": "양치기 소녀가 양떼와 걸어오는 그림",
+          "credit": "Anton Mauve, 「A Shepherdess and Her Flock」(), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437043 · 4:3으로 자름",
+          "art": "art/mauve-shepherdess.f6afe909.webp",
+          "thumb": "art/mauve-shepherdess.t.86469d76.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 6
+          },
+          "story": "마우베라는 화가가 해 질 무렵 들길을 그렸어. 양치기 소녀가 아기 양을 안고 양들과 함께 집으로 돌아오고 있어. 뒤에서는 강아지가 천천히 따라오고 있지. 아기 양을 안고 있는 사람은 어디 있을까?",
+          "seek": [
+            {
+              "say": "양치기 소녀",
+              "spots": [
+                [
+                  0.53,
+                  0.46,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "say": "강아지",
+              "spots": [
+                [
+                  0.8,
+                  0.67,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "아기 양",
+              "spots": [
+                [
+                  0.255,
+                  0.67,
+                  0.04
+                ],
+                [
+                  0.65,
+                  0.7,
+                  0.035
+                ]
+              ]
+            },
+            {
+              "say": "나무",
+              "spots": [
+                [
+                  0.69,
+                  0.33,
+                  0.06
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "millet-calf-peasants",
+          "source": "builtin",
+          "name": "새로 태어난 송아지",
+          "say": "방금 태어난 송아지를 데려오는 그림",
+          "credit": "Jean François Millet, 「Peasants Bringing Home a Calf Born in the Fields」(1864), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/111648 · 4:3으로 자름",
+          "art": "art/millet-calf-peasants.32167b7f.webp",
+          "thumb": "art/millet-calf-peasants.t.d99b899a.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          },
+          "story": "들판에서 송아지가 태어났어. 아저씨 두 분이 지푸라기를 깐 들것에 아기 송아지를 태우고 조심조심 걸어가고 있어. 엄마 소도 옆에서 함께 걷고 있지. 아기 송아지는 어디에 누워 있을까?",
+          "seek": [
+            {
+              "say": "송아지",
+              "spots": [
+                [
+                  0.63,
+                  0.578,
+                  0.045
+                ]
+              ]
+            },
+            {
+              "say": "엄마 소",
+              "spots": [
+                [
+                  0.25,
+                  0.53,
+                  0.1
+                ]
+              ]
+            },
+            {
+              "say": "밀짚모자",
+              "spots": [
+                [
+                  0.367,
+                  0.317,
+                  0.045
+                ]
+              ]
+            },
+            {
+              "say": "꼬마 아이",
+              "spots": [
+                [
+                  0.925,
+                  0.545,
+                  0.04
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "strij-cattle-river",
+          "source": "builtin",
+          "name": "강가의 소들",
+          "say": "강가에서 소들이 쉬고 있는 그림",
+          "credit": "Jacob van Strij, 「Landscape with Cattle」(probably ca. 1800), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437760 · 4:3으로 자름",
+          "art": "art/strij-cattle-river.29af6c8c.webp",
+          "thumb": "art/strij-cattle-river.t.e5bff03c.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 6
+          },
+          "story": "한 화가가 해 질 무렵 강가에서 쉬고 있는 소들을 그렸어. 소들이 풀밭에 앉아 천천히 되새김질을 하고 있어. 그 옆에서 아저씨가 낮잠을 자고, 강아지도 졸고 있지. 낮잠 자는 아저씨 곁에는 누가 있을까?",
+          "seek": [
+            {
+              "say": "검은 소",
+              "spots": [
+                [
+                  0.225,
+                  0.656,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "say": "강아지",
+              "spots": [
+                [
+                  0.77,
+                  0.817,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "say": "돛단배",
+              "spots": [
+                [
+                  0.842,
+                  0.644,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "say": "말",
+              "spots": [
+                [
+                  0.95,
+                  0.694,
+                  0.05
+                ]
+              ]
+            }
+          ]
         }
       ]
     },
@@ -505,6 +743,249 @@
               ]
             }
           ]
+        },
+        {
+          "id": "fantin-latour-flowers",
+          "source": "builtin",
+          "name": "꽃다발",
+          "say": "알록달록 예쁜 꽃다발 그림",
+          "credit": "Henri Fantin-Latour, 「Still Life with Flowers」(1881), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/72180 · 4:3으로 자름",
+          "art": "art/fantin-latour-flowers.2d0c5dd8.webp",
+          "thumb": "art/fantin-latour-flowers.t.1f31ab3d.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          },
+          "story": "앙리 팡탱라투르라는 화가는 꽃 그림을 아주 잘 그렸어. 하얀 꽃, 분홍 꽃, 빨간 꽃이 한데 모여 커다란 꽃다발이 되었어. 화가는 꽃이 시들기 전에 얼른 그려야 했대. 주황색 꽃은 어디 있을까?",
+          "seek": [
+            {
+              "say": "빨간 꽃",
+              "spots": [
+                [
+                  0.225,
+                  0.745,
+                  0.08
+                ]
+              ]
+            },
+            {
+              "say": "주황 꽃",
+              "spots": [
+                [
+                  0.6,
+                  0.545,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "보라 꽃",
+              "spots": [
+                [
+                  0.367,
+                  0.39,
+                  0.06
+                ],
+                [
+                  0.667,
+                  0.633,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "분홍 꽃",
+              "spots": [
+                [
+                  0.146,
+                  0.52,
+                  0.06
+                ],
+                [
+                  0.9,
+                  0.745,
+                  0.06
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pissarro-public-garden",
+          "source": "builtin",
+          "name": "공원에서 놀아요",
+          "say": "사람들이 공원에서 산책하는 그림",
+          "credit": "Camille Pissarro, 「The Public Garden at Pontoise」(1874), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437301 · 4:3으로 자름",
+          "art": "art/pissarro-public-garden.4b649d24.webp",
+          "thumb": "art/pissarro-public-garden.t.1887e49c.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          },
+          "story": "피사로라는 화가가 봄날 공원을 그렸어. 아가씨들이 산책하고, 엄마는 유모차를 밀고, 아이는 공을 가지고 놀고 있어. 커다란 나무가 그늘을 만들어 주고 있지. 아이가 가지고 놀던 공은 어디 있을까?",
+          "seek": [
+            {
+              "say": "공",
+              "spots": [
+                [
+                  0.76,
+                  0.883,
+                  0.025
+                ]
+              ]
+            },
+            {
+              "say": "유모차",
+              "spots": [
+                [
+                  0.925,
+                  0.77,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "say": "파란 옷 아이",
+              "spots": [
+                [
+                  0.658,
+                  0.77,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "say": "큰 나무",
+              "spots": [
+                [
+                  0.46,
+                  0.45,
+                  0.05
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monet-argenteuil-house",
+          "source": "builtin",
+          "name": "모네의 정원",
+          "say": "모네네 집 정원에서 노는 아이 그림",
+          "credit": "Claude Monet, 「The Artist's House at Argenteuil」(1873), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/16554 · 4:3으로 자름",
+          "art": "art/monet-argenteuil-house.23c2e7f9.webp",
+          "thumb": "art/monet-argenteuil-house.t.cfd229d3.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          },
+          "story": "모네는 자기 집 정원을 그렸어. 꼬마가 굴렁쇠를 굴리며 놀고, 문 앞에는 엄마가 서 있어. 파란 무늬 항아리마다 예쁜 꽃과 풀이 자라고 있지. 굴렁쇠를 가진 아이는 어디 있을까?",
+          "seek": [
+            {
+              "say": "굴렁쇠 하는 아이",
+              "spots": [
+                [
+                  0.46,
+                  0.87,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "파란 항아리",
+              "spots": [
+                [
+                  0.258,
+                  0.83,
+                  0.05
+                ],
+                [
+                  0.655,
+                  0.82,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "파란 옷 아줌마",
+              "spots": [
+                [
+                  0.817,
+                  0.58,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "say": "구름",
+              "spots": [
+                [
+                  0.19,
+                  0.1,
+                  0.07
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gauguin-big-tree",
+          "source": "builtin",
+          "name": "커다란 나무",
+          "say": "커다란 나무 아래 사람들이 쉬는 그림",
+          "credit": "Paul Gauguin, 「Te raau rahi (The Big Tree)」(1891), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/111062 · 4:3으로 자름",
+          "art": "art/gauguin-big-tree.6d55afb3.webp",
+          "thumb": "art/gauguin-big-tree.t.87f2546e.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          },
+          "story": "고갱은 따뜻한 섬나라에서 이 그림을 그렸어. 큰 나무가 하늘 높이 가지를 뻗고, 그 아래에서 사람들이 쉬고 있어. 풀밭에서는 강아지가 낮잠을 자고 있지. 빨간 옷을 입은 사람은 어디 있을까?",
+          "seek": [
+            {
+              "say": "강아지",
+              "spots": [
+                [
+                  0.82,
+                  0.94,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "빨간 옷 사람",
+              "spots": [
+                [
+                  0.883,
+                  0.655,
+                  0.045
+                ]
+              ]
+            },
+            {
+              "say": "밀짚모자 쓴 사람",
+              "spots": [
+                [
+                  0.73,
+                  0.83,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "초가집",
+              "spots": [
+                [
+                  0.583,
+                  0.6,
+                  0.09
+                ]
+              ]
+            }
+          ]
         }
       ]
     },
@@ -735,6 +1216,274 @@
             "maxPieces": 20
           },
           "story": "시냐크라는 화가가 작은 점을 콕콕 찍어서 강가 마을을 그렸어. 점으로 그리는 방법은 친구 화가 쇠라가 처음 생각해 냈대. 강물은 파란 점, 모래밭은 노란 점으로 그렸지. 강 건너 마을의 뾰족한 교회를 찾아볼래?"
+        },
+        {
+          "id": "pissarro-fishmarket",
+          "source": "builtin",
+          "name": "시끌벅적 항구 시장",
+          "say": "항구 시장에 사람이 가득한 그림",
+          "credit": "Camille Pissarro (French, 1830–1903), 「Fishmarket」(1902), 클리블랜드 미술관 소장(2020.113) · CC0 · https://clevelandart.org/art/2020.113 · 4:3으로 자름",
+          "art": "art/pissarro-fishmarket.808ca0dd.webp",
+          "thumb": "art/pissarro-fishmarket.t.7f4b20ab.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          },
+          "story": "피사로가 항구 시장을 높은 곳에서 내려다보며 그렸어. 사람들이 바글바글 모여 물건을 사고팔고 있지. 저 멀리 항구에는 커다란 배도 서 있어. 둥근 문이 있는 큰 건물은 어디 있을까?",
+          "seek": [
+            {
+              "say": "큰 배",
+              "spots": [
+                [
+                  0.825,
+                  0.63,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "say": "둥근 문",
+              "spots": [
+                [
+                  0.2,
+                  0.71,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "마차",
+              "spots": [
+                [
+                  0.42,
+                  0.68,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "say": "연기",
+              "spots": [
+                [
+                  0.76,
+                  0.3,
+                  0.1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monet-etretat-boats",
+          "source": "builtin",
+          "name": "바다로 떠나는 배",
+          "say": "고깃배들이 바다로 떠나는 그림",
+          "credit": "Claude Monet, 「The Departure of the Boats, Étretat」(1885), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/81540 · 4:3으로 자름",
+          "art": "art/monet-etretat-boats.58165f35.webp",
+          "thumb": "art/monet-etretat-boats.t.51de9706.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 6
+          },
+          "story": "모네가 바닷가 마을에서 고깃배가 떠나는 아침을 그렸어. 바닷가에는 사람들이 모여 배를 배웅하고 있어. 뾰족한 지붕 집은 어부들이 그물을 넣어 두는 창고야. 노란 배는 어디 있을까?",
+          "seek": [
+            {
+              "say": "돛단배",
+              "spots": [
+                [
+                  0.154,
+                  0.24,
+                  0.09
+                ],
+                [
+                  0.646,
+                  0.233,
+                  0.07
+                ],
+                [
+                  0.46,
+                  0.18,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "노란 배",
+              "spots": [
+                [
+                  0.758,
+                  0.395,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "say": "초록 창문",
+              "spots": [
+                [
+                  0.89,
+                  0.71,
+                  0.04
+                ],
+                [
+                  0.967,
+                  0.81,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "say": "뾰족 지붕",
+              "spots": [
+                [
+                  0.41,
+                  0.5,
+                  0.1
+                ],
+                [
+                  0.65,
+                  0.65,
+                  0.1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "homer-boys-dory",
+          "source": "builtin",
+          "name": "배 타는 소년들",
+          "say": "소년들이 작은 배를 타고 있는 그림",
+          "credit": "Winslow Homer, 「Boys in a Dory」(1873), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/17053 · 4:3으로 자름",
+          "art": "art/homer-boys-dory.144ff579.webp",
+          "thumb": "art/homer-boys-dory.t.9cbab97e.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 6
+          },
+          "story": "호머라는 화가가 물감을 물에 풀어 그리는 수채화로 그렸어. 밀짚모자를 쓴 소년들이 작은 배에 타고 있어. 한 소년은 배 끝에 걸터앉아 맨발을 흔들고 있지. 밀짚모자는 모두 몇 개일까? 하나씩 찾아봐.",
+          "seek": [
+            {
+              "say": "밀짚모자",
+              "spots": [
+                [
+                  0.146,
+                  0.456,
+                  0.04
+                ],
+                [
+                  0.517,
+                  0.46,
+                  0.04
+                ],
+                [
+                  0.775,
+                  0.494,
+                  0.04
+                ],
+                [
+                  0.8625,
+                  0.367,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "say": "파란 옷 소년",
+              "spots": [
+                [
+                  0.855,
+                  0.47,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "say": "돛단배",
+              "spots": [
+                [
+                  0.358,
+                  0.41,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "say": "맨발",
+              "spots": [
+                [
+                  0.917,
+                  0.633,
+                  0.035
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "renoir-bay-naples",
+          "source": "builtin",
+          "name": "나폴리 바다",
+          "say": "먼 산이 보이는 항구 마을 그림",
+          "credit": "Auguste Renoir, 「The Bay of Naples」(1881), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437427 · 4:3으로 자름",
+          "art": "art/renoir-bay-naples.2c3adea7.webp",
+          "thumb": "art/renoir-bay-naples.t.c3e34a04.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 6
+          },
+          "story": "르누아르가 이탈리아 나폴리의 바닷가를 그렸어. 안개 낀 아침 같은 부드러운 색이 퍼져 있지. 멀리 큰 산이 보이고 바다에는 돛단배가 떠 있어. 바닷가 길에서는 마차가 천천히 가고 있어. 마차는 어디 있을까?",
+          "seek": [
+            {
+              "say": "산",
+              "spots": [
+                [
+                  0.583,
+                  0.367,
+                  0.12
+                ]
+              ]
+            },
+            {
+              "say": "마차",
+              "spots": [
+                [
+                  0.31,
+                  0.88,
+                  0.05
+                ],
+                [
+                  0.4,
+                  0.88,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "작은 배",
+              "spots": [
+                [
+                  0.833,
+                  0.644,
+                  0.045
+                ]
+              ]
+            },
+            {
+              "say": "초록 옷 사람",
+              "spots": [
+                [
+                  0.858,
+                  0.867,
+                  0.04
+                ]
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1039,6 +1788,274 @@
               ]
             }
           ]
+        },
+        {
+          "id": "valadon-circus",
+          "source": "builtin",
+          "name": "서커스 구경",
+          "say": "서커스 구경하는 사람들 그림",
+          "credit": "Suzanne Valadon (French, 1865–1938), 「The Circus」(1889), 클리블랜드 미술관 소장(1958.56) · CC0 · https://clevelandart.org/art/1958.56 · 4:3으로 자름",
+          "art": "art/valadon-circus.8256368a.webp",
+          "thumb": "art/valadon-circus.t.61156aa2.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 6
+          },
+          "story": "수잔 발라동이라는 화가가 서커스를 그렸어. 둥근 천막 안에서 말을 탄 아가씨가 달리고, 광대들이 재주를 부리고 있어. 구경하는 사람들은 까맣게 모여 앉아 있지. 빨간 말은 어디 있을까?",
+          "seek": [
+            {
+              "say": "말",
+              "spots": [
+                [
+                  0.367,
+                  0.478,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "광대",
+              "spots": [
+                [
+                  0.658,
+                  0.656,
+                  0.05
+                ],
+                [
+                  0.33,
+                  0.69,
+                  0.045
+                ],
+                [
+                  0.495,
+                  0.68,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "깃발",
+              "spots": [
+                [
+                  0.317,
+                  0.144,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "하얀 등",
+              "spots": [
+                [
+                  0.275,
+                  0.333,
+                  0.045
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "blum-ikao-street",
+          "source": "builtin",
+          "name": "일본 시골 장터",
+          "say": "일본의 옛 시장 거리 그림",
+          "credit": "Robert Frederick Blum, 「Street Scene in Ikao, Japan」(), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/10189 · 4:3으로 자름",
+          "art": "art/blum-ikao-street.c9afd601.webp",
+          "thumb": "art/blum-ikao-street.t.483589e1.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          },
+          "story": "블룸이라는 화가가 일본 여행에서 만난 시장 거리를 물감으로 그렸어. 아이는 기모노를 입고 걸어가고, 가게 앞에는 닭들이 돌아다녀. 처마 끝에는 등불이 걸려 있지. 닭은 어디 있을까?",
+          "seek": [
+            {
+              "say": "닭",
+              "spots": [
+                [
+                  0.62,
+                  0.82,
+                  0.03
+                ],
+                [
+                  0.73,
+                  0.73,
+                  0.025
+                ]
+              ]
+            },
+            {
+              "say": "등불",
+              "spots": [
+                [
+                  0.683,
+                  0.11,
+                  0.045
+                ],
+                [
+                  0.73,
+                  0.48,
+                  0.035
+                ]
+              ]
+            },
+            {
+              "say": "기모노 입은 아이",
+              "spots": [
+                [
+                  0.49,
+                  0.78,
+                  0.08
+                ]
+              ]
+            },
+            {
+              "say": "파란 천",
+              "spots": [
+                [
+                  0.025,
+                  0.73,
+                  0.05
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "andrews-starr-children",
+          "source": "builtin",
+          "name": "배드민턴 치는 아이들",
+          "say": "아이들이 라켓을 들고 노는 그림",
+          "credit": "Ambrose Andrews, 「The Children of Nathan Starr」(1835), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/10077 · 4:3으로 자름",
+          "art": "art/andrews-starr-children.44f164ed.webp",
+          "thumb": "art/andrews-starr-children.t.93ef06ab.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          },
+          "story": "옛날 미국의 어느 집에서 아이들이 깃털 공을 치며 놀고 있어. 언니는 라켓을 높이 들고, 동생들은 어디로 공이 날아갈지 올려다보고 있지. 창문 밖으로는 바다와 돛단배가 보여. 라켓은 모두 몇 개일까?",
+          "seek": [
+            {
+              "say": "라켓",
+              "spots": [
+                [
+                  0.217,
+                  0.39,
+                  0.04
+                ],
+                [
+                  0.275,
+                  0.556,
+                  0.04
+                ],
+                [
+                  0.796,
+                  0.24,
+                  0.045
+                ],
+                [
+                  0.29,
+                  0.727,
+                  0.035
+                ]
+              ]
+            },
+            {
+              "say": "의자",
+              "spots": [
+                [
+                  0.64,
+                  0.82,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "돛단배",
+              "spots": [
+                [
+                  0.525,
+                  0.355,
+                  0.03
+                ]
+              ]
+            },
+            {
+              "say": "화분",
+              "spots": [
+                [
+                  0.325,
+                  0.545,
+                  0.03
+                ],
+                [
+                  0.61,
+                  0.555,
+                  0.04
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "devis-shaw-family",
+          "source": "builtin",
+          "name": "공원에서 가족 나들이",
+          "say": "가족이 넓은 잔디밭에서 쉬는 그림",
+          "credit": "Arthur Devis, 「Sir John Shaw and his Family in the Park at Eltham Lodge, Kent」(1761), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/75393 · 4:3으로 자름",
+          "art": "art/devis-shaw-family.1aef9a23.webp",
+          "thumb": "art/devis-shaw-family.t.23d925e4.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          },
+          "story": "아주 옛날 영국의 한 가족이 잔디밭으로 나들이를 나왔어. 아빠는 의자에 앉아 책을 보고, 엄마는 아기를 안고 있지. 날씬한 강아지도 아이 곁에 서 있어. 저 멀리 마차를 끄는 말도 있어. 말은 어디 있을까?",
+          "seek": [
+            {
+              "say": "말",
+              "spots": [
+                [
+                  0.258,
+                  0.72,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "강아지",
+              "spots": [
+                [
+                  0.475,
+                  0.9,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "say": "천막",
+              "spots": [
+                [
+                  0.075,
+                  0.63,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "빨간 집",
+              "spots": [
+                [
+                  0.558,
+                  0.545,
+                  0.06
+                ]
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1212,6 +2229,269 @@
             "maxPieces": 20
           },
           "story": "세잔이라는 화가가 언덕 위에서 마을을 내려다보며 그렸어. 친구 화가 피사로가 옆에서 그림 그리는 방법을 알려 주었대. 세잔은 지붕과 들판을 네모난 색 조각처럼 칠했어. 빨간 지붕을 찾아볼래?"
+        },
+        {
+          "id": "hidley-poestenkill",
+          "source": "builtin",
+          "name": "시골 마을 큰길",
+          "say": "높은 곳에서 내려다본 시골 마을 그림",
+          "credit": "Joseph H. Hidley, 「View of Poestenkill, New York」(ca. 1870), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/11083 · 4:3으로 자름",
+          "art": "art/hidley-poestenkill.dc9db4f9.webp",
+          "thumb": "art/hidley-poestenkill.t.fb4486a8.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          },
+          "story": "한 화가가 높은 곳에 올라가 작은 마을을 내려다보며 그렸어. 큰길 양쪽으로 하얀 집과 빨간 집이 줄지어 서 있지. 길에는 마차도 다니고 사람도 걸어가고 있어. 뾰족한 탑이 있는 교회는 어디 있을까?",
+          "seek": [
+            {
+              "say": "교회",
+              "spots": [
+                [
+                  0.867,
+                  0.4,
+                  0.05
+                ],
+                [
+                  0.754,
+                  0.544,
+                  0.045
+                ]
+              ]
+            },
+            {
+              "say": "빨간 집",
+              "spots": [
+                [
+                  0.292,
+                  0.439,
+                  0.05
+                ],
+                [
+                  0.067,
+                  0.861,
+                  0.05
+                ],
+                [
+                  0.1625,
+                  0.66,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "마차",
+              "spots": [
+                [
+                  0.633,
+                  0.975,
+                  0.04
+                ],
+                [
+                  0.505,
+                  0.8,
+                  0.03
+                ]
+              ]
+            },
+            {
+              "say": "검은 숲",
+              "spots": [
+                [
+                  0.583,
+                  0.25,
+                  0.07
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cimaroli-brenta",
+          "source": "builtin",
+          "name": "강가 마을 광장",
+          "say": "강이 흐르는 마을 광장 그림",
+          "credit": "Giambattista Cimaroli, 「View of the Brenta, near Dolo」(late 18th century), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/459033 · 4:3으로 자름",
+          "art": "art/cimaroli-brenta.5a71c061.webp",
+          "thumb": "art/cimaroli-brenta.t.983189c9.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 24
+          },
+          "story": "이탈리아 강가 마을의 한낮이야. 말과 마차가 지나가고, 예쁘게 차려입은 사람들이 모여 있어. 노란 집에는 키가 큰 굴뚝이 서 있고, 멀리 둥근 지붕의 성당도 보여. 풀밭에 있는 양은 어디 있을까?",
+          "seek": [
+            {
+              "say": "굴뚝",
+              "spots": [
+                [
+                  0.646,
+                  0.3,
+                  0.03
+                ],
+                [
+                  0.525,
+                  0.32,
+                  0.03
+                ]
+              ]
+            },
+            {
+              "say": "둥근 지붕",
+              "spots": [
+                [
+                  0.867,
+                  0.433,
+                  0.07
+                ]
+              ]
+            },
+            {
+              "say": "말",
+              "spots": [
+                [
+                  0.5,
+                  0.905,
+                  0.05
+                ],
+                [
+                  0.733,
+                  0.93,
+                  0.05
+                ]
+              ]
+            },
+            {
+              "say": "양",
+              "spots": [
+                [
+                  0.283,
+                  0.955,
+                  0.04
+                ],
+                [
+                  0.33,
+                  0.96,
+                  0.04
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bellotto-pirna",
+          "source": "builtin",
+          "name": "언덕 위 마을 길",
+          "say": "옛 마을 길이 있는 풍경 그림",
+          "credit": "Bernardo Bellotto, 「View of Pirna with the Fortress of Sonnenstein」(c. 1760), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/12895 · 4:3으로 자름",
+          "art": "art/bellotto-pirna.670048b2.webp",
+          "thumb": "art/bellotto-pirna.t.2574fd5b.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 6
+          },
+          "story": "벨로토라는 화가는 마을 풍경을 사진처럼 꼼꼼하게 그렸어. 길가에서 사람들이 이야기를 나누고, 말을 탄 사람이 지나가고 있지. 길바닥에는 강아지 두 마리가 장난을 치고 있어. 빨간 지붕 집은 어디 있을까?",
+          "seek": [
+            {
+              "say": "강아지",
+              "spots": [
+                [
+                  0.483,
+                  0.928,
+                  0.03
+                ],
+                [
+                  0.525,
+                  0.944,
+                  0.03
+                ]
+              ]
+            },
+            {
+              "say": "말 탄 사람",
+              "spots": [
+                [
+                  0.642,
+                  0.778,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "say": "빨간 지붕 집",
+              "spots": [
+                [
+                  0.567,
+                  0.578,
+                  0.1
+                ]
+              ]
+            },
+            {
+              "say": "탑",
+              "spots": [
+                [
+                  0.742,
+                  0.506,
+                  0.03
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sisley-marly",
+          "source": "builtin",
+          "name": "가을 나무 옆 집",
+          "say": "가을 나무 옆 예쁜 집 그림",
+          "credit": "Alfred Sisley, 「View of Marly-le-Roi from Coeur-Volant」(1876), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437682 · 4:3으로 자름",
+          "art": "art/sisley-marly.859cc773.webp",
+          "thumb": "art/sisley-marly.t.e84c3997.webp",
+          "w": 2048,
+          "h": 1536,
+          "jigsaw": {
+            "maxPieces": 20
+          },
+          "story": "시슬리가 가을날 마을 어귀를 그렸어. 발코니가 있는 예쁜 집이 서 있고, 나뭇잎은 주황빛으로 물들었지. 넓은 길에서는 작은 아이가 걸어가고 있어. 길을 걸어가는 아이는 어디 있을까?",
+          "seek": [
+            {
+              "say": "발코니 있는 집",
+              "spots": [
+                [
+                  0.167,
+                  0.47,
+                  0.1
+                ]
+              ]
+            },
+            {
+              "say": "아이",
+              "spots": [
+                [
+                  0.315,
+                  0.806,
+                  0.03
+                ]
+              ]
+            },
+            {
+              "say": "단풍나무",
+              "spots": [
+                [
+                  0.78,
+                  0.37,
+                  0.1
+                ],
+                [
+                  0.93,
+                  0.42,
+                  0.08
+                ]
+              ]
+            }
+          ]
         }
       ]
     },
@@ -1789,6 +3069,38 @@
       "bytes": 28044
     },
     {
+      "path": "art/millet-haystacks-sheep.73a62f7f.webp",
+      "bytes": 329498
+    },
+    {
+      "path": "art/millet-haystacks-sheep.t.6820b039.webp",
+      "bytes": 21722
+    },
+    {
+      "path": "art/mauve-shepherdess.f6afe909.webp",
+      "bytes": 459040
+    },
+    {
+      "path": "art/mauve-shepherdess.t.86469d76.webp",
+      "bytes": 11272
+    },
+    {
+      "path": "art/millet-calf-peasants.32167b7f.webp",
+      "bytes": 433766
+    },
+    {
+      "path": "art/millet-calf-peasants.t.d99b899a.webp",
+      "bytes": 26136
+    },
+    {
+      "path": "art/strij-cattle-river.29af6c8c.webp",
+      "bytes": 341370
+    },
+    {
+      "path": "art/strij-cattle-river.t.e5bff03c.webp",
+      "bytes": 12168
+    },
+    {
       "path": "art/van-gogh-sunflowers.33a1199a.webp",
       "bytes": 883238
     },
@@ -1851,6 +3163,38 @@
     {
       "path": "art/renoir-fruits-midi.t.d4de0896.webp",
       "bytes": 22932
+    },
+    {
+      "path": "art/fantin-latour-flowers.2d0c5dd8.webp",
+      "bytes": 780920
+    },
+    {
+      "path": "art/fantin-latour-flowers.t.1f31ab3d.webp",
+      "bytes": 28490
+    },
+    {
+      "path": "art/pissarro-public-garden.4b649d24.webp",
+      "bytes": 642564
+    },
+    {
+      "path": "art/pissarro-public-garden.t.1887e49c.webp",
+      "bytes": 26948
+    },
+    {
+      "path": "art/monet-argenteuil-house.23c2e7f9.webp",
+      "bytes": 575140
+    },
+    {
+      "path": "art/monet-argenteuil-house.t.cfd229d3.webp",
+      "bytes": 28870
+    },
+    {
+      "path": "art/gauguin-big-tree.6d55afb3.webp",
+      "bytes": 1054988
+    },
+    {
+      "path": "art/gauguin-big-tree.t.87f2546e.webp",
+      "bytes": 46126
     },
     {
       "path": "art/monet-bordighera.5f11af0c.webp",
@@ -1917,6 +3261,38 @@
       "bytes": 48230
     },
     {
+      "path": "art/pissarro-fishmarket.808ca0dd.webp",
+      "bytes": 997308
+    },
+    {
+      "path": "art/pissarro-fishmarket.t.7f4b20ab.webp",
+      "bytes": 38262
+    },
+    {
+      "path": "art/monet-etretat-boats.58165f35.webp",
+      "bytes": 431750
+    },
+    {
+      "path": "art/monet-etretat-boats.t.51de9706.webp",
+      "bytes": 24946
+    },
+    {
+      "path": "art/homer-boys-dory.144ff579.webp",
+      "bytes": 611068
+    },
+    {
+      "path": "art/homer-boys-dory.t.9cbab97e.webp",
+      "bytes": 23216
+    },
+    {
+      "path": "art/renoir-bay-naples.2c3adea7.webp",
+      "bytes": 498576
+    },
+    {
+      "path": "art/renoir-bay-naples.t.c3e34a04.webp",
+      "bytes": 21176
+    },
+    {
       "path": "art/seurat-grande-jatte.2c1a4bec.webp",
       "bytes": 662282
     },
@@ -1981,6 +3357,38 @@
       "bytes": 20656
     },
     {
+      "path": "art/valadon-circus.8256368a.webp",
+      "bytes": 639536
+    },
+    {
+      "path": "art/valadon-circus.t.61156aa2.webp",
+      "bytes": 30808
+    },
+    {
+      "path": "art/blum-ikao-street.c9afd601.webp",
+      "bytes": 795442
+    },
+    {
+      "path": "art/blum-ikao-street.t.483589e1.webp",
+      "bytes": 39438
+    },
+    {
+      "path": "art/andrews-starr-children.44f164ed.webp",
+      "bytes": 471990
+    },
+    {
+      "path": "art/andrews-starr-children.t.93ef06ab.webp",
+      "bytes": 20732
+    },
+    {
+      "path": "art/devis-shaw-family.1aef9a23.webp",
+      "bytes": 459638
+    },
+    {
+      "path": "art/devis-shaw-family.t.23d925e4.webp",
+      "bytes": 22490
+    },
+    {
       "path": "art/van-gogh-wheat-field.41e744d6.webp",
       "bytes": 1233366
     },
@@ -2043,6 +3451,38 @@
     {
       "path": "art/cezanne-auvers.t.b1dfef39.webp",
       "bytes": 24540
+    },
+    {
+      "path": "art/hidley-poestenkill.dc9db4f9.webp",
+      "bytes": 425576
+    },
+    {
+      "path": "art/hidley-poestenkill.t.fb4486a8.webp",
+      "bytes": 31700
+    },
+    {
+      "path": "art/cimaroli-brenta.5a71c061.webp",
+      "bytes": 323978
+    },
+    {
+      "path": "art/cimaroli-brenta.t.983189c9.webp",
+      "bytes": 24166
+    },
+    {
+      "path": "art/bellotto-pirna.670048b2.webp",
+      "bytes": 661066
+    },
+    {
+      "path": "art/bellotto-pirna.t.2574fd5b.webp",
+      "bytes": 29538
+    },
+    {
+      "path": "art/sisley-marly.859cc773.webp",
+      "bytes": 586310
+    },
+    {
+      "path": "art/sisley-marly.t.e84c3997.webp",
+      "bytes": 29924
     },
     {
       "path": "art/hedgehog-garden.558414ea.webp",

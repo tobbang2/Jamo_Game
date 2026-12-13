@@ -55,9 +55,10 @@ test('연아의 미술관: 완성한 명화는 액자에 걸리고(새로 걸리
   await page.goto('/');
   await page.locator('.start-btn').click({ force: true });
   await page.locator('.gallery-btn').click({ force: true });
-  // 아직 아무것도 안 했으면 첫 방, 액자 8개 모두 빈 액자
-  await expect(page.locator('.gl-frame')).toHaveCount(8);
-  await expect(page.locator('.gl-frame.f-empty')).toHaveCount(8);
+  // 아직 아무것도 안 했으면 첫 방, 액자 12개(주제마다 12장: 2026-12-13 숨은 그림용 명화 20장 더함) 모두 빈 액자
+  await expect(page.locator('.gl-frame')).toHaveCount(12);
+  await expect(page.locator('.gl-frame.f-empty')).toHaveCount(12);
+  await page.screenshot({ path: 'generated/gallery-12.png' });
   // 액자·바닥이 화면 안에, 화살표에 가리지 않게
   for (const b of await page.locator('.gl-frame').evaluateAll(els => els.map(e => e.getBoundingClientRect()))) {
     expect(b.bottom).toBeLessThanOrEqual(1024 - 140);

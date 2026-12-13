@@ -32,7 +32,7 @@ test('홈은 큰 갈래(명화·창작) → 테마 카드, 모두 화면 안에 
 test('그림이 6장을 넘는 테마는 6장씩 쪽으로 넘긴다', async ({ page }) => {
   await page.goto('/');
   await page.locator('.start-btn').click({ force: true });
-  // 그림이 가장 많은 테마를 고른다(명화 주제마다 8장)
+  // 그림이 가장 많은 테마를 고른다(명화 주제마다 12장)
   const counts = await page.evaluate(async () => {
     const c = await (await fetch('content.json')).json() as { themes: { id: string; name: string; group: string; pictures: { hidden?: boolean }[] }[] };
     return c.themes.map(t => ({ name: t.name, group: t.group, n: t.pictures.filter(p => !p.hidden).length }));

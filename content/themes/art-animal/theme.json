@@ -237,6 +237,232 @@
         }
       ],
       "story": "트루아용이라는 화가는 소와 양을 아주 많이 그린 동물 화가야. 이 그림은 프랑스 노르망디의 넓은 목장이래. 키 큰 나무 아래에서 소는 쉬고, 양들은 풀을 먹고 있어. 양을 지키는 목동 아저씨는 어디 있을까?"
+    },
+    {
+      "id": "millet-haystacks-sheep",
+      "name": "건초 더미와 양들",
+      "say": "커다란 건초 더미 앞에서 양들이 풀을 먹는 그림",
+      "file": "millet-haystacks-sheep.jpg",
+      "credit": "Jean-François Millet, 「Haystacks: Autumn」(ca. 1874), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437097 · 4:3으로 자름",
+      "addedAt": "2026-12-13",
+      "jigsaw": {
+        "maxPieces": 12
+      },
+      "seek": [
+        {
+          "say": "건초 더미",
+          "spots": [
+            [
+              0.34,
+              0.42,
+              0.09
+            ],
+            [
+              0.65,
+              0.42,
+              0.09
+            ]
+          ]
+        },
+        {
+          "say": "양치기 아저씨",
+          "spots": [
+            [
+              0.43,
+              0.545,
+              0.03
+            ]
+          ]
+        },
+        {
+          "say": "갈색 양",
+          "spots": [
+            [
+              0.163,
+              0.66,
+              0.035
+            ]
+          ]
+        },
+        {
+          "say": "농장 집",
+          "spots": [
+            [
+              0.875,
+              0.47,
+              0.06
+            ]
+          ]
+        }
+      ],
+      "story": "밀레라는 화가가 가을 들판을 그렸어. 하늘엔 구름이 잔뜩 몰려오는데, 양들은 느긋하게 풀을 뜯고 있어. 커다란 건초 더미는 양들이 겨울에 먹을 밥이야. 건초 더미 앞에 서 있는 양치기 아저씨는 어디 있을까?"
+    },
+    {
+      "id": "mauve-shepherdess",
+      "name": "양치기 소녀와 양떼",
+      "say": "양치기 소녀가 양떼와 걸어오는 그림",
+      "file": "mauve-shepherdess.jpg",
+      "credit": "Anton Mauve, 「A Shepherdess and Her Flock」(), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437043 · 4:3으로 자름",
+      "addedAt": "2026-12-13",
+      "jigsaw": {
+        "maxPieces": 6
+      },
+      "seek": [
+        {
+          "say": "양치기 소녀",
+          "spots": [
+            [
+              0.53,
+              0.46,
+              0.06
+            ]
+          ]
+        },
+        {
+          "say": "강아지",
+          "spots": [
+            [
+              0.8,
+              0.67,
+              0.05
+            ]
+          ]
+        },
+        {
+          "say": "아기 양",
+          "spots": [
+            [
+              0.255,
+              0.67,
+              0.04
+            ],
+            [
+              0.65,
+              0.7,
+              0.035
+            ]
+          ]
+        },
+        {
+          "say": "나무",
+          "spots": [
+            [
+              0.69,
+              0.33,
+              0.06
+            ]
+          ]
+        }
+      ],
+      "story": "마우베라는 화가가 해 질 무렵 들길을 그렸어. 양치기 소녀가 아기 양을 안고 양들과 함께 집으로 돌아오고 있어. 뒤에서는 강아지가 천천히 따라오고 있지. 아기 양을 안고 있는 사람은 어디 있을까?"
+    },
+    {
+      "id": "millet-calf-peasants",
+      "name": "새로 태어난 송아지",
+      "say": "방금 태어난 송아지를 데려오는 그림",
+      "file": "millet-calf-peasants.jpg",
+      "credit": "Jean François Millet, 「Peasants Bringing Home a Calf Born in the Fields」(1864), 시카고 미술관 소장 · 공공 영역(CC0) · https://www.artic.edu/artworks/111648 · 4:3으로 자름",
+      "addedAt": "2026-12-13",
+      "jigsaw": {
+        "maxPieces": 20
+      },
+      "seek": [
+        {
+          "say": "송아지",
+          "spots": [
+            [
+              0.63,
+              0.578,
+              0.045
+            ]
+          ]
+        },
+        {
+          "say": "엄마 소",
+          "spots": [
+            [
+              0.25,
+              0.53,
+              0.1
+            ]
+          ]
+        },
+        {
+          "say": "밀짚모자",
+          "spots": [
+            [
+              0.367,
+              0.317,
+              0.045
+            ]
+          ]
+        },
+        {
+          "say": "꼬마 아이",
+          "spots": [
+            [
+              0.925,
+              0.545,
+              0.04
+            ]
+          ]
+        }
+      ],
+      "story": "들판에서 송아지가 태어났어. 아저씨 두 분이 지푸라기를 깐 들것에 아기 송아지를 태우고 조심조심 걸어가고 있어. 엄마 소도 옆에서 함께 걷고 있지. 아기 송아지는 어디에 누워 있을까?"
+    },
+    {
+      "id": "strij-cattle-river",
+      "name": "강가의 소들",
+      "say": "강가에서 소들이 쉬고 있는 그림",
+      "file": "strij-cattle-river.jpg",
+      "credit": "Jacob van Strij, 「Landscape with Cattle」(probably ca. 1800), 메트로폴리탄 미술관 소장 · 공공 영역(CC0) · https://www.metmuseum.org/art/collection/search/437760 · 4:3으로 자름",
+      "addedAt": "2026-12-13",
+      "jigsaw": {
+        "maxPieces": 6
+      },
+      "seek": [
+        {
+          "say": "검은 소",
+          "spots": [
+            [
+              0.225,
+              0.656,
+              0.06
+            ]
+          ]
+        },
+        {
+          "say": "강아지",
+          "spots": [
+            [
+              0.77,
+              0.817,
+              0.04
+            ]
+          ]
+        },
+        {
+          "say": "돛단배",
+          "spots": [
+            [
+              0.842,
+              0.644,
+              0.04
+            ]
+          ]
+        },
+        {
+          "say": "말",
+          "spots": [
+            [
+              0.95,
+              0.694,
+              0.05
+            ]
+          ]
+        }
+      ],
+      "story": "한 화가가 해 질 무렵 강가에서 쉬고 있는 소들을 그렸어. 소들이 풀밭에 앉아 천천히 되새김질을 하고 있어. 그 옆에서 아저씨가 낮잠을 자고, 강아지도 졸고 있지. 낮잠 자는 아저씨 곁에는 누가 있을까?"
     }
   ]
 }
