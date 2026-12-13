@@ -1,4 +1,5 @@
 // 보호자 화면(2차): 퍼즐 설정·추천 조각 수·기록·그림 숨기기·백업·소리·진단·앱과 저장 상태.
+import { isHung } from '../engines/gallery/gallery';
 import { useEffect, useRef, useState } from 'react';
 import type { SaveData, Settings } from '../storage/store';
 import { onPwa, offlineStatus, applyUpdate, buildTime, type PwaState } from '../pwa';
@@ -52,9 +53,9 @@ export function ParentPanel({ data, content, health, onSettings, onStep, onExpor
   const hidden = new Set(s.hiddenPictures);
   const toggleHidden = (id: string) => onSettings({ hiddenPictures: hidden.has(id) ? s.hiddenPictures.filter(x => x !== id) : [...s.hiddenPictures, id] });
   const allPics = content ? content.themes.flatMap(t => t.pictures) : [];
-  const done = allPics.filter(p => data.pictures[p.id]?.jigsaw?.done).length;
+  const done = allPics.filter(p => isHung(data.pictures[p.id])).length;
   const artPics = content ? content.themes.filter(t => t.group === 'art').flatMap(t => t.pictures) : [];
-  const artDone = artPics.filter(p => data.pictures[p.id]?.jigsaw?.done).length;
+  const artDone = artPics.filter(p => isHung(data.pictures[p.id])).length;
   const rounds = data.modes.jigsaw.history.length;
   const [openedAt] = useState(() => Date.now());
   const week = [...Array(7)].map((_, i) => data.usage[dayKey(openedAt - i * 86400000)] ?? 0);

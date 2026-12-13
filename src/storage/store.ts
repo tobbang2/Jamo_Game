@@ -45,7 +45,7 @@ export interface SaveData {
 // schema 2 → 3(3차): 그림 기록에 seek·spotdiff(찾기 놀이) 칸이 생김 — 예전 기록은 그대로(칸이 없을 뿐)
 export const SCHEMA = 3;
 /** 직소 자동 조절의 시작 단계(조각 수 목록의 칸 번호: 0=6, 1=12, …) */
-export const JIGSAW_START_STEP = 1;
+export const JIGSAW_START_STEP = 0;
 
 export const defaultSettings = (): Settings => ({
   voice: true, voiceRate: 0.9, sfx: true, useAudioFiles: true,

@@ -37,7 +37,7 @@ describe('격자', () => {
   });
   it('조각 수에 맞는 규칙: 12는 새싹, 20은 잎(12개씩), 35는 꽃, 63은 나무', () => {
     expect(rulesFor(12)).toBe(STAGES[0].rules);
-    expect(rulesFor(20).trayShow).toBe(12);
+    expect(rulesFor(20).trayShow).toBe(8);
     expect(rulesFor(35)).toBe(STAGES[2].rules);
     expect(rulesFor(63).rotation).toBe('tap90');
   });

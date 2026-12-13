@@ -4,6 +4,7 @@
 // - 아직 안 한 그림: 흐린 흑백(무엇이 남았는지 보이게, 누르면 이름만).
 // - 테마 순서대로 한 쪽에 STICKERS_PER_PAGE장. 넘치면 양옆 화살표로 넘긴다(그림 고르기 화면과 같은 방식).
 // 축하 말은 하지 않는다(칭찬 문장은 자동으로 읽지 않는다): 누른 그림의 이름만 읽어 준다.
+import { isHung } from '../engines/gallery/gallery';
 import { useState } from 'react';
 import { Voice } from '../audio/voice';
 import { Sfx } from '../audio/sfx';
@@ -28,11 +29,11 @@ export function StickerBook({ pictures: all, data }: { pictures: Picture[]; data
         {pages > 1 && <button type="button" className="toy pic-turn prev" aria-label="앞 스티커" {...tapProps(() => turn(-1))}><Arrow dir={-1} /></button>}
         <div className="st-grid" key={page}>
           {shown.map((pic, i) => {
-            const rec = data.pictures[pic.id]?.jigsaw;
+            const rec = data.pictures[pic.id]?.jigsaw, got = isHung(data.pictures[pic.id]);
             return (
-              <button key={pic.id} type="button" className={`st-item${rec?.done ? ' got' : ''}`} aria-label={pic.name}
+              <button key={pic.id} type="button" className={`st-item${got ? ' got' : ''}`} aria-label={pic.name}
                 style={{ '--tilt': `${((i * 37) % 9) - 4}deg` } as React.CSSProperties}
-                {...tapProps(() => { if (rec?.done) Sfx.snap(); else Sfx.pop(); void Voice.say(pic.name); })}>
+                {...tapProps(() => { if (got) Sfx.snap(); else Sfx.pop(); void Voice.say(pic.name); })}>
                 <img src={artUrl(pic.thumb)} alt="" draggable={false} />
                 {rec?.best ? <span className="st-best"><MiniGrid pieces={rec.best} size={30} /></span> : null}
               </button>

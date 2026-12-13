@@ -18,6 +18,12 @@ test('재료가 있는 그림은 놀이 고르기가 뜨고, 숨은 그림을 �
   await expect(card.locator('.pic-modes')).toBeVisible();
   await card.click({ force: true });
   await expect(page.locator('.mode-choice')).toHaveCount(2);
+  // 숨은 그림 찾기가 메인(2026-12-13): 맨 앞, 퍼즐보다 크다
+  await expect(page.locator('.mode-choice').first()).toHaveClass(/m-seek/);
+  const seekBox = (await page.locator('.mode-choice.m-seek').boundingBox())!;
+  const jigBox = (await page.locator('.mode-choice.m-jigsaw').boundingBox())!;
+  expect(seekBox.width).toBeGreaterThan(jigBox.width * 1.15);
+  expect(seekBox.x).toBeLessThan(jigBox.x);
   await page.locator('.mode-choice.m-seek').click({ force: true });
   const board = page.locator('.fd-pic');
   await expect(board).toBeVisible();

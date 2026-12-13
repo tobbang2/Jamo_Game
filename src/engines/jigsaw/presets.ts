@@ -34,10 +34,12 @@ const base: JigsawRules = {
 };
 
 export const STAGES: readonly Stage[] = [
-  { id: 'sprout', name: '새싹', pieces: [6, 12], rules: base },
+  // 작은 화면에서 손가락으로 집기 어렵다는 보호자 의견(2026-12-13): 새싹·잎은 근처에만 놓아도 붙고(snap↑),
+  // 쟁반에는 조각 몇 개만 보여 한 조각이 크게 보인다(trayShow↓)
+  { id: 'sprout', name: '새싹', pieces: [6, 12], rules: { ...base, snap: 0.95, trayShow: 4 } },
   // 20조각부터는 쟁반에 다 펼치면 조각이 1/3 크기로 작아져서(1차 화면 확인) 12개씩 보여 준다
-  { id: 'leaf', name: '잎', pieces: [20, 24], rules: { ...base, ghost: 0.13, edgeFirst: true, trayShow: 12 } },
-  { id: 'flower', name: '꽃', pieces: [35, 48], rules: { ...base, ghost: 0.07, edgeFirst: true, trayShow: 8 } },
+  { id: 'leaf', name: '잎', pieces: [20, 24], rules: { ...base, ghost: 0.13, snap: 0.75, edgeFirst: true, trayShow: 8 } },
+  { id: 'flower', name: '꽃', pieces: [35, 48], rules: { ...base, ghost: 0.07, snap: 0.6, edgeFirst: true, trayShow: 6 } },
   { id: 'tree', name: '나무', pieces: [48, 63], rules: { ...base, ghost: 0, edgeFirst: true, trayShow: 8, rotation: 'tap90' } },
   { id: 'forest', name: '숲', pieces: [80, 108], rules: { ...base, ghost: 0, trayShow: 10, rotation: 'tap90', tray: 'scattered', join: true, cutStyle: 'irregular' } },
 ];

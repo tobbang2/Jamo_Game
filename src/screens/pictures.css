@@ -42,3 +42,8 @@
 .mode-choice.m-jigsaw { background: #FFE3DE; } .mode-choice.m-seek { background: #FFF1C7; } .mode-choice.m-spotdiff { background: #DDF0FF; }
 .mode-resume { position: absolute; right: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--mint); border: 4px solid var(--ink); }
 .pic-modes { position: absolute; left: 10px; bottom: 8px; display: flex; gap: 2px; padding: 2px 6px; border-radius: 14px; background: #ffffffd9; }
+
+/* 숨은 그림 찾기가 메인: 놀이 고르기에서 맨 앞에 더 크게 */
+.mode-choice.m-seek { width: clamp(240px, 25vw, 330px); border-radius: 52px; box-shadow: 0 0 0 8px #fff, 0 10px 0 8px var(--ink); }
+.mode-choice.m-seek svg { width: 72%; height: 72%; }
+.chooser-row { align-items: center; }
