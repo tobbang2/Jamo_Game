@@ -1,0 +1,4 @@
+# scripts/*.py(그림 로고 지우기·숨은 그림 자리 확인)에 필요: pip install -r scripts/requirements.txt
+numpy
+opencv-python-headless
+pillow
