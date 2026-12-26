@@ -32,7 +32,7 @@
 
 ## 3. 새 환경 준비
 - Node 22, git, GitHub 로그인(`gh auth login`), Google Chrome(브라우저 시험), Python 3.
-- 한글 놀이집의 녹음 들여오기에는 ffmpeg도 필요하다(소리 다듬기).
+- 녹음 들여오기(`import_audio.py`, 두 저장소 모두)에는 ffmpeg도 설치한다(소리 다듬기·검사).
 ```bash
 git clone https://github.com/tobbang2/Jamo_Game.git
 cd Jamo_Game
