@@ -47,6 +47,8 @@ old_meta = json.load(open(f'{dst}/voice.json')) if add and os.path.exists(f'{dst
 if slot:
     prev = old_meta.get('slots', {}).get(slot, {})
     diff = [(k, prev.get(k), meta.get(k)) for k in ('voice', 'voiceId', 'model', 'stability') if prev.get(k) and prev.get(k) != meta.get(k)]
+    if prev.get('voiceId') and prev.get('voiceId') == meta.get('voiceId'):
+        diff = [d for d in diff if d[0] != 'voice']   # 같은 목소리 ID면 이름 표기('Sunnie' / 'Sunnie - Warm…')만 다른 것
     if diff and not force:
         sys.exit(f'{slot} 칸의 기존 녹음과 설정이 다릅니다: ' + ', '.join(f'{k} 기존 {a} → 새 {b}' for k, a, b in diff)
                  + '\n그대로 섞으려면 --force 를 붙이세요.')
