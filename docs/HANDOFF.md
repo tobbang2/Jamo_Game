@@ -8,23 +8,16 @@
 | 저장소 | `tobbang2/Jamo_Game` | `tobbang2/Hangeul_game` |
 | 주소 | 아이용 `tobbang2.github.io/Jamo_Game/` · 확인용 `/Jamo_Game/next/` | `tobbang2.github.io/Hangeul_game/` |
 | 배포 | `main` 성공 → 같은 커밋을 `stable`에 | `main`에 올리면 바로 |
-| 마지막 기능 커밋 | `034b754`(main·stable 같음) | `c8fe2a1` |
 | 새로 내려받아 확인(2026-12-26) | 데이터 검사·린트·빌드 통과, 단위 60 · 브라우저 18 통과 | 데이터 검사·빌드 통과, 단위 100 통과. 린트 경고 있음(실패 아님). 브라우저 시험은 돌리지 않음 |
 
 그림 놀이집의 내용:
 - 그림 72장(명화 60 = 주제 5개 × 12, 창작 12 중 `bunny-garden` 1장은 숨김).
-- 놀이: 숨은 그림 찾기(메인) 39장 = 명화 32 + 창작 7, 직소 퍼즐 모든 그림, 틀린 그림 찾기 0장(화면·도구만 있음), 색칠 없음.
+- 놀이: 숨은 그림 찾기(메인) 53장 = 명화 46 + 창작 7, 직소 퍼즐 모든 그림, 틀린 그림 찾기 0장(화면·도구만 있음), 색칠 없음.
 - 명화 이야기 60편(녹음 모두 있음), 연아의 미술관, 멍이·냥이 혼잣말, 보호자 화면, 백업.
 
 ## 2. 남은 일 (위에서부터)
 1. (끝, 2026-12-27) 녹음은 모두 채움: 수진 297 · 멍이 12 · 냥이 12 · 해설 60. 새 그림을 넣으면 그 문장만 다시 녹음한다(5장).
-2. **숨은 그림이 없는 명화 28장 채우기**(주제 하나씩):
-   - 동물 5: `monkeys-landscape` `bonheur-cattle-alps` `monkey-portrait` `van-marcke-cow` `philipsen-geese`
-   - 식물 6: `van-gogh-sunflowers` `van-gogh-irises` `van-gogh-oleanders` `cezanne-apples-primroses` `cezanne-basket-apples` `renoir-chrysanthemums`
-   - 해수변 6: `monet-bordighera` `van-gogh-fishing-spring` `monet-water-lily-pond` `sorolla-biarritz` `monet-cliff-walk` `signac-les-andelys`
-   - 인물 4: `manet-monet-family` `homer-croquet` `guo-ziyi-banquet` `renoir-near-the-lake`
-   - 풍경 7: `van-gogh-wheat-field` `kandinsky-two-poplars` `van-gogh-bedroom` `chaekgeori-screen` `monet-poppy-field` `monet-sandvika` `cezanne-auvers`
-   - 찾을 것이 또렷하지 않은 그림은 억지로 만들지 않는다(그 그림은 퍼즐만).
+2. (끝, 2026-12-27) 숨은 그림: 찾을 것이 또렷한 14장을 더해 명화 46/60. 새 녹음이 필요 없게 이미 녹음된 낱말만 썼다. 나머지 14장은 한 가지만 크게 있거나 찾을 것이 흐릿해서 퍼즐만 둔다: `monkeys-landscape` `monkey-portrait` `van-marcke-cow` `philipsen-geese` `van-gogh-sunflowers` `van-gogh-irises` `van-gogh-oleanders` `cezanne-basket-apples` `renoir-chrysanthemums` `monet-bordighera` `monet-water-lily-pond` `sorolla-biarritz` `kandinsky-two-poplars` `chaekgeori-screen`
 3. **iPad 확인**(보호자): 숨은 그림의 작은 자리가 손가락으로 잘 눌리는지, 퍼즐 붙는 범위(snap)와 쟁반 조각 수(trayShow), 미술관 12장 석 줄.
 4. 뒤로 미룸(보호자 결정, 만든 것은 지우지 않는다): 틀린 그림 8장(`docs/art-batch-04.md`, 바꾼 그림 필요), 색칠놀이(선화 필요).
 
